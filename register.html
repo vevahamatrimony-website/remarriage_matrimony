@@ -522,15 +522,7 @@
  Number <span class="text-red-600">*</span></label><input type="text" id="documentNumber" name="documentNumber"
  class="w-full form-input h-12" placeholder="Enter document number" maxlength="20"
  oninput="validateDocumentNumber(); validateStep2();"><div id="documentNumberError" class="mt-2 text-sm text-red-600 hidden"></div><p id="documentNumberHint" class="text-sm text-gray-600 mt-2"></p></div><!-- Dynamic Date of Birth for Verification --><div id="verifyDobContainer"
- class="bg-pink-50 p-6 rounded-xl border border-pink-200 mb-6 hidden"><label class="block text-gray-700 font-semibold mb-3">Date of Birth for Verification <span class="text-red-600">*</span></label><input type="date" id="verifyDob" class="w-full form-input h-12"><p class="text-sm text-gray-600 mt-2">Required for DL/Passport verification</p></div><!-- Verification Action Buttons --><div id="verificationActionContainer" class="mb-6 hidden"><button type="button" id="btnVerifyDocument" onclick="performAutomatedVerification()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 shadow-md flex items-center justify-center gap-2"><span id="verifyBtnText">Verify Document</span><div id="verifySpinner" class="hidden inline-block"><div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div></div></button><button type="button" id="btnDigilockerConnect" onclick="initializeDigilocker()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-bold py-4 px-6 rounded-xl transition duration-300 shadow-lg flex items-center justify-center gap-3 hidden"><img src="images/vevaha-logo.png" alt="DigiLocker" class="w-6 h-6 object-contain" style="filter: brightness(0) invert(1);"><span>Connect DigiLocker (Aadhaar Instant Verification)</span></button></div><!-- Verification Result Status --><div id="verificationStatusContainer" class="mb-6 hidden"><div id="verificationSuccessBadge" class="bg-green-50 border border-green-200 text-green-800 rounded-xl p-6 flex items-center gap-4 shadow-sm"><i class="fas fa-check-circle text-green-500 text-4xl animate-bounce"></i><div><h4 class="font-bold text-lg text-green-900">Identity Successfully Verified</h4><p class="text-sm text-green-700 mt-1">Verified Holder: <span id="verifiedNameSpan" class="font-semibold text-green-900">John Doe</span></p><p class="text-xs text-gray-500 mt-1">Status: Verified via Surepass Secure Integration</p></div></div><div id="verificationErrorBadge" class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 flex items-center gap-3 hidden"><i class="fas fa-exclamation-circle text-red-500 text-2xl"></i><div><h4 class="font-bold text-red-900">Verification Failed</h4><p id="verificationErrorMsg" class="text-sm text-red-700"></p></div></div></div><!-- Document File Upload (Legacy Hidden Fallback) --><!-- Document File Upload Box -->
-<div id="documentFileContainer" class="mt-4 p-5 bg-white border-2 border-dashed border-pink-300 rounded-xl text-center">
-  <label class="block text-gray-700 font-semibold mb-2">
-    <i class="fas fa-file-upload text-pink-600 mr-2"></i>Upload Document Copy (JPG, PNG or PDF)
-  </label>
-  <p class="text-xs text-gray-500 mb-3">If automated verification is unavailable, you can upload your document image or PDF directly.</p>
-  <input type="file" id="documentFile" accept="image/*,.pdf" class="block w-full max-w-sm mx-auto text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200 cursor-pointer" onchange="handleDocumentFileUpload(event)">
-  <p id="documentFileUploadedName" class="text-xs text-green-600 font-semibold mt-2 hidden"></p>
-</div></div><div class="flex justify-center space-x-6"><button type="button" id="prevStep2"
+ class="bg-pink-50 p-6 rounded-xl border border-pink-200 mb-6 hidden"><label class="block text-gray-700 font-semibold mb-3">Date of Birth for Verification <span class="text-red-600">*</span></label><input type="date" id="verifyDob" class="w-full form-input h-12"><p class="text-sm text-gray-600 mt-2">Required for DL/Passport verification</p></div><!-- Verification Action Buttons --><div id="verificationActionContainer" class="mb-6 hidden"><button type="button" id="btnVerifyDocument" onclick="performAutomatedVerification()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 shadow-md flex items-center justify-center gap-2"><span id="verifyBtnText">Verify Document</span><div id="verifySpinner" class="hidden inline-block"><div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div></div></button><button type="button" id="btnDigilockerConnect" onclick="initializeDigilocker()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-bold py-4 px-6 rounded-xl transition duration-300 shadow-lg flex items-center justify-center gap-3 hidden"><img src="images/vevaha-logo.png" alt="DigiLocker" class="w-6 h-6 object-contain" style="filter: brightness(0) invert(1);"><span>Connect DigiLocker (Aadhaar Instant Verification)</span></button></div><!-- Verification Result Status --><div id="verificationStatusContainer" class="mb-6 hidden"><div id="verificationSuccessBadge" class="bg-green-50 border border-green-200 text-green-800 rounded-xl p-6 flex items-center gap-4 shadow-sm"><i class="fas fa-check-circle text-green-500 text-4xl animate-bounce"></i><div><h4 class="font-bold text-lg text-green-900">Identity Successfully Verified</h4><p class="text-sm text-green-700 mt-1">Verified Holder: <span id="verifiedNameSpan" class="font-semibold text-green-900">John Doe</span></p><p class="text-xs text-gray-500 mt-1">Status: Verified via Surepass Secure Integration</p></div></div><div id="verificationErrorBadge" class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 flex items-center gap-3 hidden"><i class="fas fa-exclamation-circle text-red-500 text-2xl"></i><div><h4 class="font-bold text-red-900">Verification Failed</h4><p id="verificationErrorMsg" class="text-sm text-red-700"></p></div></div></div></div><div class="flex justify-center space-x-6"><button type="button" id="prevStep2"
  class="bg-gray-300 text-gray-700 px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-400 transition duration-300"
  onclick="goToStep(1)"><i class="fas fa-arrow-left mr-2"></i>
  Back
@@ -1218,10 +1210,8 @@
  showMessage('Please upload a profile picture to continue', 'error');
  return;
  }
-  const docFileInput = document.getElementById("documentFile");
-  const hasDocFile = docFileInput && docFileInput.files && docFileInput.files.length > 0;
-  if (!window.isIdentityVerified && !hasDocFile) {
-    showMessage("Please complete identity verification or upload a document file to continue", "error");
+  if (!window.isIdentityVerified) {
+    showMessage("Please complete identity verification to continue", "error");
     return;
   }
  }
@@ -1596,12 +1586,34 @@
  validateStep2();
  }
 
- // Retry to step 1 (without erasing the filled data)
+ // Redirect back to Step 1 and highlight/focus the Full Name field (without erasing filled data)
  if (typeof window.goToStep === 'function') {
  window.goToStep(1);
  } else if (typeof goToStep === 'function') {
  goToStep(1);
  }
+ setTimeout(() => {
+ if (enteredNameInput) {
+ enteredNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ enteredNameInput.classList.add('border-red-500', 'ring-2', 'ring-red-400');
+ enteredNameInput.focus();
+ enteredNameInput.select();
+ let warn = document.getElementById('kycNameMismatchAlert');
+ if (!warn) {
+ warn = document.createElement('p');
+ warn.id = 'kycNameMismatchAlert';
+ warn.className = 'text-xs text-red-600 font-semibold mt-1';
+ enteredNameInput.insertAdjacentElement('afterend', warn);
+ }
+ warn.textContent = `Name mismatch: Your document shows "${vName}". Please update Full Name to match your ID.`;
+ const clearWarn = () => {
+ enteredNameInput.classList.remove('border-red-500', 'ring-2', 'ring-red-400');
+ const el = document.getElementById('kycNameMismatchAlert');
+ if (el) el.remove();
+ };
+ enteredNameInput.addEventListener('input', clearWarn, { once: true });
+ }
+ }, 250);
  return false;
  }
  }
@@ -1754,22 +1766,6 @@
  };
 
  // Validate Step 2 function
- 
-window.handleDocumentFileUpload = function(e) {
-  const file = e.target.files && e.target.files[0];
-  if (file) {
-    window.isIdentityVerified = true;
-    const nameEl = document.getElementById('documentFileUploadedName');
-    if (nameEl) {
-      nameEl.textContent = '✅ Document selected: ' + file.name;
-      nameEl.classList.remove('hidden');
-    }
-    const errBadge = document.getElementById('verificationErrorBadge');
-    if (errBadge) errBadge.classList.add('hidden');
-    if (typeof window.validateStep2 === 'function') window.validateStep2();
-  }
-};
-
   window.validateStep2 = function () {
  try {
  const nextBtn = document.getElementById('nextStep2');
@@ -1779,9 +1775,7 @@ window.handleDocumentFileUpload = function(e) {
  const hasProfilePic = window.profilePictureFile !== null || (document.getElementById('profilePicture') && document.getElementById('profilePicture').files.length > 0);
   const consent = document.getElementById("photoPromoConsent");
   const hasConsent = consent ? consent.checked : true;
-  const docFileInput = document.getElementById("documentFile");
-  const hasDocFile = docFileInput && docFileInput.files && docFileInput.files.length > 0;
-  const isDocSatisfied = window.isIdentityVerified || hasDocFile;
+  const isDocSatisfied = !!window.isIdentityVerified;
 
   if (hasProfilePic && hasConsent && isDocSatisfied) {
  nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
