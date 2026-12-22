@@ -376,10 +376,11 @@ router.post('/digilocker/initialize', async (req, res) => {
         // ------------------ REAL API CALL ------------------
         try {
             const baseUrl = SUREPASS_PASSPORT_URL || 'https://kyc.surepass.app';
+            const logoBase = (process.env.FRONTEND_URL || 'https://vevahamarumanam.com').replace(/\/+$/, '');
             const { ok, data } = await callSurepassAPIWithBase(baseUrl, '/api/v1/digilocker/initialize', 'POST', {
                 data: {
                     signup_flow: true,
-                    logo_url: 'https://www.remarriagematrimony.com/images/vevaha-logo.png',
+                    logo_url: `${logoBase}/images/vevaha-logo.png`,
                     skip_main_screen: false,
                     // Pass redirect_url inside data object per SDK docs
                     redirect_url: callbackUrl
