@@ -231,7 +231,7 @@ router.post('/manual-submit', (req, res, next) => {
                         `💎 *Plan:* ${(newItem.plan_name).toUpperCase()}\n` +
                         `💰 *Amount:* ₹${newItem.amount}\n` +
                         `🏷️ *UTR / Ref:* \`${newItem.utr || 'Not provided'}\`\n\n` +
-                        `👉 Review & Approve in Admin Panel:\nhttps://www.remarriagematrimony.com/admin/#manual-pay`;
+                        `👉 Review & Approve in Admin Panel:\nhttps://vevahamatrimony.com/admin/#manual-pay`;
 
                     recipients.forEach(r => {
                         const postData = JSON.stringify({ chat_id: r.chat_id, text, parse_mode: 'Markdown' });
@@ -301,7 +301,8 @@ router.post('/create-order', requireAuth, async (req, res) => {
                         user_id: req.userId,
                         member_id: profile?.member_id,
                         plan: 'silver',
-                        email: profile?.email_address
+                        email: profile?.email_address,
+                        site_key: siteConfig.siteKey
                     }
                 }),
                 TIMEOUT_MS.RAZORPAY,
@@ -347,7 +348,8 @@ router.post('/create-order', requireAuth, async (req, res) => {
                         user_id: req.userId,
                         member_id: profile?.member_id,
                         plan,
-                        email: profile?.email_address
+                        email: profile?.email_address,
+                        site_key: siteConfig.siteKey
                     }
                 }),
                 TIMEOUT_MS.RAZORPAY,
@@ -521,6 +523,9 @@ router.post('/razorpay-webhook', async (req, res) => {
             
             // Extract user id from notes (attached during create)
             const notes = subscriptionInfo.notes || {};
+            if (notes.site_key && notes.site_key !== siteConfig.siteKey) {
+                return res.status(200).send('ok');
+            }
             const userId = notes.user_id;
 
             if (userId) {
@@ -539,18 +544,21 @@ router.post('/razorpay-webhook', async (req, res) => {
                     .eq('id', userId);
                 
                 // Track this invisible payment
+                const schemaWh = await detectSchemaColumns(supabaseAdmin);
+                const whPayRow = {
+                    user_id: userId,
+                    razorpay_order_id: subId,
+                    razorpay_payment_id: payload.payload.payment?.entity?.id || 'auto-renewal',
+                    plan_name: 'silver',
+                    amount: payload.payload.payment?.entity?.amount / 100,
+                    currency: 'INR',
+                    status: 'paid',
+                    method: 'auto-renewal'
+                };
+                if (schemaWh.hasSiteKey) whPayRow.site_key = notes.site_key || siteConfig.siteKey;
                 await supabaseAdmin
                     .from('payments')
-                    .insert({
-                        user_id: userId,
-                        razorpay_order_id: subId, 
-                        razorpay_payment_id: payload.payload.payment?.entity?.id || 'auto-renewal',
-                        plan_name: 'silver',
-                        amount: payload.payload.payment?.entity?.amount / 100,
-                        currency: 'INR',
-                        status: 'paid',
-                        method: 'auto-renewal'
-                    });
+                    .insert(whPayRow);
                 
                 console.log(`[Webhook] Success: Auto-renewed Silver plan for user ${userId}. Valid until ${newExpiryDate.toISOString()}`);
             }
