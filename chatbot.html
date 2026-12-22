@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VevahaAI Assistant - Premium Matrimony Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        html, body {
+            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height for mobile */
+            overflow: hidden;
+            font-smooth: always;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chat-container {
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 25%, #fef7ff 50%, #f9fafb 75%, #ffffff 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 30%, #be185d 60%, #9d174d 100%);
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 80px;
+        }
+
+        .chat-messages-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 0;
+            position: relative;
+            z-index: 5;
+            min-height: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .chat-input-container {
+            flex-shrink: 0;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            position: sticky;
+            bottom: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 140px;
+        }
+
+        .welcome-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: calc(100vh - 200px);
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 5;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message-bubble {
+            animation: slideInMessage 0.4s ease-out;
+        }
+
+        @keyframes slideInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: scale(0.7); opacity: 0.4; }
+            30% { transform: scale(1); opacity: 1; }
+        }
+
+        .premium-button {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .premium-button:hover {
+            background: linear-gradient(135deg, #db2777, #be185d);
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .send-button:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .send-button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .send-button:disabled {
+            background: linear-gradient(135deg, #d1d5db, #9ca3af) !important;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .header-title {
+            color: white !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header-subtitle {
+            color: rgba(255, 255, 255, 0.95) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .chat-messages-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages-container::-webkit-scrollbar-track {
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+
+        .chat-messages-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            border-radius: 4px;
+        }
+
+        .chat-messages-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #db2777, #be185d);
+        }
+
+        .welcome-title {
+            color: #1f2937 !important;
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: none;
+        }
+
+        .welcome-subtitle {
+            color: #4b5563 !important;
+            font-weight: 500;
+            font-size: 1.125rem;
+            text-shadow: none;
+        }
+
+        .btn-pink { 
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%); 
+            border: 2px solid rgba(236, 72, 153, 0.2);
+            color: #be185d;
+            font-weight: 600;
+        }
+        .btn-violet { 
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%); 
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            color: #7c3aed;
+            font-weight: 600;
+        }
+        .btn-blue { 
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%); 
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .btn-mint { 
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #86efac 100%); 
+            border: 2px solid rgba(34, 197, 94, 0.2);
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .btn-pink:hover { 
+            background: linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 50%, #ec4899 100%); 
+            border-color: rgba(236, 72, 153, 0.4);
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+        .btn-violet:hover { 
+            background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 50%, #8b5cf6 100%); 
+            border-color: rgba(139, 92, 246, 0.4);
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+        .btn-blue:hover { 
+            background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 50%, #3b82f6 100%); 
+            border-color: rgba(59, 130, 246, 0.4);
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .btn-mint:hover { 
+            background: linear-gradient(135deg, #d1fae5 0%, #86efac 50%, #22c55e 100%); 
+            border-color: rgba(34, 197, 94, 0.4);
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        .input-container {
+            border: 2px solid rgba(236, 72, 153, 0.2);
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-container:focus-within {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1), 0 8px 25px rgba(236, 72, 153, 0.15);
+            background: white;
+            transform: scale(1.01);
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-soft {
+            animation: pulseSoft 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .lang-ta {
+            display: none;
+        }
+
+        .lang-en {
+            display: inline;
+        }
+
+        .tamil .lang-en {
+            display: none;
+        }
+
+        .tamil .lang-ta {
+            display: inline;
+        }
+
+        /* Enhanced text clarity */
+        .clear-text {
+            font-weight: 600;
+            color: #111827;
+            text-shadow: none;
+            line-height: 1.6;
+            letter-spacing: 0.01em;
+        }
+
+        .clear-text-light {
+                    text-rendering: optimizeLegibility;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                    font-weight: 600;
+                }
+
+                .premium-button {
+                    background: linear-gradient(135deg, #ec4899, #be185d);
+                    transition: all 0.3s ease;
+                }
+
+                .premium-button:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+                }
+
+        /* Button text clarity */
+        button, .btn {
+            text-shadow: none;
+            font-weight: 700;
+            letter-spacing: 0.025em;
+            color: inherit;
+        }
+
+        /* Input text clarity */
+        input, textarea {
+            color: #111827;
+            font-weight: 600;
+            text-shadow: none;
+            letter-spacing: 0.01em;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #6b7280;
+            font-weight: 500;
+            text-shadow: none;
+            opacity: 0.8;
+        }
+
+        /* Message text clarity */
+        .message-text {
+            color: #111827;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: none;
+            letter-spacing: 0.01em;
+        }
+
+        .ai-message-text {
+            color: #1f2937;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: none;
+            letter-spacing: 0.01em;
+        }
+
+        .user-message-text {
+            color: white;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: none;
+            letter-spacing: 0.01em;
+        }
+
+        /* Remove any backdrop filters that might cause blur */
+        .no-blur {
+            backdrop-filter: none;
+            filter: none;
+            -webkit-filter: none;
+        }
+
+        /* Force sharp text rendering */
+        .sharp-text {
+            -webkit-font-smoothing: subpixel-antialiased;
+            -moz-osx-font-smoothing: auto;
+            text-rendering: geometricPrecision;
+            font-feature-settings: "kern" 1;
+        }
+
+        /* Enhanced Mobile responsiveness */
+        @media (max-width: 480px) {
+            html, body {
+                height: 100vh;
+                height: 100dvh; /* Dynamic viewport height for mobile */
+                overflow: hidden;
+                position: fixed;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .chat-container {
+                height: 100vh;
+                height: 100dvh;
+                max-height: 100vh;
+                max-height: 100dvh;
+                width: 100vw;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+            }
+
+            .chat-header {
+                padding: 1rem;
+                flex-shrink: 0;
+                min-height: 70px;
+                position: sticky;
+                top: 0;
+                z-index: 1001;
+            }
+
+            .chat-messages-container {
+                padding: 1rem;
+                min-height: 0;
+                flex: 1;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+
+            .chat-input-container {
+                padding: 1rem;
+                min-height: 120px;
+                max-height: 200px;
+                flex-shrink: 0;
+                position: sticky;
+                bottom: 0;
+                z-index: 1001;
+            }
+
+            .send-button {
+                width: 48px !important;
+                height: 48px !important;
+                padding: 0 !important;
+            }
+
+            .input-container {
+                min-height: 48px !important;
+            }
+
+            .welcome-section {
+                padding: 1.5rem 1rem;
+                height: auto;
+                min-height: calc(100vh - 250px);
+                justify-content: flex-start;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .welcome-title {
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                max-width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            .chat-header {
+                padding: 1rem;
+                flex-shrink: 0;
+            }
+
+            .header-title {
+                font-size: 1.25rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.875rem;
+            }
+
+            /* Button improvements */
+            button {
+                font-size: 0.875rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .premium-button {
+                padding: 1rem;
+            }
+
+            /* Text area improvements */
+            textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+                min-height: 44px;
+            }
+
+            /* Improve message spacing on mobile */
+            .message-bubble {
+                margin-bottom: 1rem;
+                max-width: 85%;
+            }
+
+            /* Fix keyboard viewport issues */
+            .chat-input-container {
+                position: relative;
+                z-index: 1000;
+            }
+        }
+
+        @media (max-width: 768px) and (min-width: 481px) {
+            .chat-container {
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            .chat-messages-container {
+                padding: 1.5rem;
+            }
+
+            .welcome-section {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .chat-container {
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            .chat-messages-container {
+                padding: 0.75rem;
+            }
+
+            .chat-input-container {
+                padding: 0.75rem;
+            }
+
+            .welcome-section {
+                padding: 1.5rem 0.75rem;
+            }
+
+            .welcome-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+    <script src="./auth-guard.js"></script>
+    <script src="mobile-ux.js" defer></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="w-full">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center flex-shrink-0">
+                    <a href="index.html" class="navbar-brand flex items-center text-xl sm:text-2xl font-bold text-pink-600">
+                        <img src="images/vevaha-logo.png" alt="VPS Logo" class="w-10 h-10 mr-2">
+                        remarriagematrimony
+                    </a>
+                </div>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-4" id="navbarContent">
+                    <a href="index.html" class="text-pink-600 font-semibold px-3 py-2 rounded-md border-b-2 border-pink-600">
+                        <span class="lang-en">Home</span>
+                        <span class="lang-ta">à®®à¯à®•à®ªà¯à®ªà¯</span>
+                    </a>
+                    <a href="register.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+                        <span class="lang-en">Register</span>
+                        <span class="lang-ta">à®ªà®¤à®¿à®µà¯</span>
+                    </a>
+                    <a href="membership.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+                        <span class="lang-en">Premium Plans</span>
+                        <span class="lang-ta">à®ªà®¿à®°à¯€à®®à®¿à®¯à®®à¯ à®¤à®¿à®Ÿà¯à®Ÿà®™à¯à®•à®³à¯</span>
+                    </a>
+                    <a href="login.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+                        <span class="lang-en">Active Members</span>
+                        <span class="lang-ta">à®šà¯†à®¯à®²à®¿à®²à¯ à®‰à®³à¯à®³ à®‰à®±à¯à®ªà¯à®ªà®¿à®©à®°à¯à®•à®³à¯</span>
+                    </a>
+                    <a href="horoscopic-chatbot.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+                        <span class="lang-en">Astro AI</span>
+                        <span class="lang-ta">AI à®•à¯‡à®Ÿà¯à®•</span>
+                    </a>
+
+                    <!-- Search Bar -->
+                    <div class="relative hidden md:block">
+                        <input type="text" id="searchInput" placeholder="Search..." 
+                               class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-48 transition-all duration-300"
+                               onfocus="showSearchSuggestions()" onblur="hideSearchSuggestions()" onkeypress="handleSearchKeyPress(event)">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <button onclick="performSearch()" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <!-- Search Suggestions Dropdown -->
+                        <div id="searchSuggestions" class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 search-suggestions hidden" style="min-width: 300px;">
+                            <div class="p-2">
+                                <div onmousedown="navigateToPage('advanced-search.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-heart text-pink-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">Search your match</span>
+                                            <span class="lang-ta">à®‰à®™à¯à®•à®³à¯ à®¤à¯à®£à¯ˆà®¯à¯ˆà®¤à¯ à®¤à¯‡à®Ÿà¯à®™à¯à®•à®³à¯</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">Find your perfect life partner</span>
+                                            <span class="lang-ta">à®‰à®™à¯à®•à®³à¯ à®šà®°à®¿à®¯à®¾à®© à®µà®¾à®´à¯à®•à¯à®•à¯ˆ à®¤à¯à®£à¯ˆà®¯à¯ˆà®•à¯ à®•à®£à¯à®Ÿà®±à®¿à®¯à¯à®™à¯à®•à®³à¯</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div onmousedown="navigateToPage('login.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-users text-blue-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">Browse profiles</span>
+                                            <span class="lang-ta">à®šà¯à®¯à®µà®¿à®µà®°à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®¾à®°à¯à®•à¯à®•à®µà¯à®®à¯</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">View active members</span>
+                                            <span class="lang-ta">à®šà¯†à®¯à®²à®¿à®²à¯ à®‰à®³à¯à®³ à®‰à®±à¯à®ªà¯à®ªà®¿à®©à®°à¯à®•à®³à¯ˆà®ªà¯ à®ªà®¾à®°à¯à®•à¯à®•à®µà¯à®®à¯</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div onmousedown="navigateToPage('membership.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-crown text-purple-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">Premium members</span>
+                                            <span class="lang-ta">à®ªà®¿à®°à¯€à®®à®¿à®¯à®®à¯ à®‰à®±à¯à®ªà¯à®ªà®¿à®©à®°à¯à®•à®³à¯</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">View premium profiles</span>
+                                            <span class="lang-ta">à®ªà®¿à®°à¯€à®®à®¿à®¯à®®à¯ à®šà¯à®¯à®µà®¿à®µà®°à®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®¾à®°à¯à®•à¯à®•à®µà¯à®®à¯</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div onmousedown="navigateToPage('settings.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-cog text-gray-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">âš™ï¸ Settings</span>
+                                            <span class="lang-ta">âš™ï¸ à®…à®®à¯ˆà®ªà¯à®ªà¯à®•à®³à¯</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">Customize your experience</span>
+                                            <span class="lang-ta">à®‰à®™à¯à®•à®³à¯ à®…à®©à¯à®ªà®µà®¤à¯à®¤à¯ˆ à®¤à®©à®¿à®ªà¯à®ªà®¯à®©à®¾à®•à¯à®•à¯à®™à¯à®•à®³à¯</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div onmousedown="navigateToPage('about.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-info-circle text-orange-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">About us</span>
+                                            <span class="lang-ta">à®Žà®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®±à¯à®±à®¿</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">Learn more about remarriagematrimony</span>
+                                            <span class="lang-ta">à®µà¯‡à®µà®¾à®•à®¾à®®à¯‡à®Ÿà¯à®°à®¿à®®à¯‹à®©à®¿ à®ªà®±à¯à®±à®¿ à®®à¯‡à®²à¯à®®à¯ à®…à®±à®¿à®•</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div onmousedown="navigateToPage('contact.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+                                    <i class="fas fa-envelope text-green-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-800">
+                                            <span class="lang-en">Contact us</span>
+                                            <span class="lang-ta">à®Žà®™à¯à®•à®³à¯ˆà®¤à¯ à®¤à¯Šà®Ÿà®°à¯à®ªà¯ à®•à¯Šà®³à¯à®³à¯à®™à¯à®•à®³à¯</span>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                            <span class="lang-en">Get in touch with remarriagematrimony</span>
+                                            <span class="lang-ta">à®µà¯‡à®µà®¾à®•à®¾à®®à¯‡à®Ÿà¯à®°à®¿à®®à¯‹à®©à®¿à®¯à¯à®Ÿà®©à¯ à®¤à¯Šà®Ÿà®°à¯à®ªà¯ à®•à¯Šà®³à¯à®³à¯à®™à¯à®•à®³à¯</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="login.html" class="bg-pink-600 text-white px-4 py-2 rounded-md hover:bg-pink-700">
+                        <span class="lang-en">Login</span>
+                        <span class="lang-ta">à®‰à®³à¯à®¨à¯à®´à¯ˆà®¯</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-600 focus:outline-none" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-nav-menu" class="hidden md:hidden bg-white shadow-lg border-t">
+        <div class="px-4 py-2 space-y-2">
+            <a href="index.html" class="block text-pink-600 font-semibold px-3 py-2 rounded-md">Home</a>
+            <a href="register.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Register</a>
+            <a href="membership.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Premium Plans</a>
+            <a href="login.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Active Members</a>
+            <a href="horoscopic-chatbot.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Astro AI</a>
+             <!-- Search Bar (Mobile) -->
+             <div class="relative">
+                        <input type="text" id="mobileSearchInput" placeholder="Search..." 
+                               class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-full transition-all duration-300"
+                               onkeypress="handleMobileSearchKeyPress(event)">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <button onclick="performMobileSearch()" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+            <a href="login.html" class="block bg-pink-600 text-white px-4 py-2 rounded-md hover:bg-pink-700 text-center">Login</a>
+        </div>
+    </div>
+
+
+
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="px-4 py-3 sm:px-6 sm:py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo and Title Section -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Premium Logo -->
+                        <div class="relative">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center shadow-xl pulse-soft">
+                                <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <!-- Head -->
+                                    <circle cx="12" cy="8" r="4" opacity="0.9"/>
+                                    <!-- Body -->
+                                    <path d="M12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" opacity="0.8"/>
+                                    <!-- Headphones -->
+                                    <path d="M12 1C8.96 1 6.5 3.46 6.5 6.5v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3c0-1.66 1.34-3 3-3s3 1.34 3 3v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3C17.5 3.46 15.04 1 12 1z" opacity="0.9"/>
+                                    <!-- Left earpiece -->
+                                    <circle cx="7" cy="9" r="1.5"/>
+                                    <!-- Right earpiece -->
+                                    <circle cx="17" cy="9" r="1.5"/>
+                                    <!-- Microphone -->
+                                    <path d="M16 11.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5.22-.5.5-.5.5.22.5.5z"/>
+                                    <path d="M15.5 12h-1v2h1v-2z"/>
+                                </svg>
+                            </div>
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
+                        </div>
+
+                        <!-- Title and Subtitle -->
+                        <div>
+                            <h1 class="header-title">VevahaAI Assistant</h1>
+                            <p class="header-subtitle text-sm font-medium">Your intelligent matrimony companion</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center space-x-3">
+                         <button id="language-toggle" onclick="toggleLanguage()" class="bg-white/20 text-white border border-white/30 hover:bg-white/30 hover:border-white/50 p-2.5 rounded-xl transition-all duration-300 hover:scale-110 shadow-lg" title="Switch Language">
+                            <i class="fas fa-language"></i>
+                        </button>
+                        <button onclick="clearChat()" class="bg-white/20 text-white border border-white/30 hover:bg-white/30 hover:border-white/50 p-2.5 rounded-xl transition-all duration-300 hover:scale-110 shadow-lg" title="Clear Chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button onclick="returnToPreviousPage()" class="bg-white/20 text-white border border-white/30 hover:bg-white/30 hover:border-white/50 p-2.5 rounded-xl transition-all duration-300 hover:scale-110 shadow-lg" title="Return to Previous Page">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages-container no-blur" id="chat-messages">
+            <!-- Welcome Section -->
+            <div id="welcome-section" class="welcome-section">
+                <!-- Center Logo -->
+                <div class="mb-8">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center shadow-2xl pulse-soft">
+                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <!-- Head -->
+                            <circle cx="12" cy="8" r="4" opacity="0.9"/>
+                            <!-- Body -->
+                            <path d="M12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" opacity="0.8"/>
+                            <!-- Headphones -->
+                            <path d="M12 1C8.96 1 6.5 3.46 6.5 6.5v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3c0-1.66 1.34-3 3-3s3 1.34 3 3v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3C17.5 3.46 15.04 1 12 1z" opacity="0.9"/>
+                            <!-- Left earpiece -->
+                            <circle cx="7" cy="9" r="1.5"/>
+                            <!-- Right earpiece -->
+                            <circle cx="17" cy="9" r="1.5"/>
+                            <!-- Microphone -->
+                            <path d="M16 11.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5.22-.5.5-.5.5.22.5.5z"/>
+                            <path d="M15.5 12h-1v2h1v-2z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Main Title and Subtitle -->
+                <div class="mb-10">
+                    <h2 class="welcome-title mb-4 sharp-text clear-text">
+                        <span class="lang-en">Welcome to VevahaAI</span>
+                        <span class="lang-ta">à®µà¯‡à®µà®¾à®¹à®¾AIà®•à¯à®•à¯ à®µà®°à®µà¯‡à®±à¯à®•à®¿à®±à¯‹à®®à¯</span>
+                    </h2>
+                    <p class="welcome-subtitle sharp-text clear-text-light">
+                        <span class="lang-en">Your intelligent matrimony companion</span>
+                        <span class="lang-ta">à®‰à®™à¯à®•à®³à¯ à®ªà¯à®¤à¯à®¤à®¿à®šà®¾à®²à®¿ à®®à®£à®®à®•à®³à¯ à®¤à¯à®£à¯ˆ</span>
+                    </p>
+                </div>
+
+                <!-- Enhanced Premium Buttons Grid with Icons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 max-w-5xl">
+                    <button type="button" onclick="handleQuickMessage('How can I create an attractive profile?')" 
+                            class="btn-pink hover-lift p-6 rounded-xl shadow-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-pink-400/30 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user-edit text-2xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold clear-text sharp-text">
+                                <span class="lang-en">How can I create an attractive profile?</span>
+                                <span class="lang-ta">à®Žà®ªà¯à®ªà®Ÿà®¿ à®•à®µà®°à¯à®šà¯à®šà®¿à®•à®°à®®à®¾à®© à®šà¯à®¯à®µà®¿à®µà®°à®®à¯ à®‰à®°à¯à®µà®¾à®•à¯à®•à¯à®µà®¤à¯?</span>
+                            </span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="handleQuickMessage('What are the membership benefits?')" 
+                            class="btn-violet hover-lift p-6 rounded-xl shadow-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-purple-400/30 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-crown text-2xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold clear-text">
+                                <span class="lang-en">What are the membership benefits?</span>
+                                <span class="lang-ta">à®‰à®±à¯à®ªà¯à®ªà®¿à®©à®°à¯ à®¤à®¿à®Ÿà¯à®Ÿà®™à¯à®•à®³à¯ à®Žà®©à¯à®©?</span>
+                            </span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="handleQuickMessage('How do I search for matches?')" 
+                            class="btn-blue hover-lift p-6 rounded-xl shadow-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-400/30 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-search text-2xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold clear-text">
+                                <span class="lang-en">How do I search for matches?</span>
+                                <span class="lang-ta">à®ªà¯Šà®°à¯à®¤à¯à®¤à®™à¯à®•à®³à¯ˆ à®Žà®ªà¯à®ªà®Ÿà®¿ à®¤à¯‡à®Ÿà¯à®µà®¤à¯?</span>
+                            </span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="handleQuickMessage('Tell me about safety features')" 
+                            class="btn-mint hover-lift p-6 rounded-xl shadow-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-green-400/30 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="w-14 h-14 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-2xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold clear-text">
+                                <span class="lang-en">Tell me about safety features</span>
+                                <span class="lang-ta">à®šà®°à®¿à®ªà®¾à®°à¯à®ªà¯à®ªà¯ à®ªà®Ÿà®¿à®•à®³à¯ à®ªà®±à¯à®±à®¿ à®šà¯Šà®²à¯à®²à¯à®™à¯à®•à®³à¯</span>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Helper Text -->
+                <p class="text-base clear-text-light font-medium">
+                    <span class="lang-en">Ask me anything about remarriagematrimony, profile creation, finding matches, or matrimony guidance!</span>
+                    <span class="lang-ta">à®µà¯‡à®µà®¾à®¹à®¾ à®®à®£à®®à®•à®³à¯, à®šà¯à®¯à®µà®¿à®µà®° à®‰à®°à¯à®µà®¾à®•à¯à®•à®®à¯, à®ªà¯Šà®°à¯à®¤à¯à®¤à®™à¯à®•à®³à¯ˆà®•à¯ à®•à®£à¯à®Ÿà®±à®¿à®¤à®²à¯ à®…à®²à¯à®²à®¤à¯ à®®à®£à®®à®•à®³à¯ à®µà®´à®¿à®•à®¾à®Ÿà¯à®Ÿà¯à®¤à®²à¯ à®ªà®±à¯à®±à®¿ à®Žà®©à¯à®©à®¿à®Ÿà®®à¯ à®Žà®¤à¯à®µà¯‡à®©à¯à®®à¯ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯!</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Enhanced Chat Input Section -->
+        <div class="chat-input-container no-blur">
+            <div class="flex items-end space-x-3">
+                <!-- Input Container -->
+                <div class="flex-1 relative">
+                    <div class="input-container rounded-xl flex items-center min-h-[52px]">
+                        <!-- Text Input -->
+                        <textarea 
+                            id="message-input" 
+                            placeholder="Ask VevahaAI about matrimony, matches, profiles..."
+                            class="flex-1 px-4 py-3 resize-none border-0 focus:outline-none focus:ring-0 text-gray-800 placeholder-gray-500 bg-transparent text-sm clear-text sharp-text leading-tight"
+                            rows="1"
+                            maxlength="1000"
+                            onkeydown="handleKeyPress(event)"
+                            oninput="adjustTextareaHeight(this); updateCharCount();"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            style="max-height: 120px; min-height: 44px;"
+                        ></textarea>
+                    </div>
+
+                    <!-- Enhanced Character Counter -->
+                    <div class="flex items-center justify-between mt-2 px-1">
+                        <div class="flex items-center space-x-1 text-xs text-gray-600 bg-white/80 rounded-full px-3 py-1.5 shadow-sm">
+                            <i class="fas fa-shield-alt text-pink-500 text-xs"></i>
+                            <span class="font-semibold clear-text-light">Powered by Krish Cosmos IT Solutions</span>
+                        </div>
+                        <div id="char-count" class="text-xs text-gray-500 bg-white/80 rounded-full px-3 py-1.5 font-semibold clear-text-light">0/1000</div>
+                    </div>
+                </div>
+
+                <!-- Fixed Send Button -->
+                <button 
+                    onclick="sendChatMessage()" 
+                    id="send-button"
+                    class="premium-button send-button text-white rounded-xl shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group-shrink-0"
+                    style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;"
+                    disabled
+                    title="Send message"
+                >
+                    <i class="fas fa-paper-plane text-lg relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"></i>
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-600 to-pink-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load configuration first -->
+    <script src="vevaha-ai-config.js"></script>
+
+    <!-- Domain service verification -->
+    <script src="domain-ai-service.js"></script>
+
+    <!-- AI Chat Integration -->
+    <script src="ai-integration.js"></script>
+
+    <script>
+        // Global variables for chatbot functionality
+        let chatHistoryData = [];
+        let isAITyping = false;
+        let currentUserData = null;
+        let currentChatLanguage = 'en';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('ðŸš€ VevahaAI Chatbot initializing...');
+            console.log('ðŸŒ Domain:', window.location.hostname);
+            console.log('ðŸ”— Current URL:', window.location.href);
+
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+            const charCount = document.getElementById('char-count');
+
+            if (!messageInput || !sendButton || !charCount) {
+                console.error('âŒ Required elements not found');
+                return;
+            }
+
+            // Load saved language preference
+            const savedLanguage = localStorage.getItem('vevahaAI_language');
+            if (savedLanguage && savedLanguage === 'ta') {
+                currentChatLanguage = 'ta';
+                const chatContainer = document.querySelector('.chat-container');
+                chatContainer.classList.add('tamil');
+                messageInput.placeholder = "à®µà¯‡à®µà®¾à®¹à®¾AI-à®¯à®¿à®Ÿà®®à¯ à®®à®£à®®à¯, à®ªà¯Šà®°à¯à®¤à¯à®¤à®®à¯, à®šà¯à®¯à®µà®¿à®µà®°à®™à¯à®•à®³à¯ à®ªà®±à¯à®±à®¿ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯...";
+            }
+
+            // Load user data
+            loadUserData();
+
+            //            // Test AI connectivity
+            testAIConnectivity();
+
+            messageInput.focus();
+
+            console.log('âœ… VevahaAI Chatbot initialized successfully');
+        });
+
+        // Test AI connectivity
+        async function testAIConnectivity() {
+            try {
+                const apiEndpoint = window.VevahaAIConfig ? 
+                    window.VevahaAIConfig.getApiEndpoint() : '/ai/chat';
+
+                console.log('ðŸ” Testing AI connectivity to:', apiEndpoint);
+
+                const testResponse = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: 'Test connectivity',
+                        email: null,
+                        currentPage: 'chatbot',
+                        language: 'en',
+                        timestamp: Date.now()
+                    })
+                });
+
+                if (testResponse.ok) {
+                    const data = await testResponse.json();
+                    console.log('âœ… VevahaAI connectivity test passed:', {
+                        success: data.success,
+                        hasReply: !!data.reply,
+                        model: data.model,
+                        isRealAI: data.isRealAI
+                    });
+                } else {
+                    console.warn('âš ï¸ VevahaAI connectivity test failed:', testResponse.status);
+                }
+            } catch (error) {
+                console.warn('âš ï¸ VevahaAI connectivity test error:', error.message);
+            }
+        }
+
+        function loadUserData() {
+            try {
+                const userData = localStorage.getItem('userData');
+                if (userData) {
+                    currentUserData = JSON.parse(userData);
+                    console.log('User loaded:', currentUserData.email);
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        function adjustTextareaHeight(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatMessage();
+            }
+        }
+
+        function handleQuickMessage(message) {
+            if (!message || isAITyping) return;
+
+            console.log('ðŸ”„ Quick message triggered:', message);
+
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+
+            try {
+                // Hide welcome section first
+                const welcomeSection = document.getElementById('welcome-section');
+                if (welcomeSection) {
+                    welcomeSection.style.display = 'none';
+                }
+
+                // Set message and update UI
+                messageInput.value = message;
+                messageInput.focus();
+                adjustTextareaHeight(messageInput);
+                updateCharCount();
+
+                // Enable send button
+                sendButton.disabled = false;
+
+                // Add visual feedback
+                const clickedButton = event?.target?.closest('button');
+                if (clickedButton) {
+                    clickedButton.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        if (clickedButton.style) {
+                            clickedButton.style.transform = '';
+                        }
+                    }, 150);
+                }
+
+                // Send message after brief delay
+                setTimeout(() => {
+                    sendChatMessage();
+                }, 300);
+
+            } catch (error) {
+                console.error('Error in handleQuickMessage:', error);
+                // showNotification(currentChatLanguage === 'ta' ? 'à®šà¯†à®¯à¯à®¤à®¿ à®…à®©à¯à®ªà¯à®ªà¯à®µà®¤à®¿à®²à¯ à®¤à¯‹à®²à¯à®µà®¿' : 'Failed to send message', 'error');
+            }
+        }
+
+        async function sendChatMessage() {
+            const messageInput = document.getElementById('message-input');
+            let message = messageInput.value.trim(); // Use 'let' as 'message' will be reassigned
+
+            if (!message || isAITyping) {
+                // showNotification(currentChatLanguage === 'ta' ? 'à®šà¯†à®¯à¯à®¤à®¿ à®‰à®³à¯à®³à®¿à®Ÿà®µà¯à®®à¯' : 'Please enter a message', 'info');
+                return;
+            }
+
+            console.log('ðŸ’¬ Sending message:', message.substring(0, 50) + '...');
+
+            // Hide welcome section after first message
+            const welcomeSection = document.getElementById('welcome-section');
+            if (welcomeSection) {
+                welcomeSection.style.display = 'none';
+            }
+
+            // Add user message
+            addChatMessage(message, 'user');
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            updateCharCount();
+
+            // Show typing indicator while AI is processing
+            if (!isAITyping) {
+                // showNotification(currentChatLanguage === 'ta' ? 'AI à®ªà®¤à®¿à®²à®³à®¿à®¤à¯à®¤à¯ à®µà®°à¯à®•à®¿à®±à®¤à¯, à®•à®¾à®¤à¯à®¤à®¿à®°à¯à®•à¯à®•à®µà¯à®®à¯' : 'AI is responding, please wait', 'info');
+                showTypingIndicator();
+            }
+
+            // Apply spell tolerance preprocessing before sending
+            const originalMessage = message;
+            message = preprocessMessageForSpelling(message);
+
+            if (message !== originalMessage && window.VevahaAIConfig && window.VevahaAIConfig.spellTolerance?.showCorrectionToUser) {
+                // Optionally show spell correction notification
+                showSpellCorrectionNotification(originalMessage, message);
+            }
+
+            try {
+                // Use VevahaAI Config to get the correct endpoint
+                const apiEndpoint = window.VevahaAIConfig ? 
+                    window.VevahaAIConfig.getApiEndpoint() : '/ai/chat';
+
+                const requestData = {
+                    message: message,
+                    email: getUserEmail(),
+                    currentPage: 'chatbot',
+                    language: currentChatLanguage === 'ta' ? 'ta' : 'en',
+                    timestamp: Date.now()
+                };
+
+                console.log('ðŸ“¤ Request data:', { 
+                    ...requestData, 
+                    message: requestData.message.substring(0, 50) + '...',
+                    endpoint: apiEndpoint
+                });
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+                const response = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Cache-Control': 'no-cache'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(requestData),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+
+                console.log(`ðŸ“¡ Response status: ${response.status} from ${apiEndpoint}`);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('ðŸ“¥ Error response:', errorText);
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                console.log('ðŸ“¥ Response data received:', {
+                    success: data.success,
+                    hasReply: !!data.reply,
+                    model: data.model,
+                    isRealAI: data.isRealAI
+                });
+
+                hideTypingIndicator();
+
+                // Enhanced response handling with VevahaAI training enforcement
+                if (data.success && data.reply) {
+                    // Apply VevahaAI training enforcement if config is available
+                    let validatedReply = data.reply;
+                    if (window.VevahaAIConfig && window.VevahaAIConfig.enforceTraining) {
+                        validatedReply = window.VevahaAIConfig.enforceTraining(data.reply);
+                    }
+
+                    addChatMessage(validatedReply, 'ai', data.model || 'unknown');
+                    // showNotification(currentChatLanguage === 'ta' ? 'à®ªà®¤à®¿à®²à¯ à®µà®¨à¯à®¤à®¤à¯!' : 'Response received!', 'success');
+                } else if (data.reply) {
+                    let validatedReply = data.reply;
+                    if (window.VevahaAIConfig && window.VevahaAIConfig.enforceTraining) {
+                        validatedReply = window.VevahaAIConfig.enforceTraining(data.reply);
+                    }
+
+                    addChatMessage(validatedReply, 'ai', data.model || 'unknown');
+                    // showNotification(currentChatLanguage === 'ta' ? 'à®ªà®¤à®¿à®²à¯ à®µà®¨à¯à®¤à®¤à¯!' : 'Response received!', 'success');
+                } else {
+                    throw new Error('No reply received from AI');
+                }
+
+            } catch (error) {
+                console.error('âŒ Error sending message:', error);
+                hideTypingIndicator();
+
+                // Enhanced error handling with VevahaAI config
+                let helpfulResponse;
+
+                if (currentChatLanguage === 'ta') {
+                    if (error.name === 'AbortError') {
+                        helpfulResponse = "ðŸ™ à®µà®£à®•à¯à®•à®®à¯! à®®à®©à¯à®©à®¿à®•à¯à®•à®µà¯à®®à¯, à®ªà®¤à®¿à®²à¯ à®…à®³à®¿à®•à¯à®• à®•à¯Šà®žà¯à®šà®®à¯ à®¨à¯‡à®°à®®à¯ à®Žà®Ÿà¯à®¤à¯à®¤à¯à®•à¯à®•à¯Šà®£à¯à®Ÿà®¤à¯. à®‰à®Ÿà®©à®Ÿà®¿ à®‰à®¤à®µà®¿à®•à¯à®•à¯: +91 9487161672 ðŸ“ž\n\nà®¨à®¾à®©à¯ à®µà¯‡à®µà®¾à®¹à®¾ AI - à®‰à®™à¯à®•à®³à¯ à®®à®£à®®à®•à®³à¯ à®•à¯‡à®³à¯à®µà®¿à®•à®³à¯à®•à¯à®•à¯ à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿ à®šà¯†à®¯à¯à®¯à¯à®™à¯à®•à®³à¯! ðŸ’•";
+                    } else {
+                        helpfulResponse = "ðŸ™ à®µà®£à®•à¯à®•à®®à¯! à®¨à®¾à®©à¯ à®µà¯‡à®µà®¾à®¹à®¾ AI. à®‰à®™à¯à®•à®³à¯ à®®à®£à®®à®•à®³à¯ à®ªà®¯à®£à®¤à¯à®¤à®¿à®²à¯ à®‰à®™à¯à®•à®³à¯à®•à¯à®•à¯ à®‰à®¤à®µ à®‡à®™à¯à®•à¯‡ à®‡à®°à¯à®•à¯à®•à®¿à®±à¯‡à®©à¯.\n\nðŸ“ž à®‰à®Ÿà®©à®Ÿà®¿ à®‰à®¤à®µà®¿: +91 9487161672\nðŸ“§ à®®à®¿à®©à¯à®©à®žà¯à®šà®²à¯: support@remarriagematrimony.com\n\nà®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿ à®šà¯†à®¯à¯à®¯à¯à®™à¯à®•à®³à¯ à®…à®²à¯à®²à®¤à¯ à®Žà®™à¯à®•à®³à¯ à®†à®¤à®°à®µà¯ à®•à¯à®´à¯à®µà¯ˆà®¤à¯ à®¤à¯Šà®Ÿà®°à¯à®ªà¯ à®•à¯Šà®³à¯à®³à¯à®™à¯à®•à®³à¯! ðŸ’•";
+                    }
+                } else {
+                    if (error.name === 'AbortError') {
+                        helpfulResponse = "ðŸ™ Vanakkam! Sorry, the response is taking longer than expected. For immediate assistance: +91 9487161672 ðŸ“ž\n\nI'm VevahaAI - please try asking your matrimony question again! ðŸ’•";
+                    } else {
+                        helpfulResponse = "ðŸ™ Vanakkam! I'm VevahaAI, here to help with your matrimony journey.\n\nðŸ“ž Immediate Help: +91 9487161672\nðŸ“§ Email: support@remarriagematrimony.com\n\nPlease try again or contact our support team for personalized assistance! ðŸ’•";
+                    }
+                }
+
+                // Apply VevahaAI training enforcement to error response too
+                if (window.VevahaAIConfig && window.VevahaAIConfig.enforceTraining) {
+                    helpfulResponse = window.VevahaAIConfig.enforceTraining(helpfulResponse);
+                }
+
+                addChatMessage(helpfulResponse, 'ai', 'error_fallback');
+                // showNotification('Error occurred', 'error');
+                // showNotification('Failed to send message. Please try again.', 'error');
+            }
+        }
+
+        function addChatMessage(message, sender, model = null) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-bubble flex ${sender === 'user' ? 'justify-end' : 'justify-start'} mb-6`;
+
+            const isUser = sender === 'user';
+            const avatarGradient = isUser ? 'from-blue-500 to-blue-600' : 'from-pink-500 to-pink-600';
+            const bubbleStyle = isUser ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white' : 'bg-white text-gray-800 border border-gray-100 shadow-lg';
+
+            // Show AI model info for debugging (only in console for now)
+            if (!isUser && model) {
+                console.log(`ðŸ¤– AI Response from: ${model}`);
+            }
+
+            messageDiv.innerHTML = `
+                <div class="flex items-start space-x-3 max-w-2xl ${isUser ? 'flex-row-reverse space-x-reverse' : ''}">
+                    <div class="w-10 h-10 bg-gradient-to-br ${avatarGradient} rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                        ${isUser ? `<i class="fas fa-user text-white text-sm"></i>` : `
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" opacity="0.9"/>
+                                <path d="M12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" opacity="0.8"/>
+                                <path d="M12 1C8.96 1 6.5 3.46 6.5 6.5v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3c0-1.66 1.34-3 3-3s3 1.34 3 3v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3C17.5 3.46 15.04 1 12 1z" opacity="0.9"/>
+                                <circle cx="7" cy="9" r="1.5"/>
+                                <circle cx="17" cy="9" r="1.5"/>
+                                <path d="M16 11.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5.22-.5.5-.5.5.22.5.5z"/>
+                                <path d="M15.5 12h-1v2h1v-2z"/>
+                            </svg>
+                        `}
+                    </div>
+                    <div class="${bubbleStyle} rounded-xl ${isUser ? 'rounded-br-md' : 'rounded-bl-md'} p-4">
+                        <p class="text-sm leading-relaxed ${isUser ? 'user-message-text' : 'ai-message-text'} sharp-text">${formatChatMessage(message)}</p>
+                        <div class="text-xs opacity-70 mt-2 ${isUser ? 'user-message-text' : 'clear-text-light'} sharp-text">
+                            ${new Date().toLocaleTimeString()}${model && !isUser ? ` â€¢ VevahaAI` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+            chatHistoryData.push({ message, sender, model, timestamp: new Date() });
+        }
+
+        function showTypingIndicator() {
+            isAITyping = true;
+            const messagesContainer = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'flex justify-start mb-6';
+
+            typingDiv.innerHTML = `
+                <div class="flex items-start space-x-3 max-w-xl">
+                    <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg pulse-soft">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4" opacity="0.9"/>
+                            <path d="M12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" opacity="0.8"/>
+                            <path d="M12 1C8.96 1 6.5 3.46 6.5 6.5v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3c0-1.66 1.34-3 3-3s3 1.34 3 3v3c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-3C17.5 3.46 15.04 1 12 1z" opacity="0.9"/>
+                            <circle cx="7" cy="9" r="1.5"/>
+                            <circle cx="17" cy="9" r="1.5"/>
+                            <path d="M16 11.5c0 .28-.22.5-.5.5s-.5-.22-.5-.5.22-.5.5-.5.5.22.5.5z"/>
+                            <path d="M15.5 12h-1v2h1v-2z"/>
+                        </svg>
+                    </div>
+                    <div class="bg-white rounded-xl rounded-bl-md p-4 shadow-lg border border-gray-100">
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(typingDiv);
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            isAITyping = false;
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            document.getElementById('send-button').disabled = document.getElementById('message-input').value.trim() === '';
+        }
+
+        function formatChatMessage(text) {
+            if (!text) return '';
+
+            let formatted = escapeHtml(text);
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-pink-600">$1</strong>');
+            formatted = formatted.replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
+            formatted = formatted.replace(/\n/g, '<br>');
+
+            return formatted;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function scrollToBottom() {
+            const messagesContainer = document.getElementById('chat-messages');
+            setTimeout(() => {
+                messagesContainer.scrollTo({
+                    top: messagesContainer.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+
+        function getUserEmail() {
+            try {
+                if (currentUserData && currentUserData.email) {
+                    return currentUserData.email;
+                }
+
+                const userData = localStorage.getItem('userData');
+                if (userData) {
+                    const user = JSON.parse(userData);
+                    return user.email || null;
+                }
+            } catch (error) {
+                console.error('Error getting user email:', error);
+            }
+            return null;
+        }
+
+        function clearChat() {
+            const confirmMessage = currentChatLanguage === 'ta' 
+                ? 'à®…à®°à®Ÿà¯à®Ÿà¯ˆ à®µà®°à®²à®¾à®±à¯à®±à¯ˆ à®…à®´à®¿à®•à¯à®• à®µà®¿à®°à¯à®®à¯à®ªà¯à®•à®¿à®±à¯€à®°à¯à®•à®³à®¾?' 
+                : 'Are you sure you want to clear the chat history?';
+
+            if (confirm(confirmMessage)) {
+                const messagesContainer = document.getElementById('chat-messages');
+                const messages = messagesContainer.querySelectorAll('.message-bubble, #typing-indicator');
+                messages.forEach(msg => msg.remove());
+
+                chatHistoryData = [];
+
+                const welcomeSection = document.getElementById('welcome-section');
+                if (welcomeSection) {
+                    welcomeSection.style.display = 'flex';
+                }
+
+                // showNotification(
+                //     currentChatLanguage === 'ta' ? 'à®…à®°à®Ÿà¯à®Ÿà¯ˆ à®µà¯†à®±à¯à®±à®¿à®•à®°à®®à®¾à®• à®…à®´à®¿à®•à¯à®•à®ªà¯à®ªà®Ÿà¯à®Ÿà®¤à¯!' : 'Chat cleared successfully!', 
+                //     'success'
+                // );
+            }
+        }
+
+        function returnToPreviousPage() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const referrer = urlParams.get('from') || localStorage.getItem('chatbotReferrer');
+
+                if (referrer && referrer !== 'chatbot.html') {
+                    console.log('Returning to:', referrer);
+                    window.location.href = referrer;
+                } else {
+                    if (document.referrer && !document.referrer.includes('chatbot.html')) {
+                        window.location.href = document.referrer;
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }
+
+                localStorage.removeItem('chatbotReferrer');
+
+            } catch (error) {
+                console.error('Error returning to previous page:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-2xl z-50 max-w-sm transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white font-medium`;
+
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'} mr-2"></i>
+                    <span class="clear-text">${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function toggleLanguage() {
+            if (currentChatLanguage === 'en') {
+                currentChatLanguage = 'ta';
+                document.querySelector('.chat-container').classList.add('tamil');
+                document.getElementById('message-input').placeholder = "à®µà¯‡à®µà®¾à®¹à®¾AI-à®¯à®¿à®Ÿà®®à¯ à®®à®£à®®à¯, à®ªà¯Šà®°à¯à®¤à¯à®¤à®®à¯, à®šà¯à®¯à®µà®¿à®µà®°à®™à¯à®•à®³à¯ à®ªà®±à¯à®±à®¿ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯...";
+                addChatMessage("à®¨à®¾à®©à¯ à®‡à®ªà¯à®ªà¯‹à®¤à¯ à®¤à®®à®¿à®´à®¿à®²à¯ à®ªà®¤à®¿à®²à®³à®¿à®ªà¯à®ªà¯‡à®©à¯. à®Žà®©à®•à¯à®•à¯ à®à®¤à¯‡à®©à¯à®®à¯ à®•à¯‡à®³à¯à®µà®¿ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯! ðŸ˜Š", 'ai');
+            } else {
+                currentChatLanguage = 'en';
+                document.querySelector('.chat-container').classList.remove('tamil');
+                document.getElementById('message-input').placeholder = "Ask VevahaAI about matrimony, matches, profiles...";
+                addChatMessage("I'll now respond in English. Ask me anything about matrimony! ðŸ˜Š", 'ai');
+            }
+
+            localStorage.setItem('vevahaAI_language', currentChatLanguage);
+            console.log(`Language switched to: ${currentChatLanguage}`);
+        }
+
+        function updateCharCount() {
+            const messageInput = document.getElementById('message-input');
+            const charCount = document.getElementById('char-count');
+            const sendButton = document.getElementById('send-button');
+
+            if (messageInput && charCount && sendButton) {
+                const length = messageInput.value.trim().length;
+                charCount.textContent = `${length}/1000`;
+
+                // Enable/disable send button
+                const shouldDisable = length === 0 || isAITyping || length > 1000;
+                sendButton.disabled = shouldDisable;
+
+                // Update char count styling
+                charCount.className = 'text-xs text-gray-500';
+                if (length > 900) {
+                    charCount.classList.add('text-red-500');
+                } else if (length > 700) {
+                    charCount.classList.add('text-orange-500');
+                } else {
+                    charCount.classList.add('text-gray-500');
+                }
+            }
+        }
+
+        // Function to preprocess message for spelling tolerance
+        function preprocessMessageForSpelling(message) {
+            // This is a placeholder. Actual implementation would involve:
+            // 1. Language detection (English/Tamil).
+            // 2. Using a spell-checking library or API for the detected language.
+            // 3. Returning the corrected message.
+            // For now, we'll return the original message.
+
+            // Example using a hypothetical library (assuming you have one installed/available)
+            // if (isEnglish(message)) {
+            //     return spellCheckEnglish(message);
+            // } else if (isTamil(message)) {
+            //     return spellCheckTamil(message);
+            // }
+
+            // Simple example: If the message contains "teh", correct it to "the"
+            if (message.toLowerCase().includes('teh')) {
+                return message.replace(/teh/gi, 'the');
+            }
+            // Simple example for Tamil: If the message contains "à®µà®£à®•à®®", correct it to "à®µà®£à®•à¯à®•à®®à¯"
+            if (message.includes('à®µà®£à®•à®®')) {
+                return message.replace(/à®µà®£à®•à®®/g, 'à®µà®£à®•à¯à®•à®®à¯');
+            }
+
+            return message;
+        }
+
+        // Placeholder for language detection (can be replaced with a library)
+        function isEnglish(text) {
+            return /[a-zA-Z]/.test(text) && !/[à®…-à®¹]/.test(text);
+        }
+
+        // Placeholder for language detection (can be replaced with a library)
+        function isTamil(text) {
+            return /[à®…-à®¹]/.test(text);
+        }
+
+        // Placeholder for spell checking English (replace with actual implementation)
+        function spellCheckEnglish(text) {
+            // Example: const corrected = new Typo("en_US").correct(text);
+            // For now, just return the text
+            return text;
+        }
+
+        // Placeholder for spell checking Tamil (replace with actual implementation)
+        function spellCheckTamil(text) {
+            // Implement Tamil spell checking logic here
+            return text;
+        }
+
+        // Function to show a notification for spell correction
+        function showSpellCorrectionNotification(originalMessage, correctedMessage) {
+            if (originalMessage !== correctedMessage) {
+                const notificationMessage = currentChatLanguage === 'ta'
+                    ? `à®‰à®™à¯à®•à®³à¯ à®µà®¾à®°à¯à®¤à¯à®¤à¯ˆ à®¤à®¿à®°à¯à®¤à¯à®¤à®ªà¯à®ªà®Ÿà¯à®Ÿà®¤à¯: "${originalMessage}" -> "${correctedMessage}"`
+                    : `Your text was corrected: "${originalMessage}" -> "${correctedMessage}"`;
+
+                showNotification(notificationMessage, 'info'); // 'info' type for suggestions
+            }
+        }
+    </script>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 w-full mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="sm:col-span-2 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <span class="text-xl sm:text-2xl font-bold">remarriagematrimony</span>
+                    </div>
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Connecting hearts, creating families. Your trusted partner in finding true love.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition duration-300 text-sm sm:text-base">About Us</a></li>
+                        <li><a href="membership.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Premium Plans</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Contact</a></li>
+                        <li><a href="terms.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="privacy-policy.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Privacy Policy</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">FAQ</a></li>
+                        <li><a href="help-center.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Help Center</a></li>
+                        <li><a href="safety-tips.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+                    <div class="space-y-3 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-pink-400 flex-shrink-0"></i>
+                            <span class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base" onclick="copyToClipboard('+91 9487161672', 'Phone number copied!')" title="Click to copy">
+                                +91 9487161672
+                            </span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-pink-400 flex-shrink-0"></i>
+                            <a href="mailto:support@remarriagematrimony.com" class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base break-all" onclick="copyToClipboard('support@remarriagematrimony.com', 'Email copied!')" title="Click to copy or send email">
+                                support@remarriagematrimony.com
+                            </a>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 mt-4 pt-2">
+                            <span class="text-sm text-gray-400">Follow us:</span>
+                            <a href="https://www.instagram.com/remarriagematrimony/" target="_blank" rel="noopener noreferrer"
+                                class="bg-pink-500 text-white w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-pink-600 transition duration-300 transform hover:scale-110">
+                                <i class="fab fa-instagram text-sm:text-base"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@RemarriageMatrimony" target="_blank" rel="noopener noreferrer"
+                                class="bg-red-600 text-white w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-red-700 transition duration-300 transform hover:scale-110">
+                                <i class="fab fa-youtube text-sm:text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+                <p class="text-xs sm:text-sm text-pink-300" id="copyright-text"></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legacy auth CDN scripts removed -->
+    <!-- Legacy auth removed -->
+    <script src="global-settings.js"></script>
+    <script src="watermark-system.js"></script>
+    <script src="script.js"></script>
+    <!-- Domain AI Service Verification -->
+    <script src="domain-ai-service.js"></script>
+
+    <!-- Swiper.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Premium Members Swiper
+        document.addEventListener('DOMContentLoaded', function() {
+            const premiumSwiper = new Swiper('.premium-members-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 15,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                    bulletActiveClass: 'swiper-pagination-bullet-active',
+                },
+                loop: true,
+                centeredSlides: true,
+                grabCursor: true,
+                touchRatio: 1,
+                touchAngle: 45,
+                preventInteractionOnTransition: true,
+                breakpoints: {
+                    480: {
+                        slidesPerView: 1,
+                        spaceBetween: 15,
+                    },
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 25,
+                    },
+                },
+                effect: 'slide',
+                speed: 400,
+                resistance: true,
+                resistanceRatio: 0.85,
+            });
+        });
+    </script>
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-nav-menu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        // Initialize copyright year
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyrightText = document.getElementById('copyright-text');
+            if (copyrightText) {
+                copyrightText.textContent = `Â© ${year} remarriagematrimony. All rights reserved.`;
+            }
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Optionally show a success message
+                const notificationContainer = document.createElement('div');
+                notificationContainer.className = 'fixed top-4 right-4 p-4 rounded-lg shadow-lg bg-green-500 text-white z-50';
+                notificationContainer.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                document.body.appendChild(notificationContainer);
+                setTimeout(() => {
+                    notificationContainer.remove();
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                // Optionally show an error message
+            });
+        }
+
+        // Search suggestions functionality
+        function showSearchSuggestions() {
+            const suggestions = document.getElementById('searchSuggestions');
+            if (suggestions) {
+                suggestions.classList.remove('hidden');
+            }
+        }
+
+        function hideSearchSuggestions() {
+            setTimeout(() => {
+                const suggestions = document.getElementById('searchSuggestions');
+                if (suggestions) {
+                    suggestions.classList.add('hidden');
+                }
+            }, 150);
+        }
+
+        function navigateToPage(url) {
+            window.location.href = url;
+        }
+
+        // Handle search key press for desktop search
+        function handleSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        }
+
+        // Mobile search functionality
+        function handleMobileSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performMobileSearch();
+            }
+        }
+
+        function performMobileSearch() {
+            const mobileSearchInput = document.getElementById('mobileSearchInput');
+            if (mobileSearchInput) {
+                const query = mobileSearchInput.value.trim();
+                if (query) {
+                    const mainSearchInput = document.getElementById('searchInput');
+                    if (mainSearchInput) {
+                        mainSearchInput.value = query;
+                        performSearch();
+                    }
+                } else {
+                    showNotification('Please enter a search term', 'error');
+                }
+            }
+        }
+
+        // Enhanced search functionality
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            if (!searchTerm) {
+                showNotification('Please enter a search term', 'error');
+                return;
+            }
+
+            // Navigation mappings
+            const navigationMappings = {
+                'home': 'index.html',
+                'homepage': 'index.html',
+                'register': 'register.html',
+                'signup': 'register.html',
+                'sign up': 'register.html',
+                'membership': 'membership.html',
+                'plans': 'membership.html',
+                'premium': 'membership.html',
+                'pricing': 'membership.html',
+                'contact': 'contact.html',
+                'contact us': 'contact.html',
+                'about': 'about.html',
+                'about us': 'about.html',
+                'faq': 'faq.html',
+                'help': 'faq.html',
+                'login': 'login.html',
+                'signin': 'login.html',
+                'sign in': 'login.html',
+                'find': 'advanced-search.html',
+                'search': 'advanced-search.html',
+                'find match': 'advanced-search.html',
+                'search match': 'advanced-search.html',
+                'matches': 'matches.html',
+                'messages': 'messages.html',
+                'chat': 'messages.html',
+                'dashboard': 'home.html',
+                'profile': 'profile.html',
+                'requests': 'requests.html',
+                'active members': 'active-members.html',
+                'members': 'active-members.html',
+                'privacy': 'privacy-policy.html',
+                'privacy policy': 'privacy-policy.html',
+                'terms': 'terms.html',
+                'terms and conditions': 'terms.html',
+                'safety': 'safety-tips.html',
+                'safety tips': 'safety-tips.html',
+                'settings': 'settings.html'
+            };
+
+            // Check if search term matches any page
+            const targetPage = navigationMappings[searchTerm];
+            if (targetPage) {
+                window.location.href = targetPage;
+                return;
+            }
+
+            // Check for partial matches
+            for (const [key, value] of Object.entries(navigationMappings)) {
+                if (key.includes(searchTerm) || searchTerm.includes(key)) {
+                    showNotification(`Redirecting to ${key}...`, 'info');
+                    setTimeout(() => {
+                        window.location.href = value;
+                    }, 1000);
+                    return;
+                }
+            }
+
+            // Redirect to search results
+            showNotification('Redirecting to search results...', 'info');
+            setTimeout(() => {
+                window.location.href = `search-results.html?q=${encodeURIComponent(searchTerm)}`;
+            }, 1000);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' :
+                'bg-blue-500'
+            } text-white max-w-sm`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+    <script src="vevaha-ai-widget.js"></script>
+    <script src="premium-member-actions.js"></script>
+<script src="global-search.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body>
+
+
+<script src="language.js"></script>
+</body>
+</html>

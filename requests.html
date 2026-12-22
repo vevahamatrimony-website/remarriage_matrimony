@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+<script src="auth-guard.js"></script><meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Requests - RemarriageMatrimony</title><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"><link href="style.css?v=2" rel="stylesheet"><style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-load-animation {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    
+@media (min-width: 768px) {
+    #appSidebar { transform: translateX(0) !important; top: 4rem; }
+    #sidebarToggle { display: none !important; }
+}
+</style><!-- Supabase disabled for local run --><!--  -->
+<style id="vm-sidebar-css">
+* { font-family: 'Poppins', sans-serif; }
+body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%); background-attachment: fixed; }
+.sidebar-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1rem; border-radius: 0.75rem;
+    color: #475569; font-weight: 500; text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+}
+.sidebar-link::before {
+    content: ''; position: absolute; left: 0; top: 0;
+    height: 100%; width: 3px;
+    background: linear-gradient(180deg, #ec4899, #db2777);
+    transform: scaleY(0); transition: transform 0.3s;
+}
+.sidebar-link:hover::before, .sidebar-link.active::before { transform: scaleY(1); }
+.sidebar-link i { color: inherit; transition: transform 0.3s; }
+.sidebar-link:hover { background: linear-gradient(90deg, #fdf2f8 0%, transparent 100%); color: #db2777; transform: translateX(5px); }
+.sidebar-link:hover i { transform: scale(1.2); }
+.sidebar-link.active { background: linear-gradient(90deg, #fdf2f8 0%, #fce7f3 100%); color: #db2777; font-weight: 600; box-shadow: 0 4px 15px rgba(236,72,153,0.1); }
+</style>
+    <script src="mobile-ux.js" defer></script>
+</head><body class="bg-gradient-to-br from-pink-50 to-white min-h-screen page-load-animation" data-active-nav="requests">
+
+
+<nav class="bg-white border-b border-gray-100 fixed top-0 left-0 right-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <button id="sidebarToggle" class="md:hidden text-gray-600 hover:text-pink-600 focus:outline-none" aria-label="Open navigation">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <a href="home.html" class="flex items-center text-xl font-semibold text-pink-600">
+                <img src="images/vevaha-logo.png" alt="Remarriage" class="w-10 h-10 mr-2">RemarriageMatrimony
+            </a>
+        </div>
+        <div class="relative hidden md:block">
+            <input type="text" id="searchInput" placeholder="Search..."
+                class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-64 transition-all duration-300"
+                onfocus="if(window.showSearchSuggestions)showSearchSuggestions();"
+                onblur="if(window.hideSearchSuggestions)hideSearchSuggestions();"
+                onkeypress="if(window.handleSearchKeyPress)handleSearchKeyPress(event);">
+            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <button onclick="if(window.performSearch)performSearch();" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200">
+                <span class="text-xs font-semibold" id="onlineStatusBadge">Online</span>
+                <button id="onlineToggleBtn" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
+                    style="background-color: #22c55e;" onclick="if(window.handleOnlineToggleClick)handleOnlineToggleClick();">
+                    <span id="toggleSlider" class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform shadow-sm" style="margin-left: 0.125rem;"></span>
+                </button>
+            </div>
+            <div class="relative">
+                <button id="userMenuButton" class="flex items-center space-x-3 px-3 py-2 rounded-full border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 text-white flex items-center justify-center font-bold" id="userInitials">VM</div>
+                    <div class="text-left hidden sm:block">
+                        <p id="navUserName" class="text-sm font-semibold text-gray-900">Member</p>
+                        <p class="text-xs text-gray-500" id="navPlanLabel">Free plan</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                </button>
+                <div id="userMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+                    <a href="profile.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                        <i class="fas fa-id-badge mr-3 text-pink-500"></i> Profile
+                    </a>
+                    <a href="settings.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                        <i class="fas fa-sliders mr-3 text-pink-500"></i> Settings
+                    </a>
+                    <button onclick="if(window.handleLogout)handleLogout();" class="w-full text-left flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                        <i class="fas fa-arrow-right-from-bracket mr-3 text-pink-500"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="relative flex">
+<aside id="appSidebar" class="fixed top-0 md:top-16 left-0 bottom-0 w-60 bg-white border-r border-gray-100 z-40 shadow-lg md:shadow-none" style="transform: translateX(-100%); transition: transform 0.3s; --tw-md: 768px;">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-gray-100 md:hidden">
+        <span class="text-sm font-semibold text-gray-700">Navigation</span>
+        <button id="sidebarClose" class="text-gray-500 hover:text-pink-600" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="px-4 py-6 space-y-1 overflow-y-auto h-full">
+        <a href="home.html" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="active-members-dash.html" class="sidebar-link"><i class="fas fa-users"></i><span>Active Members</span></a>
+        <a href="messages.html" class="sidebar-link"><i class="fas fa-comments"></i><span>Messages</span></a>
+        <a href="interested-profiles.html" class="sidebar-link"><i class="fas fa-star"></i><span>Interested</span></a>
+        <a href="requests.html" class="sidebar-link active"><i class="fas fa-handshake"></i><span>Requests</span></a>
+        <a href="horoscopic-chatbot.html" class="sidebar-link"><i class="fas fa-moon"></i><span>Astro AI</span></a>
+        <a href="connections.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>My Connections</span></a>
+        <a href="account-settings.html" class="sidebar-link"><i class="fas fa-user-edit"></i><span>Edit Profile</span></a>
+        <a href="settings.html" class="sidebar-link"><i class="fas fa-user-cog"></i><span>Settings</span></a>
+        <a href="billing.html" class="sidebar-link"><i class="fas fa-credit-card"></i><span>Billing</span></a>
+    </div>
+</aside>
+<div id="sidebarBackdrop" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden"></div>
+<main class="flex-1 md:ml-60 px-4 sm:px-6 lg:px-8 py-8 pt-24 min-h-screen"> <!-- Navigation --><!-- Main Content Area --><main id="pageMain" class="content flex-1 overflow-y-auto"><!-- Mobile Navigation Menu --><div id="mobile-nav-menu" class="hidden md:hidden bg-white shadow-lg border-t"><div class="px-4 py-2 space-y-2"><a href="index.html" class="block text-pink-600 font-semibold px-3 py-2 rounded-md">Home</a><a href="register.html"
+                    class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Register</a><a href="membership.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Premium
+                    Plans</a><a href="active-members-dash.html"
+                    class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Active Members</a><a href="connections.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">My
+                    Connections</a><a href="horoscopic-chatbot.html"
+                    class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Astro AI</a><!-- Search Bar (Mobile) --><div class="relative"><input type="text" id="mobileSearchInput" placeholder="Search..."
+                        class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-full transition-all duration-300"
+                        onkeypress="handleMobileSearchKeyPress(event)"><i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i><button onclick="performMobileSearch()"
+                        class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600"><i class="fas fa-arrow-right"></i></button></div><a href="login.html"
+                    class="block bg-pink-600 text-white px-4 py-2 rounded-md hover:bg-pink-700 text-center">Login</a></div></div><section class="bg-gradient-to-r from-pink-100 to-pink-200 py-12"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><h1 class="text-3xl font-bold text-gray-800 mb-2"><span>Interest Requests</span></h1><p class="text-gray-600"><span>Manage your sent and received interest requests</span></p></div></section><!-- Page Content --><div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8"><!-- Tab Navigation --><div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="flex border-b border-gray-200">
+                    <button onclick="switchTab('received')" id="receivedTab" class="flex-1 py-4 text-center font-semibold text-pink-600 border-b-2 border-pink-600 transition-all duration-300">
+                        Received <span id="receivedCount" class="ml-1 bg-pink-100 text-pink-600 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                    <button onclick="switchTab('sent')" id="sentTab" class="flex-1 py-4 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:text-pink-600 transition-all duration-300">
+                        Sent <span id="sentCount" class="ml-1 bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                    <button onclick="switchTab('declined')" id="declinedTab" class="flex-1 py-4 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:text-pink-600 transition-all duration-300">
+                        Declined <span id="declinedCount" class="ml-1 bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                </div>
+                <!-- Tab Content -->
+                <div class="p-6">
+                    <!-- Sent Interests Tab --><div id="sentInterestsContent" class="tab-content"><div class="mb-6"><h2 class="text-2xl font-bold text-gray-800 mb-2"><span>Interests You've Sent</span></h2><p class="text-gray-600"><span>Track the status of interests you've expressed</span></p></div><div id="sentInterestsList" class="space-y-4"><!-- Sent interests will be populated here --></div><div id="noSentInterests" class="text-center py-12 hidden"><i class="fas fa-heart text-6xl text-gray-300 mb-4"></i><h3 class="text-xl font-semibold text-gray-600 mb-2"><span>No Interests Sent Yet</span></h3><p class="text-gray-500 mb-6"><span>Start exploring profiles and send interests to potential
+                                    matches</span></p><a href="active-members-dash.html"
+                                class="bg-pink-600 text-white px-6 py-3 rounded-lg hover:bg-pink-700 transition duration-300"><i class="fas fa-search mr-2"></i><span>Find Matches</span></a></div></div><!-- Received Interests Tab --><div id="receivedInterestsContent" class="tab-content hidden"><div class="mb-6"><h2 class="text-2xl font-bold text-gray-800 mb-2"><span>Interests You've Received</span></h2><p class="text-gray-600"><span>Review and respond to interests from potential matches</span></p></div><div id="receivedInterestsList" class="space-y-4"><!-- Received interests will be populated here --></div><div id="noReceivedInterests" class="text-center py-12 hidden"><i class="fas fa-envelope-open text-6xl text-gray-300 mb-4"></i><h3 class="text-xl font-semibold text-gray-600 mb-2"><span>No Interests Received Yet</span></h3><p class="text-gray-500 mb-6"><span>Make your profile more attractive to receive more interests</span></p><a href="account-settings.html"
+                                class="bg-pink-600 text-white px-6 py-3 rounded-lg hover:bg-pink-700 transition duration-300"><i class="fas fa-edit mr-2"></i><span>Enhance Profile</span></a></div></div><!-- Declined Interests Tab --><div id="declinedInterestsContent" class="tab-content hidden"><div class="mb-6"><h2 class="text-2xl font-bold text-gray-800 mb-2"><span>Declined Interests</span></h2><p class="text-gray-600"><span>Review requests that have been declined</span></p></div><div id="declinedInterestsList" class="space-y-4"><!-- Declined interests will be populated here --></div><div id="noDeclinedInterests" class="text-center py-12 hidden"><i class="fas fa-ban text-6xl text-gray-300 mb-4"></i><h3 class="text-xl font-semibold text-gray-600 mb-2"><span>No Declined Requests</span></h3><p class="text-gray-500 mb-6"><span>You do not have any declined requests</span></p></div></div></div></div></div><!-- Footer --><!-- Legacy auth removed --><script src="global-settings.js"></script><script src="watermark-system.js"></script><script src="script.js"></script><script src="mobile-bottom-nav.js"></script><!-- Domain AI Service Verification --><!-- Swiper.js Script --><script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script><script>
+            // Initialize Premium Members Swiper
+            document.addEventListener('DOMContentLoaded', function () {
+                const premiumSwiper = new Swiper('.premium-members-swiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 15,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                        bulletActiveClass: 'swiper-pagination-bullet-active',
+                    },
+                    loop: true,
+                    centeredSlides: true,
+                    grabCursor: true,
+                    touchRatio: 1,
+                    touchAngle: 45,
+                    preventInteractionOnTransition: true,
+                    breakpoints: {
+                        480: {
+                            slidesPerView: 1,
+                            spaceBetween: 15,
+                        },
+                        640: {
+                            slidesPerView: 2,
+                            spaceBetween: 20,
+                        },
+                        1024: {
+                            slidesPerView: 3,
+                            spaceBetween: 25,
+                        },
+                    },
+                    effect: 'slide',
+                    speed: 400,
+                    resistance: true,
+                    resistanceRatio: 0.85,
+                });
+            });
+        </script><script>
+            // Mobile menu toggle
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-nav-menu');
+                if (menu) {
+                    menu.classList.toggle('hidden');
+                }
+            }
+
+            // Initialize copyright year
+            document.addEventListener('DOMContentLoaded', function () {
+                const year = new Date().getFullYear();
+                const copyrightText = document.getElementById('copyright-text');
+                if (copyrightText) {
+                    copyrightText.textContent = `Â© ${year} remarriagematrimony. All rights reserved.`;
+                }
+            });
+
+            // Copy to clipboard function
+            function copyToClipboard(text, message) {
+                navigator.clipboard.writeText(text).then(() => {
+                    // Optionally show a success message
+                    const notificationContainer = document.createElement('div');
+                    notificationContainer.className = 'fixed top-4 right-4 p-4 rounded-lg shadow-lg bg-green-500 text-white z-50';
+                    notificationContainer.innerHTML = `
+                    <div class="flex items-center"><i class="fas fa-check-circle mr-2"></i><span>${message}</span></div>
+                `;
+                    document.body.appendChild(notificationContainer);
+                    setTimeout(() => {
+                        notificationContainer.remove();
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    // Optionally show an error message
+                });
+            }
+
+            // Search suggestions functionality
+            function showSearchSuggestions() {
+                const suggestions = document.getElementById('searchSuggestions');
+                if (suggestions) {
+                    suggestions.classList.remove('hidden');
+                }
+            }
+
+            function hideSearchSuggestions() {
+                setTimeout(() => {
+                    const suggestions = document.getElementById('searchSuggestions');
+                    if (suggestions) {
+                        suggestions.classList.add('hidden');
+                    }
+                }, 150);
+            }
+
+            function navigateToPage(url) {
+                window.location.href = url;
+            }
+
+            // Handle search key press for desktop search
+            function handleSearchKeyPress(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            }
+
+            // Mobile search functionality
+            function handleMobileSearchKeyPress(event) {
+                if (event.key === 'Enter') {
+                    performMobileSearch();
+                }
+            }
+
+            function performMobileSearch() {
+                const mobileSearchInput = document.getElementById('mobileSearchInput');
+                if (mobileSearchInput) {
+                    const query = mobileSearchInput.value.trim();
+                    if (query) {
+                        const mainSearchInput = document.getElementById('searchInput');
+                        if (mainSearchInput) {
+                            mainSearchInput.value = query;
+                            performSearch();
+                        }
+                    } else {
+                        showNotification('Please enter a search term', 'error');
+                    }
+                }
+            }
+
+            // Enhanced search functionality
+            function performSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (!searchInput) return;
+
+                const searchTerm = searchInput.value.trim().toLowerCase();
+
+                if (!searchTerm) {
+                    showNotification('Please enter a search term', 'error');
+                    return;
+                }
+
+                // Navigation mappings
+                const navigationMappings = {
+                    'home': 'index.html',
+                    'homepage': 'index.html',
+                    'register': 'register.html',
+                    'signup': 'register.html',
+                    'sign up': 'register.html',
+                    'membership': 'membership.html',
+                    'plans': 'membership.html',
+                    'premium': 'membership.html',
+                    'pricing': 'membership.html',
+                    'contact': 'contact.html',
+                    'contact us': 'contact.html',
+                    'about': 'about.html',
+                    'about us': 'about.html',
+                    'faq': 'faq.html',
+                    'help': 'faq.html',
+                    'login': 'login.html',
+                    'signin': 'login.html',
+                    'sign in': 'login.html',
+                    'find': 'advanced-search.html',
+                    'search': 'advanced-search.html',
+                    'find match': 'advanced-search.html',
+                    'search match': 'advanced-search.html',
+                    'matches': 'matches.html',
+                    'messages': 'messages.html',
+                    'chat': 'messages.html',
+                    'dashboard': 'home.html',
+                    'profile': 'profile.html',
+                    'requests': 'requests.html',
+                    'active members': 'active-members-dash.html',
+                    'members': 'active-members-dash.html',
+                    'privacy': 'privacy-policy.html',
+                    'privacy policy': 'privacy-policy.html',
+                    'terms': 'terms.html',
+                    'terms and conditions': 'terms.html',
+                    'safety': 'safety-tips.html',
+                    'safety tips': 'safety-tips.html',
+                    'settings': 'settings.html'
+                };
+
+                // Check if search term matches any page
+                const targetPage = navigationMappings[searchTerm];
+                if (targetPage) {
+                    window.location.href = targetPage;
+                    return;
+                }
+
+                // Check for partial matches
+                for (const [key, value] of Object.entries(navigationMappings)) {
+                    if (key.includes(searchTerm) || searchTerm.includes(key)) {
+                        showNotification(`Redirecting to ${key}...`, 'info');
+                        setTimeout(() => {
+                            window.location.href = value;
+                        }, 1000);
+                        return;
+                    }
+                }
+
+                // Redirect to search results
+                showNotification('Redirecting to search results...', 'info');
+                setTimeout(() => {
+                    window.location.href = `search-results.html?q=${encodeURIComponent(searchTerm)}`;
+                }, 1000);
+            }
+
+            // Notification system
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${type === 'success' ? 'bg-green-500' :
+                    type === 'error' ? 'bg-red-500' :
+                        'bg-blue-500'
+                    } text-white max-w-sm`;
+                notification.innerHTML = `
+                <div class="flex items-center"><i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'} mr-2"></i><span>${message}</span></div>
+            `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        </script></main><!-- Close main content --></div><!-- Close app layout -->
+<script src="language.js"></script>
+</main>
+</div>
+
+    <script src="navbar-init.js"></script>
+<script src="api-client.js?v=2"></script>
+<script src="vevaha-ai-widget.js"></script>
+<script src="premium-member-actions.js"></script>
+<script src="global-search.js"></script>
+<script src="full-profile-modal.js"></script>
+<script src="requests.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body></html>

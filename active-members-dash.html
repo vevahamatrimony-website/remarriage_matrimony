@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+
+    <script src="call-manager.js"></script>
+    <script src="auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Members - RemarriageMatrimony</title>
+    <!-- Use standard Tailwind for consistency with home.html -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+            background-attachment: fixed;
+            color: #0f172a;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, #ec4899, #db2777);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .sidebar-link:hover::before,
+        .sidebar-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .sidebar-link:hover {
+            background: linear-gradient(90deg, #fdf2f8 0%, transparent 100%);
+            color: #db2777;
+            transform: translateX(5px);
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(90deg, #fdf2f8 0%, #fce7f3 100%);
+            color: #db2777;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.1);
+        }
+
+        .glass-card {
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.08);
+        }
+
+        .member-card {
+            transition: all 0.3s ease;
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15);
+        }
+
+        .animate-in {
+            animation: slide-in 0.6s ease-out forwards;
+        }
+    </style>
+    <script src="mobile-ux.js" defer></script>
+</head>
+
+<body class="min-h-screen">
+
+    <div class="min-h-screen">
+        <!-- Navbar -->
+        <nav class="bg-white border-b border-gray-100 fixed top-0 left-0 right-0 z-50 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button id="sidebarToggle" class="md:hidden text-gray-600 hover:text-pink-600 focus:outline-none"><i
+                            class="fas fa-bars text-xl"></i></button>
+                    <a href="home.html" class="flex items-center text-xl font-semibold text-pink-600">
+                        <img src="images/vevaha-logo.png" alt="Remarriage" class="w-10 h-10 mr-2">RemarriageMatrimony
+                    </a>
+                </div>
+                <div class="relative hidden md:block">
+                    <input type="text" id="searchInput" placeholder="Search..."
+                        class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-64 transition-all duration-300">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200">
+                        <span class="text-xs font-semibold" id="onlineStatusBadge">Online</span>
+                        <button id="onlineToggleBtn"
+                            class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
+                            style="background-color: #22c55e;" onclick="handleOnlineToggleClick()">
+                            <span id="toggleSlider"
+                                class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform shadow-sm"
+                                style="margin-left: 0.125rem;"></span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button id="userMenuButton"
+                            class="flex items-center space-x-3 px-3 py-2 rounded-full border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 text-white flex items-center justify-center font-bold"
+                                id="userInitials">VM</div>
+                            <div class="text-left hidden sm:block">
+                                <p id="navUserName" class="text-sm font-semibold text-gray-900">Member</p>
+                                <p class="text-xs text-gray-500" id="navPlanLabel">Free plan</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="userMenu"
+                            class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+                            <a href="profile.html"
+                                class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50"><i
+                                    class="fas fa-id-badge mr-3 text-pink-500"></i> Profile</a>
+                            <a href="settings.html"
+                                class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50"><i
+                                    class="fas fa-sliders mr-3 text-pink-500"></i> Settings</a>
+                            <button onclick="handleLogout()"
+                                class="w-full text-left flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50"><i
+                                    class="fas fa-arrow-right-from-bracket mr-3 text-pink-500"></i> Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="relative flex">
+            <!-- Sidebar -->
+            <aside id="appSidebar"
+                class="fixed top-0 md:top-16 left-0 bottom-0 w-60 bg-white border-r border-gray-100 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-lg md:shadow-none">
+                <div class="flex items-center justify-between px-4 py-4 border-b border-gray-100 md:hidden">
+                    <span class="text-sm font-semibold text-gray-700">Navigation</span>
+                    <button id="sidebarClose" class="text-gray-500 hover:text-pink-600"><i
+                            class="fas fa-times"></i></button>
+                </div>
+                <div class="px-4 py-6 space-y-1 overflow-y-auto h-full">
+                    <a href="home.html" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a>
+                    <a href="active-members-dash.html" class="sidebar-link active"><i
+                            class="fas fa-users"></i><span>Active Members</span></a>
+                    <a href="messages.html" class="sidebar-link"><i
+                            class="fas fa-comments"></i><span>Messages</span></a>
+                    <a href="interested-profiles.html" class="sidebar-link"><i
+                            class="fas fa-star"></i><span>Interested</span></a>
+                    <a href="requests.html" class="sidebar-link"><i
+                            class="fas fa-handshake"></i><span>Requests</span></a>
+                    <a href="horoscopic-chatbot.html" class="sidebar-link"><i class="fas fa-moon"></i><span>Astro
+                            AI</span></a>
+                    <a href="connections.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>My
+                            Connections</span></a>
+                    <a href="account-settings.html" class="sidebar-link"><i class="fas fa-user-edit"></i><span>Edit
+                            Profile</span></a>
+                    <a href="settings.html" class="sidebar-link"><i
+                            class="fas fa-user-cog"></i><span>Settings</span></a>
+                </div>
+            </aside>
+            <div id="sidebarBackdrop" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden"></div>
+
+            <!-- Main Content -->
+            <main class="flex-1 md:ml-60 px-4 sm:px-6 lg:px-10 py-8 pt-24">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Header Section -->
+                    <div class="glass-card rounded-[2.5rem] p-8 mb-8 animate-in">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <h1 class="text-3xl font-bold text-gray-900 mb-2">Active Members</h1>
+                                <p class="text-gray-600">Explore verified profiles curated by our administration.
+                                    strictly showing matches for you.</p>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 bg-pink-50 px-6 py-4 rounded-3xl border border-pink-100 shadow-sm">
+                                <div
+                                    class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-pink-500 shadow-sm">
+                                    <i class="fas fa-users-viewfinder text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-pink-500 mb-0.5">
+                                        Total Members</p>
+                                    <p id="profileCount" class="text-2xl font-bold text-pink-600 leading-none">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs & Refine Search Section -->
+                    <div
+                        class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-8 animate-in">
+                        <!-- Toggles -->
+                        <div class="flex p-1 bg-gray-100 rounded-xl w-full md:w-auto gap-2 flex-wrap">
+                            <button id="tab-explore"
+                                class="flex-1 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 text-pink-600 bg-white shadow-sm"
+                                onclick="switchTab('explore')">
+                                <i class="fas fa-search mr-2"></i>Explore Profiles
+                            </button>
+                            <button id="tab-interested"
+                                class="flex-1 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 text-gray-500 hover:text-pink-600"
+                                onclick="switchTab('interested')">
+                                <i class="fas fa-heart mr-2"></i>Interested
+                            </button>
+                            <button id="tab-declined"
+                                class="flex-1 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 text-gray-500 hover:text-pink-600"
+                                onclick="switchTab('declined')">
+                                <i class="fas fa-times-circle mr-2"></i>Declined
+                            </button>
+                            <button id="tab-astro-match"
+                                class="flex-1 md:px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 text-gray-500 hover:text-indigo-600"
+                                onclick="switchTab('astro-match')">
+                                <i class="fas fa-star mr-2"></i>Astro Match
+                            </button>
+                        </div>
+
+                        <!-- Filter Toggle -->
+                        <button id="filterToggleBtn"
+                            class="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl border-2 border-pink-100 text-pink-600 font-bold hover:bg-pink-50 transition-all duration-200">
+                            <i class="fas fa-sliders-h text-sm"></i>
+                            <span>Filter</span>
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Filter Panel -->
+                    <div id="filterPanel"
+                        class="hidden mb-8 bg-white p-6 rounded-2xl shadow-xl border border-pink-50 animate-in">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Member ID -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-id-card mr-2 text-pink-500"></i>Member ID</label>
+                                <input type="text" id="filterMemberId" placeholder="Enter Member ID (e.g. VM12345)"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none font-mono">
+                            </div>
+
+                            <!-- Age Range -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-birthday-cake mr-2 text-pink-500"></i>Age Range</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="filterAgeFrom" placeholder="Min"
+                                        class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                                    <span class="text-gray-300">-</span>
+                                    <input type="number" id="filterAgeTo" placeholder="Max"
+                                        class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Marital Status -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-heart mr-2 text-pink-500"></i>Marital Status</label>
+                                <select id="filterMaritalStatus"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                                    <option value="">Any Status</option>
+                                    <option value="never-married">Never Married</option>
+                                    <option value="divorced">Divorced</option>
+                                    <option value="widowed">Widowed</option>
+                                    <option value="awaiting-divorce">Awaiting Divorce</option>
+                                </select>
+                            </div>
+
+                            <!-- Religion -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-pray mr-2 text-pink-500"></i>Religion</label>
+                                <input type="text" id="filterReligion" placeholder="e.g. Hindu, Christian"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Community (Caste) -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-users mr-2 text-pink-500"></i>Community (Caste)</label>
+                                <input type="text" id="filterCaste" placeholder="e.g. Vishwakarma"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Star (Nakshatra) -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-star mr-2 text-pink-500"></i>Star (Nakshatra)</label>
+                                <input type="text" id="filterStar" placeholder="e.g. Rohini, Ashwini"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Rasi -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-moon mr-2 text-pink-500"></i>Rasi (Zodiac)</label>
+                                <input type="text" id="filterRasi" placeholder="e.g. Mesham, Rishabam"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Lagnam -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-sun mr-2 text-pink-500"></i>Lagnam</label>
+                                <input type="text" id="filterLagnam" placeholder="e.g. Simmam, Kanni"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Education -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-graduation-cap mr-2 text-pink-500"></i>Education</label>
+                                <input type="text" id="filterEducation" placeholder="e.g. B.E, B.Tech, Master's, MCA"
+                                    list="educationFilterSuggestions"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                                <datalist id="educationFilterSuggestions">
+                                    <option value="B.E / B.Tech / Engineering">
+                                    <option value="Master's / M.E / M.Tech / MCA / MBA">
+                                    <option value="Bachelor's Degree / B.Sc / B.Com / BCA">
+                                    <option value="Diploma / ITI">
+                                    <option value="Doctorate / PhD">
+                                    <option value="B.E">
+                                    <option value="B.Tech">
+                                    <option value="M.E">
+                                    <option value="M.Tech">
+                                    <option value="MCA">
+                                    <option value="MBA">
+                                    <option value="B.Sc">
+                                    <option value="M.Sc">
+                                    <option value="High School / Intermediate">
+                                </datalist>
+                            </div>
+
+                            <!-- Occupation -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-briefcase mr-2 text-pink-500"></i>Occupation</label>
+                                <input type="text" id="filterOccupation" placeholder="e.g. Software Engineer"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Annual Income -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-wallet mr-2 text-pink-500"></i>Annual Income</label>
+                                <input type="text" id="filterIncome" placeholder="e.g. 5 Lakhs - 10 Lakhs"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- State -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-map mr-2 text-pink-500"></i>State</label>
+                                <input type="text" id="filterState" placeholder="e.g. Tamil Nadu"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- City / Native Place -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider"><i
+                                        class="fas fa-city mr-2 text-pink-500"></i>City / Native Place</label>
+                                <input type="text" id="filterCity" placeholder="e.g. Chennai, Madurai"
+                                    class="w-full p-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-pink-500 focus:bg-white transition-all outline-none">
+                            </div>
+
+                            <!-- Reset/Apply Buttons -->
+                            <div class="lg:col-span-4 flex justify-end gap-3 pt-6 border-t border-gray-50">
+                                <button id="clearFiltersBtn"
+                                    class="px-6 py-2.5 rounded-xl text-gray-500 hover:text-gray-800 font-bold text-sm transition-colors">Clear
+                                    All</button>
+                                <button id="applyFiltersBtn"
+                                    class="bg-gradient-to-r from-pink-600 to-pink-700 text-white px-10 py-3 rounded-xl font-bold hover:shadow-lg transition-all transform hover:-translate-y-0.5">Apply
+                                    Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profiles Grid -->
+                    <div id="membersContainer"
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <!-- Members will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="flex flex-col items-center justify-center py-20 animate-in">
+                        <div
+                            class="w-16 h-16 border-4 border-pink-100 border-t-pink-500 rounded-full animate-spin shadow-sm">
+                        </div>
+                        <p class="mt-6 text-gray-500 font-medium">Fetching active matches...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState"
+                        class="hidden flex flex-col items-center justify-center py-20 text-center animate-in">
+                        <div
+                            class="w-24 h-24 bg-pink-100 rounded-[2rem] flex items-center justify-center mb-6 shadow-sm">
+                            <i class="fas fa-user-slash text-4xl text-pink-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">No Profiles Found</h3>
+                        <p class="text-gray-600 max-w-md">We couldn't find any curated profiles matching your preference
+                            at the moment. Please check back soon.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Full Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeProfileModal()"></div>
+        <div class="relative w-full max-w-4xl bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col"
+            style="max-height: 85vh;">
+            <div
+                class="bg-gradient-to-br from-pink-500 to-purple-600 p-8 text-white flex justify-between items-center shrink-0">
+                <div>
+                    <h2 class="text-2xl font-bold">Member Details</h2>
+                    <p class="text-pink-100 text-sm mt-1">Verified Profile Information</p>
+                </div>
+                <button onclick="closeProfileModal()"
+                    class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition">
+                    <i class="fas fa-times text-xl text-white"></i>
+                </button>
+            </div>
+            <div class="flex-1 min-h-0 overflow-y-auto p-8 bg-gray-50/50">
+                <div id="modalProfileContent" class="grid md:grid-cols-2 gap-8"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api-client.js?v=2"></script>
+    <script src="navbar-init.js"></script>
+    <script src="member-card-component.js"></script>
+    <script src="vevaha-ai-widget.js"></script>
+    <script src="full-profile-modal.js"></script>
+    <script src="language.js"></script>
+    <script src="watermark-system.js"></script>
+    <script src="mobile-bottom-nav.js"></script>
+    <script src="active_members_dash.js"></script>
+    <script src="astro-match.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body>
+
+</html>

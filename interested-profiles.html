@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+
+    <script src="auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interested Profiles - RemarriageMatrimony</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css?v=2" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .page-load-animation { animation: fadeInUp 0.6s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (min-width: 768px) {
+            #appSidebar { transform: translateX(0) !important; top: 4rem; }
+            #sidebarToggle { display: none !important; }
+        }
+    </style>
+    <style id="vm-sidebar-css">
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%); background-attachment: fixed; }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.75rem 1rem; border-radius: 0.75rem;
+            color: #475569; font-weight: 500; text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .sidebar-link::before {
+            content: ''; position: absolute; left: 0; top: 0;
+            height: 100%; width: 3px;
+            background: linear-gradient(180deg, #ec4899, #db2777);
+            transform: scaleY(0); transition: transform 0.3s;
+        }
+        .sidebar-link:hover::before, .sidebar-link.active::before { transform: scaleY(1); }
+        .sidebar-link i { color: inherit; transition: transform 0.3s; }
+        .sidebar-link:hover { background: linear-gradient(90deg, #fdf2f8 0%, transparent 100%); color: #db2777; transform: translateX(5px); }
+        .sidebar-link:hover i { transform: scale(1.2); }
+        .sidebar-link.active { background: linear-gradient(90deg, #fdf2f8 0%, #fce7f3 100%); color: #db2777; font-weight: 600; box-shadow: 0 4px 15px rgba(236,72,153,0.1); }
+    </style>
+    <script src="mobile-ux.js" defer></script>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-white min-h-screen page-load-animation" data-active-nav="interested">
+
+    <nav class="bg-white border-b border-gray-100 fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="sidebarToggle" class="md:hidden text-gray-600 hover:text-pink-600 focus:outline-none" aria-label="Open navigation">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <a href="home.html" class="flex items-center text-xl font-semibold text-pink-600">
+                    <img src="images/vevaha-logo.png" alt="Remarriage" class="w-10 h-10 mr-2">RemarriageMatrimony
+                </a>
+            </div>
+            <div class="relative hidden md:block">
+                <input type="text" id="searchInput" placeholder="Search..."
+                    class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-64 transition-all duration-300"
+                    onfocus="if(window.showSearchSuggestions)showSearchSuggestions();"
+                    onblur="if(window.hideSearchSuggestions)hideSearchSuggestions();"
+                    onkeypress="if(window.handleSearchKeyPress)handleSearchKeyPress(event);">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <button onclick="if(window.performSearch)performSearch();" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200">
+                    <span class="text-xs font-semibold" id="onlineStatusBadge">Online</span>
+                    <button id="onlineToggleBtn" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
+                        style="background-color: #22c55e;" onclick="if(window.handleOnlineToggleClick)handleOnlineToggleClick();">
+                        <span id="toggleSlider" class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform shadow-sm" style="margin-left: 0.125rem;"></span>
+                    </button>
+                </div>
+                <div class="relative">
+                    <button id="userMenuButton" class="flex items-center space-x-3 px-3 py-2 rounded-full border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 text-white flex items-center justify-center font-bold" id="userInitials">VM</div>
+                        <div class="text-left hidden sm:block">
+                            <p id="navUserName" class="text-sm font-semibold text-gray-900">Member</p>
+                            <p class="text-xs text-gray-500" id="navPlanLabel">Free plan</p>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                    </button>
+                    <div id="userMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+                        <a href="profile.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                            <i class="fas fa-id-badge mr-3 text-pink-500"></i> Profile
+                        </a>
+                        <a href="settings.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                            <i class="fas fa-sliders mr-3 text-pink-500"></i> Settings
+                        </a>
+                        <button onclick="if(window.handleLogout)handleLogout();" class="w-full text-left flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-pink-50">
+                            <i class="fas fa-arrow-right-from-bracket mr-3 text-pink-500"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative flex">
+        <aside id="appSidebar" class="fixed top-0 md:top-16 left-0 bottom-0 w-60 bg-white border-r border-gray-100 z-40 shadow-lg md:shadow-none" style="transform: translateX(-100%); transition: transform 0.3s;">
+            <div class="flex items-center justify-between px-4 py-4 border-b border-gray-100 md:hidden">
+                <span class="text-sm font-semibold text-gray-700">Navigation</span>
+                <button id="sidebarClose" class="text-gray-500 hover:text-pink-600" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="px-4 py-6 space-y-1 overflow-y-auto h-full">
+                <a href="home.html" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a>
+                <a href="active-members-dash.html" class="sidebar-link"><i class="fas fa-users"></i><span>Active Members</span></a>
+                <a href="messages.html" class="sidebar-link"><i class="fas fa-comments"></i><span>Messages</span></a>
+                <a href="interested-profiles.html" class="sidebar-link active"><i class="fas fa-star"></i><span>Interested</span></a>
+                <a href="requests.html" class="sidebar-link"><i class="fas fa-handshake"></i><span>Requests</span></a>
+                <a href="horoscopic-chatbot.html" class="sidebar-link"><i class="fas fa-moon"></i><span>Astro AI</span></a>
+                <a href="connections.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>My Connections</span></a>
+                <a href="account-settings.html" class="sidebar-link"><i class="fas fa-user-edit"></i><span>Edit Profile</span></a>
+                <a href="settings.html" class="sidebar-link"><i class="fas fa-user-cog"></i><span>Settings</span></a>
+                <a href="billing.html" class="sidebar-link"><i class="fas fa-credit-card"></i><span>Billing</span></a>
+            </div>
+        </aside>
+        <div id="sidebarBackdrop" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-60 px-4 sm:px-6 lg:px-8 py-8 pt-24 min-h-screen">
+            <section class="bg-gradient-to-r from-pink-100 to-pink-200 py-10 rounded-2xl mb-8 shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-3 flex items-center justify-center gap-3">
+                        <i class="fas fa-heart text-pink-600"></i> My Interested Profiles
+                    </h1>
+                    <p class="text-base sm:text-lg text-gray-600 mb-6">Profiles you've expressed interest in or liked</p>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-sm">
+                        <div class="flex items-center bg-white/80 backdrop-blur px-4 py-2 rounded-xl shadow-sm border border-pink-100">
+                            <i class="fas fa-heart text-pink-500 mr-2"></i>
+                            <span class="text-gray-700 font-medium">Total Interests: <span id="totalInterests" class="font-bold text-pink-600">0</span></span>
+                        </div>
+                        <div class="flex items-center bg-white/80 backdrop-blur px-4 py-2 rounded-xl shadow-sm border border-pink-100">
+                            <i class="fas fa-reply text-green-500 mr-2"></i>
+                            <span class="text-gray-700 font-medium">Responses: <span id="totalResponses" class="font-bold text-green-600">0</span></span>
+                        </div>
+                        <div class="flex items-center bg-white/80 backdrop-blur px-4 py-2 rounded-xl shadow-sm border border-pink-100">
+                            <i class="fas fa-clock text-blue-500 mr-2"></i>
+                            <span class="text-gray-700 font-medium">Pending: <span id="totalPending" class="font-bold text-blue-600">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="max-w-7xl mx-auto">
+                <!-- Filter Options -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+                    <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+                        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                            <button onclick="filterInterests('all')" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-pink-600 text-white shadow-sm transition-all" data-filter="all">All Interests</button>
+                            <button onclick="filterInterests('pending')" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 border border-gray-200 hover:bg-pink-50 transition-all" data-filter="pending">Pending</button>
+                            <button onclick="filterInterests('accepted')" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 border border-gray-200 hover:bg-pink-50 transition-all" data-filter="accepted">Accepted</button>
+                            <button onclick="filterInterests('declined')" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 border border-gray-200 hover:bg-pink-50 transition-all" data-filter="declined">Declined</button>
+                        </div>
+                        <span id="profileCount" class="text-gray-500 text-sm font-semibold">0 profiles found</span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="text-center py-16">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-pink-200 border-t-pink-600"></div>
+                    <p class="mt-4 text-gray-600 font-medium">Loading your interested profiles...</p>
+                </div>
+
+                <!-- Profiles Grid Container -->
+                <div id="interestedProfilesContainer">
+                    <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden text-center py-16">
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-10 max-w-lg mx-auto">
+                        <div class="w-20 h-20 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-5">
+                            <i class="fas fa-heart-broken text-4xl text-pink-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">No Interested Profiles Yet</h3>
+                        <p class="text-gray-500 mb-6 text-sm">You haven't expressed interest in any profiles yet. Explore matches to build your wishlist!</p>
+                        <div class="flex justify-center gap-4">
+                            <a href="active-members-dash.html" class="bg-gradient-to-r from-pink-600 to-pink-700 text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition-all"><i class="fas fa-search mr-2"></i>Find Matches</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="global-settings.js"></script>
+    <script src="api-client.js"></script>
+    <script src="full-profile-modal.js"></script>
+    <script src="interested-profiles.js"></script>
+    <script src="language.js"></script>
+    <script src="mobile-bottom-nav.js"></script>
+    <script src="navbar-init.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Remarriage Matrimony</title>
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/admin/admin.css?v=roles2" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="side-brand">
+            <img src="/images/vevaha-logo.png" alt="">
+            <div>Remarriage Admin<small>Control panel</small></div>
+        </div>
+        <nav>
+            <button class="nav-item" data-view="dashboard"><i class="fas fa-gauge-high"></i> Dashboard</button>
+            <button class="nav-item" data-view="members"><i class="fas fa-users"></i> Members</button>
+            <button class="nav-item" data-view="kyc"><i class="fas fa-id-card"></i> KYC Verification <span class="nav-badge" id="kycBadge" hidden></span></button>
+            <button class="nav-item" data-view="payments"><i class="fas fa-indian-rupee-sign"></i> Payments</button>
+            <button class="nav-item" data-view="manualpay"><i class="fas fa-qrcode"></i> Manual Payments <span class="nav-badge" id="mpBadge" hidden></span></button>
+            <button class="nav-item" data-view="enquiries"><i class="fas fa-envelope-open-text"></i> Enquiries <span class="nav-badge" id="enquiryBadge" hidden></span></button>
+            <button class="nav-item" data-view="share"><i class="fas fa-share-nodes"></i> Share Profiles</button>
+            <button class="nav-item" data-view="usage"><i class="fas fa-chart-pie"></i> Usage</button>
+            <button class="nav-item owner-only" data-view="packages"><i class="fas fa-box-open"></i> Membership Packages</button>
+            <button class="nav-item owner-only" data-view="series"><i class="fas fa-hashtag"></i> Member ID Series</button>
+            <button class="nav-item" data-view="import"><i class="fas fa-file-import"></i> Import Members</button>
+            <button class="nav-item owner-only" data-view="staff"><i class="fas fa-user-shield"></i> Manage Staff</button>
+            <button class="nav-item" data-view="credentials"><i class="fab fa-whatsapp"></i> Login Credentials <span class="nav-badge" id="credBadge" hidden></span></button>
+        </nav>
+        <div class="side-foot">
+            <a class="nav-item" href="/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> View website</a>
+            <button class="nav-item" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Sign out</button>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="btn btn-ghost icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <h2 id="viewTitle">Dashboard</h2>
+            <div class="spacer"></div>
+            <button class="btn btn-sm" id="refreshBtn" title="Refresh"><i class="fas fa-rotate"></i></button>
+            <span class="role-pill" id="rolePill" hidden></span>
+            <div class="who"><span id="adminEmail"></span><div class="avatar" id="adminAvatar">A</div></div>
+            <button class="btn btn-sm btn-ghost" id="topLogoutBtn" title="Sign out" style="color:#ef4444;margin-left:4px"><i class="fas fa-right-from-bracket"></i></button>
+        </header>
+
+        <section class="content" id="view-dashboard" hidden>
+            <div class="staff-welcome staff-only" id="staffWelcome"></div>
+            <div class="quick-actions" id="quickActions">
+                <button class="qa" data-qa-dash="add"><i class="fas fa-user-plus"></i><span>Add member</span></button>
+                <button class="qa" data-qa-dash="payment"><i class="fas fa-indian-rupee-sign"></i><span>Manual payment</span></button>
+                <button class="qa" data-qa-dash="import"><i class="fas fa-file-import"></i><span>Import Excel</span></button>
+                <button class="qa" data-qa-dash="kyc"><i class="fas fa-id-card"></i><span>Review KYC</span></button>
+                <button class="qa" data-qa-dash="membership"><i class="fas fa-crown"></i><span>Upgrade / extend plan</span></button>
+            </div>
+            <div class="stats" id="stats"><div class="loading">Loading…</div></div>
+
+            <h2 class="dash-h">Needs action</h2>
+            <div class="grid-2" style="margin-top:0">
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-hourglass-half" style="color:var(--amber)"></i> Plans expiring soon</h3><span class="badge b-amber" id="dashExpiringBadge"></span></div>
+                    <div id="dashExpiring"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-cart-arrow-down" style="color:var(--red)"></i> Incomplete checkouts (last 30 days)</h3><span class="badge b-red" id="dashCheckoutsBadge"></span></div>
+                    <div id="dashCheckouts"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-key" style="color:var(--violet)"></i> Waiting on first login</h3><button class="btn btn-sm" data-goto="credentials">Open credentials</button></div>
+                    <div id="dashFirstLogin"><div class="loading">Loading…</div></div>
+                </div>
+            </div>
+
+            <h2 class="dash-h">Trends</h2>
+            <div class="grid-2" style="margin-top:0">
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-chart-column" style="color:var(--brand)"></i> New members per day — last 30 days</h3><span class="chart-total" id="regTotal"></span></div>
+                    <div id="dashRegChart" class="chart-wrap"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-users-viewfinder" style="color:var(--blue)"></i> Joining summary — last 30 days</h3></div>
+                    <div id="dashRegSummary"><div class="loading">Loading…</div></div>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-indian-rupee-sign" style="color:var(--green)"></i> Revenue per month — last 12 months</h3><button class="btn btn-sm" data-goto="payments">Open ledger</button></div>
+                    <div id="dashRevChart"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-layer-group" style="color:var(--violet)"></i> Members by plan</h3><button class="btn btn-sm" data-goto="packages">Packages</button></div>
+                    <div id="dashPlanMix"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-location-dot" style="color:var(--brand)"></i> Members by city / series</h3><button class="btn btn-sm" data-goto="series">Series</button></div>
+                    <div id="dashSeries"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-bolt" style="color:var(--amber)"></i> Activity this week</h3></div>
+                    <div id="dashActivity"><div class="loading">Loading…</div></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-user-plus" style="color:var(--brand)"></i> Today's new registrations</h3>
+                        <button class="btn btn-sm" data-goto="members" data-type="live" data-filter="today">View all</button></div>
+                    <div id="todayList"><div class="loading">Loading…</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-id-card" style="color:var(--amber)"></i> Waiting for KYC review</h3>
+                        <button class="btn btn-sm" data-goto="kyc">Open queue</button></div>
+                    <div id="kycPreview"><div class="loading">Loading…</div></div>
+                </div>
+            </div>
+            <div class="panel" style="margin-top:16px">
+                <div class="panel-head"><h3><i class="fas fa-clock-rotate-left" style="color:var(--muted)"></i> Recent admin activity</h3></div>
+                <div id="dashAudit"><div class="loading">Loading…</div></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-members" hidden>
+            <div class="panel">
+                <div class="toolbar">
+                    <div class="seg" id="typeSeg">
+                        <button data-type="all">All</button>
+                        <button data-type="live">Live</button>
+                        <button data-type="offline">Offline</button>
+                    </div>
+                    <select id="filterSel"></select>
+                    <select id="genderSel">
+                        <option value="">Any gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <select id="planSel" hidden>
+                        <option value="">Any plan</option>
+                        <option value="silver">Silver</option>
+                        <option value="gold">Gold</option>
+                        <option value="diamond">Diamond</option>
+                        <option value="vip">VIP</option>
+                    </select>
+                    <select id="seriesSel"><option value="">Any city / source</option></select>
+                    <input type="search" id="searchBox" placeholder="Search name, member ID, phone, email, city…">
+                    <button class="btn btn-primary" id="addMemberBtn"><i class="fas fa-user-plus"></i> Add member</button>
+                </div>
+                <div class="result-bar" id="memberResultBar"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Member</th><th>Type</th><th>Contact</th><th>Plan</th><th>Status</th><th>Joined</th><th style="text-align:right">Actions</th></tr></thead>
+                        <tbody id="memberRows"></tbody>
+                    </table>
+                </div>
+                <div class="pager"><span id="pagerInfo"></span><div><button class="btn btn-sm" id="prevPage">‹ Prev</button> <button class="btn btn-sm" id="nextPage">Next ›</button></div></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-kyc" hidden>
+            <div class="panel" style="margin-bottom:16px">
+                <div class="toolbar">
+                    <div class="seg" id="kycSeg">
+                        <button data-status="pending">Pending <span id="kycCountPending"></span></button>
+                        <button data-status="verified">Verified <span id="kycCountVerified"></span></button>
+                        <button data-status="rejected">Rejected <span id="kycCountRejected"></span></button>
+                        <button data-status="all">All</button>
+                    </div>
+                    <input type="search" id="kycSearch" placeholder="Search name, member ID, mobile, email…">
+                </div>
+                <div class="panel-body" style="font-size:12px;color:var(--muted)">
+                    Open each proof to view it, mark it <i class="fas fa-check" style="color:var(--green)"></i> valid or <i class="fas fa-xmark" style="color:var(--red)"></i> not valid,
+                    and use <b>Check</b> to look up Voter ID, PAN, Driving Licence or Passport numbers in government records (SurePass). Rejection reasons are shown to the member on their account page.
+                </div>
+            </div>
+            <div class="kyc-list" id="kycList"><div class="loading">Loading…</div></div>
+        </section>
+
+        <section class="content" id="view-series" hidden>
+            <div class="panel" style="margin-bottom:16px">
+                <div class="panel-body series-intro">
+                    <div><b>How member IDs work</b><br>
+                    Every ID is <code>VM</code> + <b>2-digit series</b> + <b>6 digits</b>, e.g. <code>VM<b>20</b>000123</code>.
+                    Online self-registrations use <b>VM10–VM19</b>. Imports whose district has no series get <b>VM90–VM99</b>. Give each city / district its own starting number (<b>20–89</b>) so you can tell where a profile came from just by its ID.</div>
+                    <button class="btn btn-primary" id="addSeriesBtn"><i class="fas fa-plus"></i> Add city series</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Series</th><th>City / source</th><th>Members</th><th>Last ID</th><th>Next ID</th><th>Random numbers</th><th>Active</th><th style="text-align:right">Actions</th></tr></thead>
+                    <tbody id="seriesRows"></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-import" hidden>
+            <div class="grid-2" style="margin-top:0">
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-file-excel" style="color:var(--green)"></i> Import from Excel / CSV</h3></div>
+                    <div class="panel-body import-steps">
+                        <div class="step"><span class="step-no">1</span><div><b>Download the template</b><br><small>Fill one member per row. <b>Full Name, Mobile Number, Gender</b> are required; everything else is optional. The District column picks the member ID series.</small><br>
+                            <a class="btn btn-sm" href="/api/admin/import/template" style="margin-top:8px"><i class="fas fa-download"></i> Download template (.xlsx)</a></div></div>
+                        <div class="step"><span class="step-no">2</span><div><b>Upload the filled file</b><br><small>.xlsx, .xls or .csv, up to 5000 rows. You'll see a preview before anything is created.</small><br>
+                            <label class="btn btn-sm btn-primary" style="margin-top:8px"><i class="fas fa-upload"></i> Choose file<input type="file" id="importFile" accept=".xlsx,.xls,.csv" hidden></label>
+                            <span id="importFileName" style="font-size:12px;color:var(--muted);margin-left:6px"></span></div></div>
+                        <div class="step"><span class="step-no">3</span><div><b>Share login details</b><br><small>New members log in with their mobile number and temporary password <b>123456</b>, then set their own password. Send details from <a href="#credentials" data-goto="credentials">Login Credentials</a>.</small></div></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h3><i class="fas fa-user-check" style="color:var(--brand)"></i> Activate offline members</h3></div>
+                    <div class="panel-body">
+                        <p style="margin-top:0;color:#4b5563;font-size:13px">Create website logins for members added offline. They <b>keep their existing member ID</b>, log in with their mobile number and password <b>123456</b>, and are then removed from the offline list.</p>
+                        <div id="offlineSummary" style="font-size:13px;margin-bottom:12px">Loading…</div>
+                        <button class="btn btn-primary" id="activateAllBtn"><i class="fas fa-bolt"></i> Review &amp; activate all</button>
+                        <small style="display:block;margin-top:8px;color:var(--muted)">To activate just one member, use <b>Create login account</b> in that member's ⋮ menu.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="panel" id="importPreview" hidden style="margin-top:16px"></div>
+        </section>
+
+        <section class="content" id="view-credentials" hidden>
+            <div class="panel">
+                <div class="toolbar">
+                    <div class="seg" id="credSeg">
+                        <button data-status="pending">Default password <span id="credCountPending"></span></button>
+                        <button data-status="changed">Password changed <span id="credCountChanged"></span></button>
+                        <button data-status="all">All imported <span id="credCountAll"></span></button>
+                    </div>
+                    <input type="search" id="credSearch" placeholder="Search name, member ID, mobile, city…">
+                </div>
+                <div class="panel-body" style="padding-bottom:0;font-size:12px;color:var(--muted)" id="credHint"></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Member</th><th>Login ID</th><th>Imported</th><th>Status</th><th style="text-align:right">Share / actions</th></tr></thead>
+                    <tbody id="credRows"></tbody>
+                </table></div>
+                <div class="pager"><span id="credPagerInfo"></span><div><button class="btn btn-sm" id="credPrev">‹ Prev</button> <button class="btn btn-sm" id="credNext">Next ›</button></div></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-packages" hidden>
+            <div class="panel" style="margin-bottom:16px"><div class="panel-body" style="font-size:13px;color:#4b5563;line-height:1.7">
+                Edit prices and details of each package. Changes show on the website and are charged at checkout within about a minute.
+                <b>Members who already paid keep their plan and expiry date.</b> Prices are entered without GST — 18% GST is added automatically.
+            </div></div>
+            <div class="pkg-grid" id="pkgGrid"><div class="loading">Loading…</div></div>
+            <div class="panel" style="margin-top:16px">
+                <div class="panel-head"><h3><i class="fas fa-clock-rotate-left" style="color:var(--brand)"></i> Change history</h3></div>
+                <div class="table-wrap"><table><thead><tr><th>When</th><th>Package</th><th>Changed</th><th>By</th></tr></thead><tbody id="pkgHistory"></tbody></table></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-manualpay" hidden>
+            <div id="mpSettings" class="owner-only"></div>
+            <div class="panel">
+                <div class="panel-head"><h3><i class="fas fa-list-check" style="color:var(--brand)"></i> Payment attempts</h3><span id="mpCounts" style="font-size:12px;color:var(--muted)"></span></div>
+                <div class="toolbar">
+                    <select id="mpStatus">
+                        <option value="" selected>All attempts</option>
+                        <option value="submitted">Paid — waiting for approval</option>
+                        <option value="opened">Opened, not paid yet</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <input type="search" id="mpSearch" placeholder="Search name, profile ID, mobile or UTR">
+                    <button class="btn btn-sm" id="mpReload"><i class="fas fa-rotate"></i> Refresh</button>
+                </div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Date</th><th>Member</th><th>Mobile</th><th>Package</th><th style="text-align:right">Amount</th><th>Status</th><th>UTR / Reference</th><th>Screenshot</th><th></th></tr></thead>
+                    <tbody id="mpRows"></tbody>
+                </table></div>
+                <div class="pager"><span id="mpPagerInfo"></span><div><button class="btn btn-sm" id="mpPrev">‹ Prev</button> <button class="btn btn-sm" id="mpNext">Next ›</button></div></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-enquiries" hidden>
+            <div class="panel">
+                <div class="panel-head">
+                    <h3><i class="fas fa-envelope-open-text" style="color:var(--brand)"></i> Customer Enquiries</h3>
+                    <span id="enquiryCountsSummary" style="font-size:12px;color:var(--muted)"></span>
+                </div>
+                <div class="toolbar">
+                    <div class="seg" id="enquirySeg">
+                        <button class="active" data-status="all">All <span id="enquiryCountAll"></span></button>
+                        <button data-status="new">New <span id="enquiryCountNew"></span></button>
+                        <button data-status="in_progress">In Progress <span id="enquiryCountInProgress"></span></button>
+                        <button data-status="resolved">Resolved <span id="enquiryCountResolved"></span></button>
+                        <button data-status="closed">Closed <span id="enquiryCountClosed"></span></button>
+                    </div>
+                    <input type="search" id="enquirySearch" placeholder="Search name, email, phone, member ID, subject, message…">
+                    <button class="btn btn-sm" id="enquiryReload"><i class="fas fa-rotate"></i> Refresh</button>
+                </div>
+                <div class="table-wrap"><table>
+                    <thead><tr>
+                        <th>Date</th>
+                        <th>Member / Sender</th>
+                        <th>Contact</th>
+                        <th>Subject</th>
+                        <th>Message Preview</th>
+                        <th>Status</th>
+                        <th style="text-align:right">Actions</th>
+                    </tr></thead>
+                    <tbody id="enquiryRows">
+                        <tr><td colspan="7" class="loading">Loading enquiries…</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="pager">
+                    <span id="enquiryPagerInfo"></span>
+                    <div>
+                        <button class="btn btn-sm" id="enquiryPrev">‹ Prev</button>
+                        <button class="btn btn-sm" id="enquiryNext">Next ›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content" id="view-staff" hidden>
+            <div class="st-head">
+                <div><h3><i class="fas fa-user-shield"></i> Staff accounts</h3><p>Staff log in on the same admin login page with their email and password. They can use Members, KYC, Payments (record only), Share Profiles, Usage, Import Members and Login Credentials — not revenue, transactions, ID proofs, packages, ID series or this page.</p></div>
+                <div class="st-count" id="stCount"></div>
+                <button class="btn btn-primary" id="stAdd"><i class="fas fa-user-plus"></i> Create staff account</button>
+            </div>
+            <div class="panel"><div class="table-wrap"><table class="st-table">
+                <thead><tr><th>Staff member</th><th>Login email</th><th>Mobile</th><th>Status</th><th>Last login</th><th>Created</th><th></th></tr></thead>
+                <tbody id="stRows"></tbody></table></div></div>
+        </section>
+
+        <section class="content" id="view-share" hidden>
+            <div class="sh-intro"><i class="fab fa-whatsapp"></i><div><b>Share profile cards on WhatsApp</b><span>Pick a profile → <b>Create</b> downloads a JPG card (photo, name, age, education, place) and gives a profile link. New visitors must register before they can see the full profile.</span></div></div>
+            <div class="panel">
+                <div class="toolbar sh-toolbar">
+                    <input type="search" id="shSearch" placeholder="Search name, member ID, place or education…">
+                    <select id="shGender"><option value="all">All genders</option><option value="male">Male (Groom)</option><option value="female">Female (Bride)</option></select>
+                    <select id="shPlan"><option value="all">All plans</option><option value="free">Free</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="diamond">Diamond</option><option value="vip">VIP</option><option value="paid">Any paid plan</option></select>
+                    <div class="sh-age"><span>Age</span><input type="number" id="shAgeFrom" min="18" max="80" placeholder="From"><span>–</span><input type="number" id="shAgeTo" min="18" max="80" placeholder="To"></div>
+                    <select id="shPhoto"><option value="all">With or without photo</option><option value="with">With photo</option><option value="without">Without photo</option></select>
+                    <select id="shCaste"><option value="all">All communities</option></select>
+                    <button class="btn" id="shReset"><i class="fas fa-rotate-left"></i> Reset</button>
+                </div>
+                <div class="us-count" id="shCount"></div>
+                <div class="sh-grid" id="shGrid"><div class="loading">Loading…</div></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-usage" hidden>
+            <div class="us-cards" id="usCards"><div class="loading">Loading…</div></div>
+            <div class="panel">
+                <div class="toolbar us-toolbar">
+                    <input type="search" id="usSearch" placeholder="Search name, member ID, mobile or city…">
+                    <select id="usPlan"><option value="all">All plans</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="diamond">Diamond</option><option value="vip">VIP</option></select>
+                    <select id="usStatus"><option value="all">All statuses</option><option value="active">Active</option><option value="expiring">Expiring in 7 days</option><option value="expired">Expired (last 60 days)</option></select>
+                    <select id="usBalance"><option value="all">Any balance</option><option value="low">Low balance (25% or less left)</option><option value="zero">Used up (0 left)</option><option value="high">Plenty left (more than 50%)</option><option value="unlimited">Unlimited plans</option><option value="unused">Not used yet</option></select>
+                    <select id="usSort">
+                        <option value="priority">Sort: Who to call first</option>
+                        <option value="pct">Sort: Highest usage %</option>
+                        <option value="left">Sort: Lowest balance</option>
+                        <option value="used">Sort: Most numbers viewed</option>
+                        <option value="msgs">Sort: Most messages sent</option>
+                        <option value="expiry">Sort: Expiry date (soonest)</option>
+                        <option value="name">Sort: Name (A–Z)</option>
+                    </select>
+                    <button class="btn" id="usExport"><i class="fas fa-file-csv"></i> Export</button>
+                </div>
+                <div class="us-count" id="usCount"></div>
+                <div class="table-wrap"><table class="us-table">
+                    <thead><tr>
+                        <th data-us-sort="name">Member</th><th>Mobile</th><th data-us-sort="plan">Package</th>
+                        <th data-us-sort="used">Numbers viewed</th><th data-us-sort="left">Balance</th>
+                        <th data-us-sort="msgs">Messages sent</th><th data-us-sort="expiry">Expiry</th><th data-us-sort="priority">Action</th>
+                    </tr></thead>
+                    <tbody id="usRows"></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <section class="content" id="view-payments" hidden>
+            <div class="staff-only staff-note"><i class="fas fa-circle-info"></i> Record office payments and change plans here. Transaction history and revenue are visible to the owner only.</div>
+            <div class="stats owner-only" id="payStats" style="margin-bottom:16px"></div>
+            <div class="panel">
+                <div class="toolbar" style="justify-content:space-between">
+                    <div class="seg owner-only" id="payTabs">
+                        <button data-tab="ledger" class="active"><i class="fas fa-list"></i> Transactions</button>
+                        <button data-tab="reports"><i class="fas fa-chart-column"></i> Revenue reports</button>
+                        <button data-tab="razorpay"><i class="fas fa-rotate"></i> Razorpay check</button>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="btn" id="membershipBtn"><i class="fas fa-crown"></i> Upgrade / extend membership</button>
+                        <button class="btn btn-primary" id="manualPayBtn"><i class="fas fa-plus"></i> Manual payment</button>
+                    </div>
+                </div>
+
+                <div id="payTab-ledger" class="owner-only">
+                    <div class="toolbar">
+                        <select id="payRange">
+                            <option value="all">All time</option><option value="today">Today</option><option value="this_month" selected>This month</option>
+                            <option value="last_month">Last month</option><option value="this_fy">This financial year</option><option value="last_fy">Last financial year</option>
+                            <option value="custom">Custom dates…</option>
+                        </select>
+                        <input type="date" id="payFrom" hidden> <input type="date" id="payTo" hidden>
+                        <select id="payPlan"><option value="all">All plans</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="diamond">Diamond</option><option value="vip">VIP</option></select>
+                        <select id="payStatusF"><option value="all">All statuses</option><option value="paid" selected>Paid</option><option value="created">Not completed</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select>
+                        <select id="paySource"><option value="all">Razorpay + manual</option><option value="razorpay">Razorpay only</option><option value="manual">Manual only</option></select>
+                        <select id="payMethod"><option value="all">All methods</option></select>
+                        <input type="search" id="paySearch" placeholder="Search member, mobile, payment / order ID…">
+                        <button class="btn btn-success" id="payExport"><i class="fas fa-file-excel"></i> Export Excel (GST)</button>
+                    </div>
+                    <div class="summary-row" id="payTotals"></div>
+                    <div class="table-wrap"><table>
+                        <thead><tr><th>Date</th><th>Member</th><th>Plan</th><th style="text-align:right">Amount</th><th style="text-align:right">Taxable / GST</th><th>Method</th><th>Status</th><th>Payment ID / Order ID</th><th style="text-align:center">Invoice</th><th></th></tr></thead>
+                        <tbody id="payRows"></tbody>
+                    </table></div>
+                    <div class="pager"><span id="payPagerInfo"></span><div><button class="btn btn-sm" id="payPrev">‹ Prev</button> <button class="btn btn-sm" id="payNext">Next ›</button></div></div>
+                </div>
+
+                <div id="payTab-reports" class="owner-only" hidden>
+                    <div class="toolbar"><label style="font-size:13px">Year <select id="repYear"></select></label></div>
+                    <div class="panel-body" id="repBody"><div class="loading">Loading…</div></div>
+                </div>
+
+                <div id="payTab-razorpay" class="owner-only" hidden>
+                    <div class="toolbar">
+                        <span style="font-size:13px;color:var(--muted)">Compare payments on Razorpay with this database.</span>
+                        <input type="date" id="rpFrom"> <input type="date" id="rpTo">
+                        <button class="btn btn-sm btn-primary" id="rpCheck"><i class="fas fa-magnifying-glass"></i> Check</button>
+                    </div>
+                    <div id="rpBody"><div class="empty">Choose dates and click Check.</div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div id="drawerRoot"></div>
+<div id="modalRoot"></div>
+
+<script src="/admin/form-options.js?v=form1"></script>
+<script src="/admin/manual-pay.js?v=mp4"></script>
+<script src="/admin/admin.js?v=enqmail1"></script>
+</body>
+</html>

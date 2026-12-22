@@ -1,0 +1,310 @@
+/**
+ * manual-payment-widget.js
+ * Remarriage Matrimony — Manual Payment Modal & Submission Widget
+ * Seamlessly handles Admin Panel's Manual Payment Switch on public website
+ */
+(function () {
+    'use strict';
+
+    let cachedSettings = null;
+
+    async function getPaymentSettings() {
+        if (cachedSettings) return cachedSettings;
+        try {
+            const res = await fetch('/api/payment/settings');
+            cachedSettings = await res.json();
+        } catch (e) {
+            console.warn('[ManualPay] Failed to load settings:', e);
+            cachedSettings = { mode: 'gateway' };
+        }
+        return cachedSettings;
+    }
+
+    async function getPackages() {
+        try {
+            const res = await fetch('/api/packages');
+            const data = await res.json();
+            return data.packages || null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function formatInr(num) {
+        return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function createModalHtml(settings, planKey, planData) {
+        const planName = planData?.name || (planKey.charAt(0).toUpperCase() + planKey.slice(1) + ' Plan');
+        const duration = planData?.duration_label || (planKey === 'vip' ? '12 Months' : planKey === 'diamond' ? '6 Months' : planKey === 'gold' ? '3 Months' : '1 Month');
+        const totalAmount = planData?.total_price || (planKey === 'vip' ? 58999 : planKey === 'diamond' ? 4719 : planKey === 'gold' ? 2359 : 1179);
+        const basePrice = planData?.base_price || Math.round(totalAmount / 1.18);
+        const gstAmount = totalAmount - basePrice;
+
+        const u = window.VMAuth?.user ? window.VMAuth.user() : null;
+        const memberId = u?.member_id || localStorage.getItem('reg_member_id') || '';
+        const fullName = u?.full_name || localStorage.getItem('reg_full_name') || '';
+        const mobile = u?.mobile_number || localStorage.getItem('reg_mobile') || '';
+        const email = u?.email_address || u?.email || '';
+
+        return `
+        <div id="vmManualPayModal" class="fixed inset-0 z-[300] flex items-center justify-center p-3 sm:p-4 overflow-y-auto" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(6px)">
+            <div class="relative bg-white rounded-3xl shadow-2xl max-w-xl w-full mx-auto my-6 p-6 sm:p-8 flex flex-col max-h-[92vh] overflow-y-auto animate-in" style="font-family:'Poppins',sans-serif">
+                
+                <!-- Header -->
+                <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-md" style="background:linear-gradient(135deg,#ec4899,#a855f7)">
+                            <i class="fas fa-qrcode text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black text-gray-900 leading-tight">Manual Payment (UPI & Bank)</h3>
+                            <p class="text-xs text-gray-500 font-medium">Scan QR or transfer directly to activate plan</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.closeManualPaymentModal()" class="w-9 h-9 rounded-full bg-gray-100 text-gray-400 hover:text-gray-700 hover:bg-gray-200 flex items-center justify-center transition">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Plan Summary Card -->
+                <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wide text-pink-600 bg-pink-100 px-2.5 py-0.5 rounded-full">${planName}</span>
+                        <p class="text-xs text-gray-500 mt-1"><i class="fas fa-calendar-alt mr-1"></i>Validity: <b>${duration}</b></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-black text-gray-900">${formatInr(totalAmount)}</div>
+                        <span class="text-[10px] text-gray-500 font-medium block">(₹${basePrice.toLocaleString('en-IN')} + 18% GST)</span>
+                    </div>
+                </div>
+
+                <!-- Payment Details Tabs/Box -->
+                <div class="mt-5 space-y-4">
+                    
+                    <!-- QR Code & Quick UPI -->
+                    <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100 flex flex-col sm:flex-row items-center gap-5">
+                        ${settings.qr_url ? `
+                        <div class="text-center flex-shrink-0">
+                            <img src="${settings.qr_url}" alt="UPI QR Code" class="w-32 h-32 object-contain bg-white p-2 rounded-xl border border-gray-200 shadow-sm mx-auto">
+                            <span class="text-[10px] text-gray-400 font-semibold block mt-1"><i class="fas fa-camera mr-1"></i>Scan with any UPI App</span>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="flex-1 w-full space-y-2.5">
+                            ${settings.upi_id ? `
+                            <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200 shadow-2xs">
+                                <div>
+                                    <span class="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">UPI ID</span>
+                                    <span class="text-sm font-black text-gray-800 font-mono" id="vmPayUpiVal">${settings.upi_id}</span>
+                                </div>
+                                <button type="button" onclick="window.copyPaymentText('${settings.upi_id}', 'UPI ID Copied!')" class="px-3 py-1.5 bg-pink-100 text-pink-700 hover:bg-pink-200 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            ` : ''}
+
+                            ${settings.gpay_number ? `
+                            <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200 shadow-2xs">
+                                <div>
+                                    <span class="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">GPay / PhonePe / Paytm</span>
+                                    <span class="text-sm font-black text-gray-800 font-mono">${settings.gpay_number}</span>
+                                </div>
+                                <button type="button" onclick="window.copyPaymentText('${settings.gpay_number}', 'Number Copied!')" class="px-3 py-1.5 bg-pink-100 text-pink-700 hover:bg-pink-200 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            ` : ''}
+
+                            ${settings.payee_name ? `
+                            <div class="text-[11px] text-gray-500 font-medium">
+                                <i class="fas fa-user-check text-green-500 mr-1"></i>Payee Name: <b>${settings.payee_name}</b>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Bank Details Accordion -->
+                    ${settings.account_number ? `
+                    <details class="group bg-gray-50 rounded-2xl border border-gray-100 p-4 transition">
+                        <summary class="font-bold text-xs text-gray-700 cursor-pointer flex items-center justify-between">
+                            <span><i class="fas fa-university mr-2 text-pink-600"></i>Direct Bank Transfer Details (NEFT / IMPS)</span>
+                            <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <div class="mt-3 pt-3 border-t border-gray-200 grid grid-cols-2 gap-3 text-xs">
+                            <div><span class="text-gray-400 block font-medium">Account Name:</span><b>${settings.account_name || settings.payee_name || 'Remarriage Matrimony'}</b></div>
+                            <div><span class="text-gray-400 block font-medium">Account No:</span><b class="font-mono">${settings.account_number}</b></div>
+                            <div><span class="text-gray-400 block font-medium">IFSC Code:</span><b class="font-mono uppercase">${settings.ifsc || '—'}</b></div>
+                            <div><span class="text-gray-400 block font-medium">Bank & Branch:</span><b>${settings.bank_name || '—'} ${settings.branch ? '(' + settings.branch + ')' : ''}</b></div>
+                        </div>
+                    </details>
+                    ` : ''}
+
+                    <!-- Admin Instructions / Note -->
+                    ${settings.instructions ? `
+                    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+                        <i class="fas fa-info-circle text-amber-500 text-base flex-shrink-0 mt-0.5"></i>
+                        <p class="leading-relaxed font-medium">${settings.instructions}</p>
+                    </div>
+                    ` : ''}
+
+                    <!-- Submission Form -->
+                    <form id="vmManualPayForm" class="space-y-4 pt-2">
+                        <input type="hidden" name="plan" value="${planKey}">
+                        <input type="hidden" name="amount" value="${totalAmount}">
+                        
+                        ${!u ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Your Full Name *</label>
+                                <input type="text" name="full_name" required value="${fullName}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 focus:outline-none" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">10-Digit Mobile Number *</label>
+                                <input type="tel" name="mobile_number" required value="${mobile}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 focus:outline-none" placeholder="e.g. 9876543210">
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">
+                                UPI Ref / UTR Number / Transaction ID *
+                            </label>
+                            <input type="text" name="utr" required maxlength="50" class="w-full px-4 py-3 text-sm font-mono rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 focus:outline-none uppercase" placeholder="e.g. 432109876543 (12 digits)">
+                            <p class="text-[10px] text-gray-400 mt-1 font-medium"><i class="fas fa-shield-alt mr-1"></i>Found in your GPay / PhonePe / Paytm / Bank payment history</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">
+                                Upload Payment Screenshot / Receipt (Recommended)
+                            </label>
+                            <div class="relative border-2 border-dashed border-gray-200 hover:border-pink-300 rounded-xl p-3 text-center transition cursor-pointer" onclick="document.getElementById('vmPayScreenshot').click()">
+                                <input type="file" id="vmPayScreenshot" name="screenshot" accept="image/*" class="hidden" onchange="window.previewManualPayFile(this)">
+                                <div id="vmScreenshotPrompt" class="flex items-center justify-center gap-2 text-xs text-gray-500 font-medium">
+                                    <i class="fas fa-cloud-arrow-up text-pink-500 text-base"></i>
+                                    <span>Click to upload receipt image (PNG, JPG)</span>
+                                </div>
+                                <div id="vmScreenshotPreview" class="hidden text-xs text-green-600 font-bold items-center justify-center gap-2">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="vmScreenshotName">Image selected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="vmManualPayMsg" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+                        <button type="submit" id="vmSubmitPayBtn" class="w-full py-4 rounded-2xl font-bold text-white text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#ec4899,#a855f7)">
+                            <i class="fas fa-paper-plane"></i> Submit Payment Proof
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        `;
+    }
+
+    window.copyPaymentText = function (text, toastMsg) {
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+            if (window.VM?.toast) window.VM.toast(toastMsg || 'Copied to clipboard!', 'success');
+            else alert(toastMsg || 'Copied to clipboard!');
+        }).catch(() => {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            if (window.VM?.toast) window.VM.toast(toastMsg || 'Copied!', 'success');
+        });
+    };
+
+    window.previewManualPayFile = function (input) {
+        const file = input.files && input.files[0];
+        const prompt = document.getElementById('vmScreenshotPrompt');
+        const preview = document.getElementById('vmScreenshotPreview');
+        const nameEl = document.getElementById('vmScreenshotName');
+        if (file) {
+            prompt.classList.add('hidden');
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+            nameEl.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+        } else {
+            prompt.classList.remove('hidden');
+            preview.classList.add('hidden');
+            preview.classList.remove('flex');
+        }
+    };
+
+    window.closeManualPaymentModal = function () {
+        const m = document.getElementById('vmManualPayModal');
+        if (m) m.remove();
+    };
+
+    window.openManualPaymentModal = async function (planKey = 'silver', options = {}) {
+        const settings = await getPaymentSettings();
+        const pkgs = await getPackages();
+        const planData = pkgs ? pkgs[planKey] : null;
+
+        window.closeManualPaymentModal();
+        const modalDiv = document.createElement('div');
+        modalDiv.innerHTML = createModalHtml(settings, planKey, planData);
+        document.body.appendChild(modalDiv.firstElementChild);
+
+        const form = document.getElementById('vmManualPayForm');
+        form.onsubmit = async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('vmSubmitPayBtn');
+            const msgEl = document.getElementById('vmManualPayMsg');
+            const origText = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Submitting...';
+            msgEl.className = 'hidden';
+
+            try {
+                const fd = new FormData(form);
+                const token = window.VMAuth?.token ? window.VMAuth.token() : localStorage.getItem('vm_token');
+                const headers = {};
+                if (token) headers['Authorization'] = 'Bearer ' + token;
+
+                const res = await fetch('/api/payment/manual-submit', {
+                    method: 'POST',
+                    headers,
+                    body: fd
+                });
+
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(json.error || 'Failed to submit payment proof');
+
+                msgEl.className = 'p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-semibold flex items-start gap-2';
+                msgEl.innerHTML = `<i class="fas fa-circle-check text-lg text-green-600 flex-shrink-0 mt-0.5"></i><div><h4 class="font-bold text-sm">Payment Proof Submitted!</h4><p class="mt-1">${json.message || 'Your payment has been received and sent for admin verification. Your plan will be activated within 2 hours.'}</p></div>`;
+                btn.classList.add('hidden');
+
+                setTimeout(() => {
+                    window.closeManualPaymentModal();
+                    if (window.location.pathname.includes('billing.html') || window.location.pathname.includes('register.html')) {
+                        window.location.href = 'home.html?manual_payment=submitted';
+                    } else if (window.location.reload) {
+                        window.location.reload();
+                    }
+                }, 2800);
+
+            } catch (err) {
+                console.error('[Manual Pay Submission Failed]:', err);
+                msgEl.className = 'p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold';
+                msgEl.textContent = err.message || 'Submission failed. Please check your connection.';
+                btn.disabled = false;
+                btn.innerHTML = origText;
+            }
+        };
+    };
+
+    // Export module
+    window.VMManualPayWidget = {
+        getSettings: getPaymentSettings,
+        getPackages: getPackages,
+        open: window.openManualPaymentModal,
+        close: window.closeManualPaymentModal
+    };
+})();

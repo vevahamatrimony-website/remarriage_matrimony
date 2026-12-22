@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Remarriage Matrimony</title>
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .sidebar-scroll::-webkit-scrollbar { width: 5px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .main-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .main-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(219, 39, 119, 0.2) 0%, rgba(219, 39, 119, 0.05) 100%);
+            border-left: 4px solid #db2777;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .badge-silver { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .badge-gold { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .badge-diamond { background-color: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+        .badge-vip { background-color: #fdf2f8; color: #9d174d; border: 1px solid #f472b6; }
+        .badge-free { background-color: #f3f4f6; color: #6b7280; }
+        .modal-backdrop { background-color: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); }
+    </style>
+
+    <!-- Client-Side Admin Auth Guard -->
+    <script>
+        var ADMIN_TOKEN = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token');
+        if (!ADMIN_TOKEN) {
+            window.location.replace('/admin-login.html');
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased h-screen flex overflow-hidden">
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- SIDEBAR -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <aside id="sidebar" class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between transition-all duration-300 z-30 shadow-2xl">
+        <div class="flex flex-col h-full">
+            <!-- Brand / Logo -->
+            <div class="h-16 flex items-center px-6 border-b border-slate-800/80 bg-slate-950/40">
+                <img src="/images/vevaha-logo.png" alt="Vevaha Logo" class="h-9 w-auto mr-3 object-contain">
+                <div>
+                    <h1 class="font-extrabold text-white text-base tracking-tight leading-none">Vevaha</h1>
+                    <span class="text-[10px] font-bold text-pink-500 uppercase tracking-widest">Admin Control</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1 sidebar-scroll">
+                <div class="px-3 pb-2 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Main Management</div>
+                
+                <a href="#dashboard" onclick="switchView('dashboard')" id="nav-dashboard"
+                   class="nav-item active flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-chart-pie w-6 text-pink-500 text-base"></i>
+                    <span>Dashboard Overview</span>
+                </a>
+
+                <a href="#members" onclick="switchView('members')" id="nav-members"
+                   class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-users w-6 text-indigo-400 text-base"></i>
+                    <span class="flex-1">Live Members</span>
+                    <span id="badgeLiveCount" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-bold">0</span>
+                </a>
+
+                <a href="#offline" onclick="switchView('offline')" id="nav-offline"
+                   class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-folder-open w-6 text-amber-400 text-base"></i>
+                    <span class="flex-1">Offline Archive</span>
+                    <span id="badgeOfflineCount" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-bold">0</span>
+                </a>
+
+                <div class="px-3 pt-4 pb-2 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Operations & Finance</div>
+
+                <a href="#payments" onclick="switchView('payments')" id="nav-payments"
+                   class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-credit-card w-6 text-emerald-400 text-base"></i>
+                    <span>Payments & Ledger</span>
+                </a>
+
+                <a href="#kyc" onclick="switchView('kyc')" id="nav-kyc"
+                   class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-shield-halved w-6 text-blue-400 text-base"></i>
+                    <span class="flex-1">KYC Moderation</span>
+                    <span id="badgeKycCount" class="text-xs bg-pink-600 text-white px-2 py-0.5 rounded-full font-bold hidden">0</span>
+                </a>
+
+                <a href="#upload" onclick="switchView('upload')" id="nav-upload"
+                   class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition group">
+                    <i class="fas fa-file-excel w-6 text-green-500 text-base"></i>
+                    <span>Excel Database Import</span>
+                </a>
+            </div>
+
+            <!-- Footer / Current Admin -->
+            <div class="p-4 border-t border-slate-800/80 bg-slate-950/60">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="ml-3 min-w-0">
+                            <p id="adminDisplayName" class="text-xs font-bold text-white truncate">Administrator</p>
+                            <p id="adminDisplayEmail" class="text-[11px] text-slate-400 truncate">admin@vevaha...</p>
+                        </div>
+                    </div>
+                    <button onclick="handleLogout()" title="Logout" class="text-slate-400 hover:text-pink-400 p-2 rounded-lg hover:bg-slate-800 transition">
+                        <i class="fas fa-right-from-bracket text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- Top App Bar -->
+        <header class="h-16 bg-white border-b border-gray-200 px-6 flex items-center justify-between z-10">
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSidebar()" class="text-gray-500 hover:text-gray-700 focus:outline-none lg:hidden">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <h2 id="viewTitle" class="text-xl font-bold text-gray-900 tracking-tight">Dashboard Overview</h2>
+                    <span class="text-xs text-gray-400 font-medium">| RemarriageMatrimony HQ</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="openAddMemberModal()" class="inline-flex items-center px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+                    <i class="fas fa-user-plus mr-1.5"></i> Add Member
+                </button>
+                <button onclick="openManualPaymentModal()" class="inline-flex items-center px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+                    <i class="fas fa-hand-holding-dollar mr-1.5"></i> Manual Payment
+                </button>
+                <a href="/index.html" target="_blank" class="text-xs font-semibold text-gray-500 hover:text-pink-600 px-3 py-2 rounded-lg hover:bg-gray-100 transition hidden sm:inline-flex items-center">
+                    <i class="fas fa-external-link mr-1.5"></i> View Public Site
+                </a>
+            </div>
+        </header>
+
+        <!-- View Canvas Container -->
+        <div class="flex-1 overflow-y-auto p-6 main-scroll bg-gray-50">
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 1: DASHBOARD -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-dashboard" class="space-y-6">
+                <!-- KPI Counters Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Live Members -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Live Members</p>
+                            <h3 id="metricLiveMembers" class="text-2xl font-extrabold text-gray-900 mt-1">--</h3>
+                            <span class="text-xs font-semibold text-emerald-600 mt-1 inline-flex items-center">
+                                <i class="fas fa-arrow-up mr-1 text-[10px]"></i> Active in DB
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+
+                    <!-- Offline Archive -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Offline Archive</p>
+                            <h3 id="metricOfflineMembers" class="text-2xl font-extrabold text-gray-900 mt-1">--</h3>
+                            <span id="metricActivatedCount" class="text-xs font-semibold text-indigo-600 mt-1 inline-flex items-center">
+                                -- Activated to Login
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-folder-tree"></i>
+                        </div>
+                    </div>
+
+                    <!-- Paid Subscribers -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Paid Subscribers</p>
+                            <h3 id="metricPaidSubscribers" class="text-2xl font-extrabold text-gray-900 mt-1">--</h3>
+                            <span class="text-xs font-semibold text-indigo-600 mt-1 inline-flex items-center">
+                                Silver, Gold, Diamond, VIP
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gross Revenue -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Gross Revenue</p>
+                            <h3 id="metricRevenue" class="text-2xl font-extrabold text-gray-900 mt-1">₹0</h3>
+                            <span class="text-xs font-semibold text-emerald-600 mt-1 inline-flex items-center">
+                                <i class="fas fa-circle-check mr-1 text-[10px]"></i> Collected in INR
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary KPI row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">Pending KYC Reviews</p>
+                                <h4 id="metricPendingKyc" class="text-lg font-bold text-gray-900">--</h4>
+                            </div>
+                        </div>
+                        <button onclick="switchView('kyc')" class="text-xs font-bold text-blue-600 hover:text-blue-800">Review &rarr;</button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-green-50 text-green-600 flex items-center justify-center">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">Today's Registrations</p>
+                                <h4 id="metricTodaySignups" class="text-lg font-bold text-gray-900">--</h4>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-gray-400">Past 24 Hours</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                                <i class="fas fa-file-arrow-down"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">Quick Export Reports</p>
+                                <h4 class="text-xs font-bold text-gray-700">Excel Spreadsheets</h4>
+                            </div>
+                        </div>
+                        <div class="space-x-1">
+                            <button onclick="exportMembersExcel()" title="Export Members" class="p-1.5 text-xs bg-gray-100 hover:bg-gray-200 rounded font-bold text-gray-700">Members</button>
+                            <button onclick="exportPaymentsExcel()" title="Export Payments" class="p-1.5 text-xs bg-gray-100 hover:bg-gray-200 rounded font-bold text-gray-700">Payments</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Dashboard Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Live Members -->
+                    <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                            <h3 class="font-bold text-gray-900 text-sm flex items-center">
+                                <i class="fas fa-user-plus mr-2 text-pink-600"></i> Recent Registrations
+                            </h3>
+                            <button onclick="switchView('members')" class="text-xs font-bold text-pink-600 hover:text-pink-800">View All</button>
+                        </div>
+                        <div class="p-2 overflow-x-auto flex-1">
+                            <table class="w-full text-left text-xs">
+                                <thead class="text-gray-400 uppercase text-[10px] border-b border-gray-100">
+                                    <tr>
+                                        <th class="p-2.5">Member</th>
+                                        <th class="p-2.5">Contact</th>
+                                        <th class="p-2.5">Plan</th>
+                                        <th class="p-2.5 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentMembersTable" class="divide-y divide-gray-50">
+                                    <tr><td colspan="4" class="p-4 text-center text-gray-400">Loading recent members...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Payments -->
+                    <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                            <h3 class="font-bold text-gray-900 text-sm flex items-center">
+                                <i class="fas fa-receipt mr-2 text-emerald-600"></i> Recent Financial Transactions
+                            </h3>
+                            <button onclick="switchView('payments')" class="text-xs font-bold text-emerald-600 hover:text-emerald-800">View All</button>
+                        </div>
+                        <div class="p-2 overflow-x-auto flex-1">
+                            <table class="w-full text-left text-xs">
+                                <thead class="text-gray-400 uppercase text-[10px] border-b border-gray-100">
+                                    <tr>
+                                        <th class="p-2.5">Member</th>
+                                        <th class="p-2.5">Plan</th>
+                                        <th class="p-2.5">Amount</th>
+                                        <th class="p-2.5 text-right">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentPaymentsTable" class="divide-y divide-gray-50">
+                                    <tr><td colspan="4" class="p-4 text-center text-gray-400">Loading transactions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 2: LIVE MEMBERS (FULL CRUD) -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-members" class="hidden space-y-4">
+                <!-- Filters & Search Bar -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm space-y-3">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="memberSearchInput" placeholder="Search by Member ID (e.g. VM8392...), Name, Phone, Email, City..."
+                                class="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="memberGenderFilter" onchange="loadMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                                <option value="all">All Genders</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                            <select id="memberPlanFilter" onchange="loadMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                                <option value="all">All Plans</option>
+                                <option value="free">Free</option>
+                                <option value="silver">Silver</option>
+                                <option value="gold">Gold</option>
+                                <option value="diamond">Diamond</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                            <select id="memberVerifyFilter" onchange="loadMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                                <option value="all">All KYC Status</option>
+                                <option value="verified">Verified Badge</option>
+                                <option value="pending">Pending KYC</option>
+                            </select>
+                            <select id="memberStatusFilter" onchange="loadMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                                <option value="all">All Accounts</option>
+                                <option value="active">Active Only</option>
+                                <option value="blocked">Suspended / Blocked</option>
+                            </select>
+                            <button onclick="exportMembersExcel()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center">
+                                <i class="fas fa-file-excel text-green-600 mr-1.5"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Members Table -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-50/80 text-gray-500 font-bold uppercase text-[11px] border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3.5">Candidate</th>
+                                    <th class="p-3.5">Gender / Age</th>
+                                    <th class="p-3.5">Contact Details</th>
+                                    <th class="p-3.5">Location</th>
+                                    <th class="p-3.5">Plan Tier</th>
+                                    <th class="p-3.5">Status</th>
+                                    <th class="p-3.5 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody" class="divide-y divide-gray-100">
+                                <tr><td colspan="7" class="p-8 text-center text-gray-400">Loading live members...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="p-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-gray-50/40">
+                        <span id="membersPaginationInfo">Showing 0 - 0 of 0</span>
+                        <div class="flex items-center space-x-1">
+                            <button id="membersPrevBtn" onclick="changeMemberPage(-1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Previous</button>
+                            <span id="membersCurrentPage" class="px-3 py-1.5 font-bold text-gray-700">1</span>
+                            <button id="membersNextBtn" onclick="changeMemberPage(1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 3: OFFLINE ARCHIVE (LOGIN PROVISIONING - CORE FEATURE) -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-offline" class="hidden space-y-4">
+                <!-- Info Banner -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-amber-950">Offline Member Login Provisioning Center</h4>
+                            <p class="text-xs text-amber-800 mt-0.5">
+                                Select any offline Excel candidate and click <b>Activate Login</b> to assign Email or Mobile login credentials.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="switchView('upload')" class="text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg shadow-sm transition">
+                        <i class="fas fa-upload mr-1"></i> Upload More Excel
+                    </button>
+                </div>
+
+                <!-- Filters & Search -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                        <input type="text" id="offlineSearchInput" placeholder="Search offline records by Member ID, Name, Phone, Caste..."
+                            class="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <select id="offlineStatusFilter" onchange="loadOfflineMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                            <option value="all">All Records</option>
+                            <option value="unactivated" selected>Unactivated (Needs Login)</option>
+                            <option value="activated">Already Activated</option>
+                        </select>
+                        <select id="offlineGenderFilter" onchange="loadOfflineMembers(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                            <option value="all">All Genders</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Offline Table -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-50/80 text-gray-500 font-bold uppercase text-[11px] border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3.5">Member ID / Candidate</th>
+                                    <th class="p-3.5">Gender / DOB</th>
+                                    <th class="p-3.5">Phone Numbers</th>
+                                    <th class="p-3.5">Caste / Rasi / Star</th>
+                                    <th class="p-3.5">Education & Job</th>
+                                    <th class="p-3.5">Status</th>
+                                    <th class="p-3.5 text-right">One-Click Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="offlineTableBody" class="divide-y divide-gray-100">
+                                <tr><td colspan="7" class="p-8 text-center text-gray-400">Loading offline archive...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="p-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-gray-50/40">
+                        <span id="offlinePaginationInfo">Showing 0 - 0 of 0</span>
+                        <div class="flex items-center space-x-1">
+                            <button id="offlinePrevBtn" onclick="changeOfflinePage(-1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Previous</button>
+                            <span id="offlineCurrentPage" class="px-3 py-1.5 font-bold text-gray-700">1</span>
+                            <button id="offlineNextBtn" onclick="changeOfflinePage(1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 4: PAYMENTS & FINANCIAL LEDGER -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-payments" class="hidden space-y-4">
+                <!-- Ledger Header & Tools -->
+                <div class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3 w-full md:w-auto">
+                        <div class="relative flex-1 md:w-64">
+                            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            <input type="text" id="paymentSearchInput" placeholder="Search Payment / Order ID..."
+                                class="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <select id="paymentStatusFilter" onchange="loadPayments(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                            <option value="all">All Statuses</option>
+                            <option value="paid" selected>Paid</option>
+                            <option value="created">Created (Pending)</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                        <select id="paymentPlanFilter" onchange="loadPayments(1)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-700">
+                            <option value="all">All Tiers</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="vip">VIP</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+                        <button onclick="openManualPaymentModal()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow-sm">
+                            <i class="fas fa-plus-circle mr-1.5"></i> Record Manual Payment
+                        </button>
+                        <button onclick="exportPaymentsExcel()" class="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold transition flex items-center">
+                            <i class="fas fa-file-excel text-green-600 mr-1.5"></i> Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ledger Table -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden flex flex-col">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-50/80 text-gray-500 font-bold uppercase text-[11px] border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3.5">Payment Ref / Order</th>
+                                    <th class="p-3.5">Member Identity</th>
+                                    <th class="p-3.5">Plan Tier</th>
+                                    <th class="p-3.5">Gross Amount</th>
+                                    <th class="p-3.5">Base + 18% GST</th>
+                                    <th class="p-3.5">Method</th>
+                                    <th class="p-3.5">Status</th>
+                                    <th class="p-3.5 text-right">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody" class="divide-y divide-gray-100">
+                                <tr><td colspan="8" class="p-8 text-center text-gray-400">Loading transaction ledger...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="p-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-gray-50/40">
+                        <span id="paymentsPaginationInfo">Showing 0 - 0 of 0</span>
+                        <div class="flex items-center space-x-1">
+                            <button id="paymentsPrevBtn" onclick="changePaymentPage(-1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Previous</button>
+                            <span id="paymentsCurrentPage" class="px-3 py-1.5 font-bold text-gray-700">1</span>
+                            <button id="paymentsNextBtn" onclick="changePaymentPage(1)" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white font-bold hover:bg-gray-50 disabled:opacity-40">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 5: KYC MODERATION -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-kyc" class="hidden space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm">KYC & Identity Document Moderation Queue</h3>
+                        <p class="text-xs text-gray-500">Review uploaded government IDs and verify candidate profiles</p>
+                    </div>
+                    <button onclick="loadKycQueue()" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center">
+                        <i class="fas fa-arrows-rotate mr-1"></i> Refresh Queue
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-50/80 text-gray-500 font-bold uppercase text-[11px] border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3.5">Candidate</th>
+                                    <th class="p-3.5">Member ID</th>
+                                    <th class="p-3.5">DOB & Contact</th>
+                                    <th class="p-3.5">Uploaded Documents</th>
+                                    <th class="p-3.5">Current Status</th>
+                                    <th class="p-3.5 text-right">Moderation Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kycTableBody" class="divide-y divide-gray-100">
+                                <tr><td colspan="6" class="p-8 text-center text-gray-400">Loading KYC queue...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ──────────────────────────────────────────────────────── -->
+            <!-- VIEW 6: EXCEL DATABASE IMPORT -->
+            <!-- ──────────────────────────────────────────────────────── -->
+            <section id="view-upload" class="hidden space-y-4">
+                <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm">
+                    <div class="max-w-2xl mx-auto space-y-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-3xl mx-auto mb-3 shadow-inner">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">Upload Excel Member Archive</h3>
+                            <p class="text-xs text-gray-500 mt-1 max-w-md mx-auto">
+                                Upload bulk matrimonial profiles in .xlsx or .xls format. The system automatically creates offline member profiles ready for one-click login activation.
+                            </p>
+                        </div>
+
+                        <!-- Upload Box -->
+                        <form id="adminUploadForm" onsubmit="handleExcelUpload(event)" class="space-y-4">
+                            <div class="border-2 border-dashed border-gray-300 hover:border-pink-500 bg-gray-50 hover:bg-pink-50/30 rounded-2xl p-8 text-center transition cursor-pointer" onclick="document.getElementById('excelFileInput').click()">
+                                <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="hidden" onchange="displaySelectedFile(this)">
+                                <i class="fas fa-cloud-arrow-up text-4xl text-gray-400 mb-3"></i>
+                                <p id="uploadBoxLabel" class="text-sm font-bold text-gray-700">Click to select an Excel workbook (.xlsx)</p>
+                                <p class="text-xs text-gray-400 mt-1">Supports multi-series Tamil & English column headers</p>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs bg-gray-50 p-3 rounded-xl border border-gray-200">
+                                <label class="flex items-center text-gray-700 font-semibold cursor-pointer">
+                                    <input type="checkbox" id="multiseriesCheck" checked class="w-4 h-4 text-pink-600 rounded">
+                                    <span class="ml-2">Auto-assign standard prefix:</span>
+                                </label>
+                                <input type="text" id="memberPrefix" value="VM" maxlength="4" class="w-16 px-2 py-1 bg-white border border-gray-300 rounded font-mono font-bold text-center">
+                            </div>
+
+                            <button type="submit" id="uploadSubmitBtn"
+                                class="w-full py-3.5 bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center text-xs">
+                                <i class="fas fa-upload mr-2"></i> Process and Import Workbook
+                            </button>
+                        </form>
+
+                        <!-- Progress / Result -->
+                        <div id="uploadStatusBox" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- MODALS -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+
+    <!-- 1. ACTIVATE OFFLINE MEMBER MODAL (CORE FEATURE) -->
+    <div id="activateModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-white/20 transform transition-all">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Activate Member Login</h3>
+                        <p class="text-xs text-gray-500">Assign digital credentials to offline candidate</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('activateModal')" class="text-gray-400 hover:text-gray-600 p-2"><i class="fas fa-times text-lg"></i></button>
+            </div>
+
+            <form id="activateForm" onsubmit="submitActivation(event)" class="space-y-4">
+                <input type="hidden" id="actOfflineId">
+
+                <div class="grid grid-cols-2 gap-3 bg-gray-50 p-3.5 rounded-xl border border-gray-200/80">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-gray-400">Candidate Name</span>
+                        <p id="actCandidateName" class="text-xs font-bold text-gray-900 truncate">Loading...</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-gray-400">Member ID</span>
+                        <p id="actMemberId" class="text-xs font-mono font-bold text-pink-600">VM00000000</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Mobile Number (Required) *</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xs">+91</span>
+                        <input type="tel" id="actMobile" required maxlength="10"
+                            class="w-full pl-11 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1">Candidate can use this 10-digit number as their username on the login page.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Email Address (Optional)</label>
+                    <input type="email" id="actEmail" placeholder="Leave empty for mobile-only login"
+                        class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <p class="text-[11px] text-gray-400 mt-1">If empty, system assigns an internal mobile identifier for authentication.</p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Temporary Password *</label>
+                        <button type="button" onclick="regenerateTempPass()" class="text-[11px] font-bold text-amber-600 hover:text-amber-800">
+                            <i class="fas fa-arrows-rotate mr-1"></i> Regenerate
+                        </button>
+                    </div>
+                    <input type="text" id="actPassword" required
+                        class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-mono font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Initial Membership Tier</label>
+                    <select id="actPlan" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-700">
+                        <option value="free" selected>Free Tier (Default)</option>
+                        <option value="silver">Silver Tier (3 Months Promo)</option>
+                        <option value="gold">Gold Tier (3 Months)</option>
+                        <option value="diamond">Diamond Tier (6 Months)</option>
+                    </select>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="actSubmitBtn"
+                        class="w-full py-3.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center text-xs">
+                        <span>Confirm & Activate Account</span>
+                        <i id="actSpinner" class="fas fa-circle-notch fa-spin ml-2 hidden"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Card / Credentials View -->
+            <div id="credentialsReadyCard" class="hidden space-y-4 pt-2">
+                <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto mb-2 text-xl shadow">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-emerald-950">Account Successfully Activated!</h4>
+                    <p class="text-xs text-emerald-700 mt-0.5">The candidate can now sign in at remarriagematrimony.com/login.html</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-4 border border-gray-200 space-y-2 text-xs font-medium">
+                    <div class="flex justify-between"><span class="text-gray-500">Member ID:</span><span id="resMemberId" class="font-mono font-bold text-gray-900">--</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Login Username:</span><span id="resLoginId" class="font-bold text-pink-600">--</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Password:</span><span id="resPassword" class="font-mono font-bold text-gray-900">--</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Assigned Plan:</span><span id="resPlan" class="font-bold uppercase text-emerald-700">--</span></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="copyCredentials()" class="py-2.5 px-3 bg-gray-800 hover:bg-gray-900 text-white rounded-xl text-xs font-bold flex items-center justify-center">
+                        <i class="fas fa-copy mr-1.5"></i> Copy Details
+                    </button>
+                    <a id="resWhatsAppLink" href="#" target="_blank" class="py-2.5 px-3 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-1.5 text-sm"></i> Send via WhatsApp
+                    </a>
+                </div>
+
+                <button onclick="closeModal('activateModal'); loadOfflineMembers();" class="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. VIEW FULL PROFILE DRAWER / MODAL -->
+    <div id="viewProfileModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-slate-900 text-white">
+                <div class="flex items-center space-x-3">
+                    <img id="vpAvatar" src="/images/default-avatar.png" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/20">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h3 id="vpFullName" class="text-base font-bold text-white">Member Name</h3>
+                            <span id="vpVerifiedBadge" class="hidden text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">
+                                <i class="fas fa-check-circle mr-1"></i> Verified
+                            </span>
+                        </div>
+                        <p id="vpMemberId" class="text-xs font-mono text-pink-400 font-semibold">VM00000000</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('viewProfileModal')" class="text-slate-400 hover:text-white p-2"><i class="fas fa-times text-lg"></i></button>
+            </div>
+
+            <div class="p-6 overflow-y-auto main-scroll space-y-6 text-xs">
+                <!-- Badges / Summary -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-200">
+                    <div><span class="text-gray-400 font-bold text-[10px] uppercase">Plan Tier</span><p id="vpPlan" class="font-bold text-gray-900">Free</p></div>
+                    <div><span class="text-gray-400 font-bold text-[10px] uppercase">Gender / Age</span><p id="vpGenderAge" class="font-bold text-gray-900">--</p></div>
+                    <div><span class="text-gray-400 font-bold text-[10px] uppercase">Mobile</span><p id="vpMobile" class="font-bold text-gray-900">--</p></div>
+                    <div><span class="text-gray-400 font-bold text-[10px] uppercase">Registered On</span><p id="vpDate" class="font-bold text-gray-900">--</p></div>
+                </div>
+
+                <!-- Personal & Physical -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-900 border-b pb-2 mb-3 flex items-center">
+                        <i class="fas fa-user mr-2 text-pink-600"></i> Personal & Physical Attributes
+                    </h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-4">
+                        <div><span class="text-gray-400">Height:</span> <span id="vpHeight" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Weight:</span> <span id="vpWeight" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Marital Status:</span> <span id="vpMarital" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Mother Tongue:</span> <span id="vpTongue" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">City / State:</span> <span id="vpLocation" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Diet:</span> <span id="vpDiet" class="font-semibold text-gray-800">--</span></div>
+                    </div>
+                </div>
+
+                <!-- Education & Career -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-900 border-b pb-2 mb-3 flex items-center">
+                        <i class="fas fa-graduation-cap mr-2 text-indigo-600"></i> Education & Career
+                    </h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-4">
+                        <div><span class="text-gray-400">Education:</span> <span id="vpEducation" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Occupation:</span> <span id="vpJob" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Annual Income:</span> <span id="vpIncome" class="font-semibold text-gray-800">--</span></div>
+                    </div>
+                </div>
+
+                <!-- Astrology & Horoscope -->
+                <div>
+                    <h4 class="font-bold text-sm text-gray-900 border-b pb-2 mb-3 flex items-center">
+                        <i class="fas fa-star-and-crescent mr-2 text-amber-500"></i> Astrology & Jathagam
+                    </h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-4">
+                        <div><span class="text-gray-400">Caste / Subcaste:</span> <span id="vpCaste" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Gotra:</span> <span id="vpGotra" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Rasi:</span> <span id="vpRasi" class="font-semibold text-gray-800">--</span></div>
+                        <div><span class="text-gray-400">Nakshatram Star:</span> <span id="vpStar" class="font-semibold text-gray-800">--</span></div>
+                    </div>
+                </div>
+
+                <!-- Documents & Horoscope Image -->
+                <div id="vpDocContainer">
+                    <h4 class="font-bold text-sm text-gray-900 border-b pb-2 mb-3 flex items-center">
+                        <i class="fas fa-file-shield mr-2 text-blue-600"></i> Identity Documents & Horoscope
+                    </h4>
+                    <div id="vpDocList" class="flex flex-wrap gap-3">
+                        <span class="text-gray-400">No documents uploaded.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+                <button onclick="editCurrentMember()" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-bold text-xs transition">
+                    <i class="fas fa-edit mr-1"></i> Edit This Profile
+                </button>
+                <button onclick="closeModal('viewProfileModal')" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl font-bold text-xs">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MANUAL PAYMENT MODAL -->
+    <div id="manualPaymentModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white/20">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+                <h3 class="text-base font-bold text-gray-900 flex items-center">
+                    <i class="fas fa-hand-holding-dollar text-emerald-600 mr-2"></i> Record Manual Payment / Grant Plan
+                </h3>
+                <button onclick="closeModal('manualPaymentModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form id="manualPayForm" onsubmit="submitManualPayment(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Member ID or Mobile Number *</label>
+                    <input type="text" id="mpMemberId" required placeholder="VM83920145 or 9876543210"
+                        class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Plan Tier to Grant *</label>
+                    <select id="mpPlan" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-semibold">
+                        <option value="silver">Silver Tier (₹1,179 / 3 Months)</option>
+                        <option value="gold" selected>Gold Tier (₹2,359 / 3 Months)</option>
+                        <option value="diamond">Diamond Tier (₹4,719 / 6 Months)</option>
+                        <option value="vip">VIP Tier (₹58,999 / 12 Months)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Duration (Months) *</label>
+                        <input type="number" id="mpDuration" value="3" min="1" max="24"
+                            class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Amount Collected (INR) *</label>
+                        <input type="number" id="mpAmount" value="2359"
+                            class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Payment Reference / Transaction ID</label>
+                    <input type="text" id="mpRef" placeholder="e.g. GPay UPI Ref 38291039810 or Cash"
+                        class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="mpSubmitBtn"
+                        class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition shadow flex items-center justify-center">
+                        <span>Confirm and Upgrade Plan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. ADD NEW MEMBER MODAL -->
+    <div id="addMemberModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-pink-600 text-white">
+                <h3 class="text-base font-bold flex items-center">
+                    <i class="fas fa-user-plus mr-2"></i> Register New Member Profile
+                </h3>
+                <button onclick="closeModal('addMemberModal')" class="text-pink-100 hover:text-white p-2"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <form id="addMemberForm" onsubmit="submitAddMember(event)" class="p-6 overflow-y-auto main-scroll space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Full Name *</label>
+                        <input type="text" id="amName" required placeholder="e.g. R. Anitha" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:ring-2 focus:ring-pink-500">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Gender *</label>
+                        <select id="amGender" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-semibold">
+                            <option value="male">Male (Groom)</option>
+                            <option value="female">Female (Bride)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Mobile Number *</label>
+                        <input type="tel" id="amMobile" required maxlength="10" placeholder="10-digit phone" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Email (Optional)</label>
+                        <input type="email" id="amEmail" placeholder="candidate@gmail.com" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Date of Birth</label>
+                        <input type="date" id="amDob" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Caste / Community</label>
+                        <input type="text" id="amCaste" placeholder="e.g. Kongu Vellalar" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Education</label>
+                        <input type="text" id="amEducation" placeholder="e.g. B.Tech / MBA" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Occupation / Job</label>
+                        <input type="text" id="amJob" placeholder="e.g. Software Engineer" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">City / Town</label>
+                        <input type="text" id="amCity" placeholder="e.g. Chennai, Coimbatore" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Membership Plan</label>
+                        <select id="amPlan" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
+                            <option value="free">Free</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="vip">VIP</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeModal('addMemberModal')" class="px-4 py-2 bg-gray-200 rounded-xl font-bold">Cancel</button>
+                    <button type="submit" id="amSubmitBtn" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl shadow">Create Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastInner" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-bold border border-slate-700">
+            <i id="toastIcon" class="fas fa-check-circle text-emerald-400 text-base"></i>
+            <span id="toastMessage">Success</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- JAVASCRIPT APP LOGIC -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <script>
+        var currentView = 'dashboard';
+        var currentMemberPage = 1;
+        var currentOfflinePage = 1;
+        var currentPaymentPage = 1;
+        var selectedProfile = null;
+
+        // On Load Initializer
+        document.addEventListener('DOMContentLoaded', function() {
+            initAdminUser();
+            loadDashboardMetrics();
+            setupSearchListeners();
+        });
+
+        // Toggle Sidebar on Mobile
+        function toggleSidebar() {
+            var s = document.getElementById('sidebar');
+            s.classList.toggle('-ml-64');
+        }
+
+        // Switch View Controller
+        function switchView(viewName) {
+            currentView = viewName;
+            var views = ['dashboard', 'members', 'offline', 'payments', 'kyc', 'upload'];
+            views.forEach(function(v) {
+                var el = document.getElementById('view-' + v);
+                var nav = document.getElementById('nav-' + v);
+                if (el) el.classList.add('hidden');
+                if (nav) nav.classList.remove('active');
+            });
+
+            var activeEl = document.getElementById('view-' + viewName);
+            var activeNav = document.getElementById('nav-' + viewName);
+            if (activeEl) activeEl.classList.remove('hidden');
+            if (activeNav) activeNav.classList.add('active');
+
+            var titles = {
+                dashboard: 'Dashboard Overview',
+                members: 'Live Members Directory',
+                offline: 'Offline Members Archive & Activation',
+                payments: 'Payment History & Financial Ledger',
+                kyc: 'Identity Verification & KYC Queue',
+                upload: 'Excel Database Import'
+            };
+            document.getElementById('viewTitle').textContent = titles[viewName] || 'Admin Portal';
+
+            // Lazy load corresponding data
+            if (viewName === 'dashboard') loadDashboardMetrics();
+            if (viewName === 'members') loadMembers(currentMemberPage);
+            if (viewName === 'offline') loadOfflineMembers(currentOfflinePage);
+            if (viewName === 'payments') loadPayments(currentPaymentPage);
+            if (viewName === 'kyc') loadKycQueue();
+        }
+
+        // Initialize Admin identity
+        function initAdminUser() {
+            var user = JSON.parse(localStorage.getItem('admin_user') || sessionStorage.getItem('admin_user') || '{}');
+            if (user.name) document.getElementById('adminDisplayName').textContent = user.name;
+            if (user.email) document.getElementById('adminDisplayEmail').textContent = user.email;
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to log out from the Admin Portal?')) {
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('admin_user');
+                sessionStorage.removeItem('admin_token');
+                sessionStorage.removeItem('admin_user');
+                window.location.replace('/admin-login.html');
+            }
+        }
+
+        function authFetch(url, options) {
+            options = options || {};
+            options.headers = options.headers || {};
+            options.headers['Authorization'] = 'Bearer ' + ADMIN_TOKEN;
+            return fetch(url, options).then(function(res) {
+                if (res.status === 401 || res.status === 403) {
+                    handleLogout();
+                    throw new Error('Session expired');
+                }
+                return res;
+            });
+        }
+
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            var inner = document.getElementById('toastInner');
+            var icon = document.getElementById('toastIcon');
+            var msg = document.getElementById('toastMessage');
+
+            msg.textContent = message;
+            if (type === 'error') {
+                icon.className = 'fas fa-circle-exclamation text-red-400 text-base';
+            } else {
+                icon.className = 'fas fa-circle-check text-emerald-400 text-base';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(function() {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 1. DASHBOARD OVERVIEW METRICS
+        // ══════════════════════════════════════════════════════════════
+        async function loadDashboardMetrics() {
+            try {
+                var res = await authFetch('/api/admin/metrics');
+                var d = await res.json();
+                if (!d.success) return;
+
+                var m = d.metrics;
+                document.getElementById('metricLiveMembers').textContent = (m.totalLiveMembers || 0).toLocaleString();
+                document.getElementById('metricOfflineMembers').textContent = (m.totalOfflineMembers || 0).toLocaleString();
+                document.getElementById('metricActivatedCount').textContent = (m.activatedOfflineAccounts || 0) + ' Activated to Login';
+                document.getElementById('metricPaidSubscribers').textContent = (m.paidSubscribers || 0).toLocaleString();
+                document.getElementById('metricRevenue').textContent = '₹' + (m.grossRevenue || 0).toLocaleString('en-IN');
+                document.getElementById('metricPendingKyc').textContent = (m.pendingKyc || 0).toLocaleString();
+                document.getElementById('metricTodaySignups').textContent = (m.todaySignups || 0).toLocaleString();
+
+                document.getElementById('badgeLiveCount').textContent = m.totalLiveMembers || 0;
+                document.getElementById('badgeOfflineCount').textContent = m.totalOfflineMembers || 0;
+                if (m.pendingKyc > 0) {
+                    var kycB = document.getElementById('badgeKycCount');
+                    kycB.textContent = m.pendingKyc;
+                    kycB.classList.remove('hidden');
+                }
+
+                // Render Recent Members
+                var memHtml = '';
+                (d.recentMembers || []).forEach(function(m) {
+                    var planBadge = '<span class="badge-' + (m.plan_name || 'free') + ' px-2 py-0.5 rounded text-[10px] font-bold uppercase">' + (m.plan_name || 'free') + '</span>';
+                    memHtml += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-2.5 font-bold text-gray-900 flex items-center space-x-2">' +
+                        '<div class="w-6 h-6 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-[10px] font-bold">' + (m.full_name ? m.full_name[0] : 'M') + '</div>' +
+                        '<span>' + (m.full_name || 'Candidate') + '</span>' +
+                        '</td>' +
+                        '<td class="p-2.5 text-gray-500 font-mono">' + (m.mobile_number || 'N/A') + '</td>' +
+                        '<td class="p-2.5">' + planBadge + '</td>' +
+                        '<td class="p-2.5 text-right">' +
+                        '<button onclick="viewProfile(\'' + m.id + '\')" class="text-pink-600 hover:text-pink-800 font-bold">View</button>' +
+                        '</td>' +
+                        '</tr>';
+                });
+                document.getElementById('recentMembersTable').innerHTML = memHtml || '<tr><td colspan="4" class="p-4 text-center text-gray-400">No members yet</td></tr>';
+
+                // Render Recent Payments
+                var payHtml = '';
+                (d.recentPayments || []).forEach(function(p) {
+                    var amt = Number(p.amount) || 0;
+                    var inr = amt > 1000 ? amt / 100 : amt;
+                    var stClass = p.status === 'paid' ? 'text-emerald-600 font-bold' : 'text-gray-400';
+                    payHtml += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-2.5 font-bold text-gray-900">' + (p.member_name || p.member_id || 'Direct Customer') + '</td>' +
+                        '<td class="p-2.5 uppercase font-bold text-[10px] text-indigo-600">' + (p.plan_name || 'Plan') + '</td>' +
+                        '<td class="p-2.5 font-bold text-gray-900">₹' + inr.toLocaleString('en-IN') + '</td>' +
+                        '<td class="p-2.5 text-right uppercase text-[10px] ' + stClass + '">' + p.status + '</td>' +
+                        '</tr>';
+                });
+                document.getElementById('recentPaymentsTable').innerHTML = payHtml || '<tr><td colspan="4" class="p-4 text-center text-gray-400">No payments yet</td></tr>';
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 2. LIVE MEMBERS TABLE
+        // ══════════════════════════════════════════════════════════════
+        async function loadMembers(page) {
+            currentMemberPage = page || 1;
+            var tbody = document.getElementById('membersTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-gray-400"><i class="fas fa-circle-notch fa-spin mr-2"></i>Loading live members...</td></tr>';
+
+            var search = document.getElementById('memberSearchInput').value.trim();
+            var gender = document.getElementById('memberGenderFilter').value;
+            var plan = document.getElementById('memberPlanFilter').value;
+            var verify = document.getElementById('memberVerifyFilter').value;
+            var status = document.getElementById('memberStatusFilter').value;
+
+            var params = new URLSearchParams({
+                page: currentMemberPage,
+                limit: 20,
+                search: search,
+                gender: gender,
+                plan: plan,
+                verification: verify,
+                status: status
+            });
+
+            try {
+                var res = await authFetch('/api/admin/members?' + params.toString());
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                var html = '';
+                (d.members || []).forEach(function(m) {
+                    var planBadge = '<span class="badge-' + (m.plan_name || 'free') + ' px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">' + (m.plan_name || 'free') + '</span>';
+                    var kycBadge = m.is_verified
+                        ? '<span class="text-emerald-600 font-bold inline-flex items-center"><i class="fas fa-check-circle mr-1"></i>Verified</span>'
+                        : '<span class="text-gray-400">Pending</span>';
+                    var statusBadge = m.is_blocked
+                        ? '<span class="bg-red-50 text-red-700 px-2 py-0.5 rounded text-[10px] font-bold">BLOCKED</span>'
+                        : '<span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold">ACTIVE</span>';
+
+                    html += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-3.5">' +
+                        '<div class="flex items-center space-x-3">' +
+                        '<div class="w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs">' + (m.full_name ? m.full_name[0] : 'M') + '</div>' +
+                        '<div>' +
+                        '<p class="font-bold text-gray-900 leading-tight">' + (m.full_name || 'Candidate') + '</p>' +
+                        '<p class="text-[11px] font-mono font-bold text-pink-600 mt-0.5">' + (m.member_id || 'VM' + m.id.slice(0, 8)) + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '</td>' +
+                        '<td class="p-3.5 uppercase text-gray-600 font-semibold">' + (m.gender || 'N/A') + '</td>' +
+                        '<td class="p-3.5"><p class="font-mono text-gray-900 font-bold">' + (m.mobile_number || 'N/A') + '</p><p class="text-gray-400 text-[10px] truncate max-w-[140px]">' + (m.email_address || '') + '</p></td>' +
+                        '<td class="p-3.5 text-gray-600">' + (m.city || m.state || 'Tamil Nadu') + '</td>' +
+                        '<td class="p-3.5">' + planBadge + '</td>' +
+                        '<td class="p-3.5"><div class="space-y-1">' + kycBadge + '<div>' + statusBadge + '</div></div></td>' +
+                        '<td class="p-3.5 text-right space-x-1">' +
+                        '<button onclick="viewProfile(\'' + m.id + '\')" title="View Full Profile" class="px-2.5 py-1 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded font-bold">View</button>' +
+                        '<button onclick="toggleBlockMember(\'' + m.id + '\', ' + (!m.is_blocked) + ')" title="' + (m.is_blocked ? 'Unblock' : 'Suspend') + '" class="px-2 py-1 ' + (m.is_blocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + ' rounded font-bold">' + (m.is_blocked ? 'Unblock' : 'Block') + '</button>' +
+                        '<button onclick="deleteMember(\'' + m.id + '\', \'' + (m.full_name || 'Member') + '\')" title="Delete" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded font-bold"><i class="fas fa-trash-can"></i></button>' +
+                        '</td>' +
+                        '</tr>';
+                });
+
+                tbody.innerHTML = html || '<tr><td colspan="7" class="p-8 text-center text-gray-400">No members matching filters</td></tr>';
+
+                // Pagination
+                document.getElementById('membersCurrentPage').textContent = d.page;
+                document.getElementById('membersPrevBtn').disabled = (d.page <= 1);
+                document.getElementById('membersNextBtn').disabled = (d.page >= d.totalPages);
+                var start = (d.page - 1) * d.limit + 1;
+                var end = Math.min(d.total, d.page * d.limit);
+                document.getElementById('membersPaginationInfo').textContent = 'Showing ' + (d.total ? start : 0) + ' - ' + end + ' of ' + d.total;
+
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-red-500">Failed to load members: ' + err.message + '</td></tr>';
+            }
+        }
+
+        function changeMemberPage(delta) {
+            loadMembers(currentMemberPage + delta);
+        }
+
+        async function toggleBlockMember(id, block) {
+            var action = block ? 'suspend / block' : 'unblock';
+            if (!confirm('Are you sure you want to ' + action + ' this member account?')) return;
+            try {
+                var res = await authFetch('/api/admin/members/' + id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ is_blocked: block })
+                });
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+                showToast('Member status updated successfully', 'success');
+                loadMembers(currentMemberPage);
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function deleteMember(id, name) {
+            if (!confirm('CAUTION: Are you sure you want to PERMANENTLY DELETE member "' + name + '"? This will remove all their biodata, messages, and login access.')) return;
+            try {
+                var res = await authFetch('/api/admin/members/' + id, { method: 'DELETE' });
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+                showToast(d.message || 'Member deleted', 'success');
+                loadMembers(currentMemberPage);
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 3. VIEW PROFILE DRAWER
+        // ══════════════════════════════════════════════════════════════
+        async function viewProfile(id) {
+            try {
+                var res = await authFetch('/api/admin/members/' + id);
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                var m = d.member;
+                selectedProfile = m;
+
+                document.getElementById('vpFullName').textContent = m.full_name || 'Candidate';
+                document.getElementById('vpMemberId').textContent = m.member_id || 'VM' + m.id.slice(0, 8);
+                document.getElementById('vpPlan').textContent = (m.plan_name || 'free').toUpperCase();
+                document.getElementById('vpGenderAge').textContent = (m.gender || 'N/A').toUpperCase();
+                document.getElementById('vpMobile').textContent = m.mobile_number || 'N/A';
+                document.getElementById('vpDate').textContent = m.created_at ? new Date(m.created_at).toLocaleDateString() : 'N/A';
+
+                document.getElementById('vpHeight').textContent = m.height || 'N/A';
+                document.getElementById('vpWeight').textContent = m.weight ? m.weight + ' kg' : 'N/A';
+                document.getElementById('vpMarital').textContent = m.marital_status || 'Never Married';
+                document.getElementById('vpTongue').textContent = m.mother_tongue || 'Tamil';
+                document.getElementById('vpLocation').textContent = (m.city ? m.city + ', ' : '') + (m.state || 'Tamil Nadu');
+                document.getElementById('vpDiet').textContent = m.eating_habits || 'Vegetarian';
+
+                document.getElementById('vpEducation').textContent = m.education || 'Graduate';
+                document.getElementById('vpJob').textContent = m.job_roles || 'N/A';
+                document.getElementById('vpIncome').textContent = m.annual_income || 'N/A';
+
+                document.getElementById('vpCaste').textContent = (m.caste ? m.caste : '') + (m.subcaste ? ' / ' + m.subcaste : '');
+                document.getElementById('vpGotra').textContent = m.gotra || 'N/A';
+                document.getElementById('vpRasi').textContent = m.rasi || 'N/A';
+                document.getElementById('vpStar').textContent = m.star || 'N/A';
+
+                if (m.profile_picture_url) {
+                    document.getElementById('vpAvatar').src = m.profile_picture_url;
+                } else {
+                    document.getElementById('vpAvatar').src = '/images/default-avatar.png';
+                }
+
+                var kycBadge = document.getElementById('vpVerifiedBadge');
+                if (m.is_verified) kycBadge.classList.remove('hidden');
+                else kycBadge.classList.add('hidden');
+
+                // Render Documents
+                var docList = document.getElementById('vpDocList');
+                var docs = [];
+                if (m.aadhaar_path) docs.push({ name: 'Aadhaar Card', url: m.aadhaar_path });
+                if (m.voter_id_path) docs.push({ name: 'Voter ID', url: m.voter_id_path });
+                if (m.horoscope_file_path) docs.push({ name: 'Jathagam Chart', url: m.horoscope_file_path });
+
+                if (docs.length > 0) {
+                    var docHtml = '';
+                    docs.forEach(function(dc) {
+                        docHtml += '<a href="' + dc.url + '" target="_blank" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl font-bold flex items-center border border-blue-200">' +
+                            '<i class="fas fa-file-pdf mr-1.5 text-base"></i> ' + dc.name + ' &rarr;</a>';
+                    });
+                    docList.innerHTML = docHtml;
+                } else {
+                    docList.innerHTML = '<span class="text-gray-400">No documents uploaded.</span>';
+                }
+
+                openModal('viewProfileModal');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function editCurrentMember() {
+            if (!selectedProfile) return;
+            var newPlan = prompt('Update Plan Tier for ' + selectedProfile.full_name + ' (free, silver, gold, diamond, vip):', selectedProfile.plan_name || 'free');
+            if (newPlan) {
+                authFetch('/api/admin/members/' + selectedProfile.id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plan_name: newPlan.toLowerCase() })
+                })
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    if (d.success) {
+                        showToast('Plan updated to ' + newPlan.toUpperCase(), 'success');
+                        closeModal('viewProfileModal');
+                        loadMembers(currentMemberPage);
+                    } else {
+                        showToast(d.error, 'error');
+                    }
+                });
+            }
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 4. OFFLINE ARCHIVE & LOGIN PROVISIONING (CORE FEATURE)
+        // ══════════════════════════════════════════════════════════════
+        async function loadOfflineMembers(page) {
+            currentOfflinePage = page || 1;
+            var tbody = document.getElementById('offlineTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-gray-400"><i class="fas fa-circle-notch fa-spin mr-2"></i>Loading offline archive...</td></tr>';
+
+            var search = document.getElementById('offlineSearchInput').value.trim();
+            var status = document.getElementById('offlineStatusFilter').value;
+            var gender = document.getElementById('offlineGenderFilter').value;
+
+            var params = new URLSearchParams({
+                page: currentOfflinePage,
+                limit: 20,
+                search: search,
+                status: status,
+                gender: gender
+            });
+
+            try {
+                var res = await authFetch('/api/admin/offline-members?' + params.toString());
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                var html = '';
+                (d.members || []).forEach(function(m) {
+                    var isAct = (m.status === 'activated');
+                    var statusBadge = isAct
+                        ? '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-[10px] font-extrabold flex items-center w-max"><i class="fas fa-circle-check mr-1"></i>ACTIVATED</span>'
+                        : '<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-[10px] font-extrabold flex items-center w-max"><i class="fas fa-clock mr-1"></i>NEEDS LOGIN</span>';
+
+                    var actBtn = isAct
+                        ? '<button onclick="openActivationModal(' + JSON.stringify(m).replace(/"/g, '&quot;') + ')" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold flex items-center ml-auto"><i class="fas fa-key mr-1"></i> Reset Login</button>'
+                        : '<button onclick="openActivationModal(' + JSON.stringify(m).replace(/"/g, '&quot;') + ')" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-extrabold flex items-center ml-auto shadow-sm"><i class="fas fa-bolt mr-1.5"></i> Activate Login</button>';
+
+                    html += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-3.5">' +
+                        '<p class="font-bold text-gray-900 leading-tight">' + (m.full_name || 'Member') + '</p>' +
+                        '<p class="text-[11px] font-mono font-bold text-pink-600 mt-0.5">' + (m.member_id || 'VM' + m.id) + '</p>' +
+                        '</td>' +
+                        '<td class="p-3.5 uppercase font-semibold text-gray-700">' + (m.gender || 'N/A') + '<br><span class="text-gray-400 text-[10px]">' + (m.dob || 'DOB N/A') + '</span></td>' +
+                        '<td class="p-3.5 font-mono font-bold text-gray-900">' + (m.phone || m.whatsapp || 'No Phone') + '</td>' +
+                        '<td class="p-3.5"><p class="font-semibold text-gray-800">' + (m.caste || 'N/A') + '</p><p class="text-[10px] text-gray-400">' + (m.rasi || '') + ' ' + (m.star || '') + '</p></td>' +
+                        '<td class="p-3.5"><p class="text-gray-800 truncate max-w-[130px] font-medium">' + (m.education || 'N/A') + '</p><p class="text-[10px] text-gray-500 truncate max-w-[130px]">' + (m.job || '') + '</p></td>' +
+                        '<td class="p-3.5">' + statusBadge + '</td>' +
+                        '<td class="p-3.5 text-right">' + actBtn + '</td>' +
+                        '</tr>';
+                });
+
+                tbody.innerHTML = html || '<tr><td colspan="7" class="p-8 text-center text-gray-400">No offline members found</td></tr>';
+
+                // Pagination
+                document.getElementById('offlineCurrentPage').textContent = d.page;
+                document.getElementById('offlinePrevBtn').disabled = (d.page <= 1);
+                document.getElementById('offlineNextBtn').disabled = (d.page >= d.totalPages);
+                var start = (d.page - 1) * d.limit + 1;
+                var end = Math.min(d.total, d.page * d.limit);
+                document.getElementById('offlinePaginationInfo').textContent = 'Showing ' + (d.total ? start : 0) + ' - ' + end + ' of ' + d.total;
+
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-red-500">Failed to load offline records: ' + err.message + '</td></tr>';
+            }
+        }
+
+        function changeOfflinePage(delta) {
+            loadOfflineMembers(currentOfflinePage + delta);
+        }
+
+        // Open Activation Modal
+        function openActivationModal(m) {
+            document.getElementById('activateForm').classList.remove('hidden');
+            document.getElementById('credentialsReadyCard').classList.add('hidden');
+
+            document.getElementById('actOfflineId').value = m.id;
+            document.getElementById('actCandidateName').textContent = m.full_name || 'Member';
+            document.getElementById('actMemberId').textContent = m.member_id || ('VM' + m.id);
+
+            var phone = String(m.phone || m.whatsapp || '').replace(/\D/g, '').slice(-10);
+            document.getElementById('actMobile').value = phone;
+            document.getElementById('actEmail').value = '';
+            regenerateTempPass();
+
+            openModal('activateModal');
+        }
+
+        function regenerateTempPass() {
+            var pass = 'Vevaha@' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('actPassword').value = pass;
+        }
+
+        // Submit Login Provisioning
+        async function submitActivation(e) {
+            e.preventDefault();
+            var offlineId = document.getElementById('actOfflineId').value;
+            var mobile = document.getElementById('actMobile').value.trim();
+            var email = document.getElementById('actEmail').value.trim();
+            var pass = document.getElementById('actPassword').value.trim();
+            var plan = document.getElementById('actPlan').value;
+
+            var submitBtn = document.getElementById('actSubmitBtn');
+            var spinner = document.getElementById('actSpinner');
+            submitBtn.disabled = true;
+            spinner.classList.remove('hidden');
+
+            try {
+                var res = await authFetch('/api/admin/offline/provision-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        offline_member_id: offlineId,
+                        mobile_number: mobile,
+                        email: email,
+                        temp_password: pass,
+                        initial_plan: plan
+                    })
+                });
+
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                // Show Credentials Ready Card
+                document.getElementById('activateForm').classList.add('hidden');
+                var card = document.getElementById('credentialsReadyCard');
+                card.classList.remove('hidden');
+
+                document.getElementById('resMemberId').textContent = d.data.member_id;
+                document.getElementById('resLoginId').textContent = d.data.login_identifier + (d.data.account_email ? ' (' + d.data.account_email + ')' : '');
+                document.getElementById('resPassword').textContent = d.data.temp_password;
+                document.getElementById('resPlan').textContent = d.data.plan_name;
+
+                if (d.data.whatsapp_url) {
+                    document.getElementById('resWhatsAppLink').href = d.data.whatsapp_url;
+                }
+
+                showToast('Login activated for ' + d.data.full_name, 'success');
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                spinner.classList.add('hidden');
+            }
+        }
+
+        function copyCredentials() {
+            var memberId = document.getElementById('resMemberId').textContent;
+            var loginId = document.getElementById('resLoginId').textContent;
+            var pass = document.getElementById('resPassword').textContent;
+
+            var text = 'RemarriageMatrimony Digital Login Credentials:\n' +
+                'Member ID: ' + memberId + '\n' +
+                'Login Username: ' + loginId + '\n' +
+                'Password: ' + pass + '\n' +
+                'Login URL: https://www.remarriagematrimony.com/login.html';
+
+            navigator.clipboard.writeText(text).then(function() {
+                showToast('Credentials copied to clipboard!', 'success');
+            });
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 5. PAYMENTS & FINANCIAL LEDGER
+        // ══════════════════════════════════════════════════════════════
+        async function loadPayments(page) {
+            currentPaymentPage = page || 1;
+            var tbody = document.getElementById('paymentsTableBody');
+            tbody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-gray-400"><i class="fas fa-circle-notch fa-spin mr-2"></i>Loading payments...</td></tr>';
+
+            var search = document.getElementById('paymentSearchInput').value.trim();
+            var status = document.getElementById('paymentStatusFilter').value;
+            var plan = document.getElementById('paymentPlanFilter').value;
+
+            var params = new URLSearchParams({
+                page: currentPaymentPage,
+                limit: 20,
+                search: search,
+                status: status,
+                plan: plan
+            });
+
+            try {
+                var res = await authFetch('/api/admin/payments?' + params.toString());
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                var html = '';
+                (d.payments || []).forEach(function(p) {
+                    var gross = p.inr_amount || 0;
+                    var base = (gross / 1.18).toFixed(2);
+                    var gst = (gross - parseFloat(base)).toFixed(2);
+                    var stColor = p.status === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700';
+
+                    html += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-3.5"><p class="font-mono font-bold text-gray-900 truncate max-w-[130px]">' + (p.razorpay_payment_id || p.id) + '</p><p class="text-[10px] text-gray-400 font-mono">' + (p.razorpay_order_id || 'N/A') + '</p></td>' +
+                        '<td class="p-3.5"><p class="font-bold text-gray-900">' + p.full_name + '</p><p class="text-[10px] font-mono text-pink-600 font-bold">' + p.member_id + '</p></td>' +
+                        '<td class="p-3.5"><span class="badge-' + (p.plan_name || 'silver') + ' px-2.5 py-0.5 rounded font-extrabold text-[10px] uppercase">' + (p.plan_name || 'silver') + '</span></td>' +
+                        '<td class="p-3.5 font-bold text-gray-900">₹' + gross.toLocaleString('en-IN') + '</td>' +
+                        '<td class="p-3.5 text-gray-500 font-mono text-[11px]">₹' + base + ' + ₹' + gst + '</td>' +
+                        '<td class="p-3.5 text-gray-600 font-semibold">' + (p.method || 'Online') + '</td>' +
+                        '<td class="p-3.5"><span class="' + stColor + ' px-2 py-0.5 rounded text-[10px] font-bold uppercase">' + p.status + '</span></td>' +
+                        '<td class="p-3.5 text-right text-gray-400 text-[11px]">' + new Date(p.created_at).toLocaleDateString() + '</td>' +
+                        '</tr>';
+                });
+
+                tbody.innerHTML = html || '<tr><td colspan="8" class="p-8 text-center text-gray-400">No payment transactions found</td></tr>';
+
+                // Pagination
+                document.getElementById('paymentsCurrentPage').textContent = d.page;
+                document.getElementById('paymentsPrevBtn').disabled = (d.page <= 1);
+                document.getElementById('paymentsNextBtn').disabled = (d.page >= d.totalPages);
+                var start = (d.page - 1) * d.limit + 1;
+                var end = Math.min(d.total, d.page * d.limit);
+                document.getElementById('paymentsPaginationInfo').textContent = 'Showing ' + (d.total ? start : 0) + ' - ' + end + ' of ' + d.total;
+
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-red-500">Failed to load payments: ' + err.message + '</td></tr>';
+            }
+        }
+
+        function changePaymentPage(delta) {
+            loadPayments(currentPaymentPage + delta);
+        }
+
+        function openManualPaymentModal() {
+            openModal('manualPaymentModal');
+        }
+
+        async function submitManualPayment(e) {
+            e.preventDefault();
+            var memberId = document.getElementById('mpMemberId').value.trim();
+            var plan = document.getElementById('mpPlan').value;
+            var duration = document.getElementById('mpDuration').value;
+            var amount = document.getElementById('mpAmount').value;
+            var ref = document.getElementById('mpRef').value.trim();
+
+            try {
+                var res = await authFetch('/api/admin/payments/manual-grant', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        member_id: memberId,
+                        plan_name: plan,
+                        duration_months: duration,
+                        amount: amount,
+                        payment_reference: ref
+                    })
+                });
+
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                showToast(d.message || 'Plan upgraded successfully', 'success');
+                closeModal('manualPaymentModal');
+                if (currentView === 'payments') loadPayments(1);
+                if (currentView === 'dashboard') loadDashboardMetrics();
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function exportPaymentsExcel() {
+            window.open('/api/admin/payments/export?token=' + encodeURIComponent(ADMIN_TOKEN), '_blank');
+        }
+
+        function exportMembersExcel() {
+            window.open('/api/admin/members/export?token=' + encodeURIComponent(ADMIN_TOKEN), '_blank');
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 6. KYC MODERATION QUEUE
+        // ══════════════════════════════════════════════════════════════
+        async function loadKycQueue() {
+            var tbody = document.getElementById('kycTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-gray-400"><i class="fas fa-circle-notch fa-spin mr-2"></i>Loading KYC queue...</td></tr>';
+
+            try {
+                var res = await authFetch('/api/admin/kyc/queue');
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+
+                var html = '';
+                (d.queue || []).forEach(function(m) {
+                    var docs = [];
+                    if (m.aadhaar_path) docs.push('<a href="' + m.aadhaar_path + '" target="_blank" class="text-blue-600 underline font-bold mr-2"><i class="fas fa-id-card mr-1"></i>Aadhaar</a>');
+                    if (m.voter_id_path) docs.push('<a href="' + m.voter_id_path + '" target="_blank" class="text-blue-600 underline font-bold mr-2"><i class="fas fa-address-card mr-1"></i>Voter ID</a>');
+                    if (m.profile_picture_url) docs.push('<a href="' + m.profile_picture_url + '" target="_blank" class="text-pink-600 underline font-bold mr-2"><i class="fas fa-image mr-1"></i>Photo</a>');
+
+                    html += '<tr class="hover:bg-gray-50/80 transition">' +
+                        '<td class="p-3.5 font-bold text-gray-900">' + (m.full_name || 'Candidate') + '</td>' +
+                        '<td class="p-3.5 font-mono text-pink-600 font-bold">' + (m.member_id || 'VM' + m.id.slice(0, 8)) + '</td>' +
+                        '<td class="p-3.5"><p class="font-mono text-gray-800">' + (m.mobile_number || 'N/A') + '</p><p class="text-gray-400 text-[10px]">' + (m.date_of_birth || '') + '</p></td>' +
+                        '<td class="p-3.5">' + (docs.join(' ') || '<span class="text-gray-400">None</span>') + '</td>' +
+                        '<td class="p-3.5"><span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded font-bold text-[10px]">PENDING APPROVAL</span></td>' +
+                        '<td class="p-3.5 text-right space-x-1">' +
+                        '<button onclick="approveKyc(\'' + m.id + '\', \'' + m.full_name + '\')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold shadow-sm">Approve</button>' +
+                        '<button onclick="rejectKyc(\'' + m.id + '\', \'' + m.full_name + '\')" class="px-3 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded font-bold">Reject</button>' +
+                        '</td>' +
+                        '</tr>';
+                });
+
+                tbody.innerHTML = html || '<tr><td colspan="6" class="p-8 text-center text-gray-400">No pending KYC documents to review. All clear!</td></tr>';
+
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-red-500">Failed to load KYC: ' + err.message + '</td></tr>';
+            }
+        }
+
+        async function approveKyc(id, name) {
+            if (!confirm('Approve KYC document and grant green verification badge to ' + name + '?')) return;
+            try {
+                var res = await authFetch('/api/admin/kyc/' + id + '/approve', { method: 'POST' });
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+                showToast('KYC verified for ' + name, 'success');
+                loadKycQueue();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function rejectKyc(id, name) {
+            var reason = prompt('Enter reason for KYC rejection (e.g., Image blurry, name mismatch):', 'Document blurry, please re-upload clear copy');
+            if (!reason) return;
+            try {
+                var res = await authFetch('/api/admin/kyc/' + id + '/reject', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reason: reason })
+                });
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+                showToast('KYC rejected with note recorded', 'info');
+                loadKycQueue();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        // 7. EXCEL UPLOAD HANDLER
+        // ══════════════════════════════════════════════════════════════
+        function displaySelectedFile(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('uploadBoxLabel').textContent = 'Selected: ' + input.files[0].name + ' (' + Math.round(input.files[0].size / 1024) + ' KB)';
+            }
+        }
+
+        async function handleExcelUpload(e) {
+            e.preventDefault();
+            var fileInput = document.getElementById('excelFileInput');
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('Please select an Excel file to upload');
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append('databaseFile', fileInput.files[0]);
+            var multiseries = {
+                enabled: document.getElementById('multiseriesCheck').checked,
+                prefix: document.getElementById('memberPrefix').value.trim() || 'VM'
+            };
+            formData.append('multiseries', JSON.stringify(multiseries));
+
+            var btn = document.getElementById('uploadSubmitBtn');
+            var statusBox = document.getElementById('uploadStatusBox');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i> Parsing and Importing Records...';
+            statusBox.className = 'p-4 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 block';
+            statusBox.textContent = 'Uploading workbook to server and processing chunks... This may take up to a minute for large files.';
+
+            try {
+                var res = await fetch('/api/upload-database-file', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + ADMIN_TOKEN },
+                    body: formData
+                });
+
+                var d = await res.json();
+                if (!res.ok || !d.success) throw new Error(d.error || 'Upload failed');
+
+                statusBox.className = 'p-4 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 block';
+                statusBox.innerHTML = '<i class="fas fa-check-circle mr-1 text-emerald-600"></i> ' + (d.message || 'Successfully imported ' + (d.count || '') + ' profiles!');
+                fileInput.value = '';
+                document.getElementById('uploadBoxLabel').textContent = 'Click to select an Excel workbook (.xlsx)';
+
+            } catch (err) {
+                statusBox.className = 'p-4 rounded-xl text-xs font-semibold bg-red-50 text-red-700 block';
+                statusBox.textContent = 'Error: ' + err.message;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-upload mr-2"></i> Process and Import Workbook';
+            }
+        }
+
+        // Add Member Modal Handlers
+        function openAddMemberModal() {
+            document.getElementById('addMemberForm').reset();
+            openModal('addMemberModal');
+        }
+
+        async function submitAddMember(e) {
+            e.preventDefault();
+            var btn = document.getElementById('amSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Creating...';
+            try {
+                var res = await authFetch('/api/admin/members', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        full_name: document.getElementById('amName').value.trim(),
+                        gender: document.getElementById('amGender').value,
+                        mobile_number: document.getElementById('amMobile').value.trim(),
+                        email_address: document.getElementById('amEmail').value.trim(),
+                        date_of_birth: document.getElementById('amDob').value || null,
+                        caste: document.getElementById('amCaste').value.trim(),
+                        education: document.getElementById('amEducation').value.trim(),
+                        job_roles: document.getElementById('amJob').value.trim(),
+                        city: document.getElementById('amCity').value.trim(),
+                        plan_name: document.getElementById('amPlan').value
+                    })
+                });
+                var d = await res.json();
+                if (!d.success) throw new Error(d.error);
+                showToast('Member created: ' + d.member.member_id, 'success');
+                closeModal('addMemberModal');
+                if (currentView === 'members') loadMembers(1);
+                if (currentView === 'dashboard') loadDashboardMetrics();
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Create Member';
+            }
+        }
+
+        // Search Input Debouncers
+        function setupSearchListeners() {
+            var mSearch = document.getElementById('memberSearchInput');
+            var oSearch = document.getElementById('offlineSearchInput');
+            var pSearch = document.getElementById('paymentSearchInput');
+
+            var mTimer, oTimer, pTimer;
+            if (mSearch) mSearch.addEventListener('input', function() {
+                clearTimeout(mTimer);
+                mTimer = setTimeout(function() { loadMembers(1); }, 400);
+            });
+            if (oSearch) oSearch.addEventListener('input', function() {
+                clearTimeout(oTimer);
+                oTimer = setTimeout(function() { loadOfflineMembers(1); }, 400);
+            });
+            if (pSearch) pSearch.addEventListener('input', function() {
+                clearTimeout(pTimer);
+                pTimer = setTimeout(function() { loadPayments(1); }, 400);
+            });
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

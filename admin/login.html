@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Remarriage Matrimony</title>
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/admin/admin.css" rel="stylesheet">
+</head>
+<body class="login-body">
+    <main class="login-card">
+        <div class="login-brand">
+            <img src="/images/vevaha-logo.png" alt="Remarriage Matrimony">
+            <div>
+                <h1>Remarriage Admin</h1>
+                <p>Restricted area — authorised staff only</p>
+            </div>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <form id="loginForm" autocomplete="on" novalidate>
+            <label for="email">Admin email or username</label>
+            <div class="input-icon">
+                <i class="fas fa-user"></i>
+                <input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required autofocus>
+            </div>
+
+            <label for="password">Password</label>
+            <div class="input-icon">
+                <i class="fas fa-lock"></i>
+                <input id="password" type="password" autocomplete="current-password" required>
+                <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                <i class="fas fa-right-to-bracket"></i> Sign in
+            </button>
+        </form>
+
+        <p class="login-foot"><i class="fas fa-shield-halved"></i> Sessions end after 30 minutes of inactivity. All admin actions are logged.</p>
+        <a class="login-back" href="/">← Back to website</a>
+    </main>
+
+    <script>
+    (function () {
+        const form = document.getElementById('loginForm');
+        const notice = document.getElementById('notice');
+        const btn = document.getElementById('submitBtn');
+        const show = (msg, kind) => { notice.textContent = msg; notice.className = 'notice ' + (kind || 'error'); notice.hidden = false; };
+
+        const params = new URLSearchParams(location.search);
+        if (params.get('expired')) show('Your session has expired. Please sign in again.', 'info');
+        if (params.get('logout')) show('You have been signed out.', 'info');
+
+        // Already signed in? go straight to the dashboard
+        fetch('/api/admin/me', { credentials: 'same-origin' }).then(r => { if (r.ok) location.replace('/admin/'); });
+
+        document.getElementById('pwToggle').addEventListener('click', function () {
+            const pw = document.getElementById('password');
+            pw.type = pw.type === 'password' ? 'text' : 'password';
+            this.innerHTML = pw.type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            if (!email || !password) return show('Enter your email or username and password.');
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+            try {
+                const r = await fetch('/api/admin/login', {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(data.error || 'Login failed');
+                location.replace('/admin/');
+            } catch (err) {
+                show(err.message);
+                document.getElementById('password').value = '';
+                btn.disabled = false; btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> Sign in';
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

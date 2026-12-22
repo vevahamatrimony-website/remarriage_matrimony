@@ -1,0 +1,63 @@
+{
+  "online": {
+    "city": "Online registration",
+    "source": "Website sign-up",
+    "prefix": "10–19",
+    "random": true,
+    "active": true,
+    "builtin": true,
+    "key": "online",
+    "range_from": "VM10000001",
+    "range_to": "VM19999999",
+    "members": 7,
+    "last_id": "VM17142030",
+    "next_id": null,
+    "remaining": 9999993
+  },
+  "unassigned": {
+    "city": "Unassigned district",
+    "source": "Excel imports with no matching district",
+    "prefix": "90–99",
+    "random": false,
+    "active": true,
+    "builtin": true,
+    "key": "unassigned",
+    "range_from": "VM90000001",
+    "range_to": "VM99999999",
+    "members": 10,
+    "last_id": "VM99782606",
+    "next_id": "VM90541001",
+    "remaining": 9999990
+  },
+  "series": [
+    {
+      "id": "c8aac3bf-af86-4dd7-9d04-8ecfcce73607",
+      "city": "Puducherry",
+      "source": "",
+      "prefix": "22",
+      "random": false,
+      "active": true,
+      "range_from": "VM22000001",
+      "range_to": "VM22999999",
+      "members": 1,
+      "last_id": "VM22000001",
+      "next_id": "VM22000002",
+      "remaining": 999999
+    },
+    {
+      "id": "bf8cb198-62db-4e14-84e4-9e9b54a4f707",
+      "city": "Parivarthanai",
+      "source": "",
+      "prefix": "25",
+      "random": false,
+      "active": true,
+      "range_from": "VM25000001",
+      "range_to": "VM25999999",
+      "members": 2,
+      "last_id": "VM25981605",
+      "next_id": "VM25000002",
+      "remaining": 999998
+    }
+  ],
+  "legacy_prefixes": {}
+}

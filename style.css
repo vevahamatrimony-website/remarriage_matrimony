@@ -1,0 +1,5080 @@
+/* Custom CSS for VevahaMatrimony */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap');
+
+/* Consistent Rupee Symbol Styling */
+.rupee-symbol,
+.price-display,
+.membership-price,
+.payment-amount,
+.plan-price {
+    font-family: 'Arial Black', 'Helvetica', sans-serif !important;
+    letter-spacing: -0.5px !important;
+    font-weight: 900 !important;
+}
+
+/* Global rupee styling for all currency displays */
+.currency-amount {
+    font-family: 'Arial Black', 'Helvetica', sans-serif !important;
+    letter-spacing: -0.5px !important;
+    font-weight: 900 !important;
+}
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Profile Picture Preview Styles */
+#imagePreview {
+    transition: all 0.3s ease;
+}
+
+#previewImg {
+    transition: filter 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.watermark-overlay {
+    background: linear-gradient(45deg, rgba(233, 30, 99, 0.3), rgba(233, 30, 99, 0.1));
+    border-radius: 12px;
+    backdrop-filter: blur(1px);
+}
+
+/* Hide photo checkbox styling */
+#hidePhoto:checked+span {
+    color: #e91e63;
+    font-weight: 600;
+}
+
+/* Upload area hover effects */
+#uploadArea:hover {
+    background-color: rgba(236, 72, 153, 0.05);
+    border-color: #ec4899;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+#uploadArea:hover i {
+    color: #ec4899;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+/* Navigation Bar Global Fixes */
+nav {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    position: relative !important;
+}
+
+nav .w-full {
+    padding: 0 0.5rem !important;
+    width: 100% !important;
+}
+
+nav .max-w-7xl {
+    margin: 0 !important;
+    padding: 0 0.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+nav .flex.justify-between {
+    align-items: center !important;
+    height: 64px !important;
+    margin: 0 !important;
+    padding: 0 0.5rem !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+}
+
+.navbar-brand {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+    margin-left: 0 !important;
+}
+
+.navbar-brand img {
+    margin-right: 0.75rem !important;
+    flex-shrink: 0 !important;
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+}
+
+/* Ensure no extra spacing on navigation items */
+nav a,
+nav button {
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Mobile menu button alignment */
+#mobile-menu-button,
+#mobile-menu-button-dash {
+    margin: 0 !important;
+    padding: 0.5rem !important;
+}
+
+/* Mobile navigation menu fixes */
+#mobile-nav-menu,
+#mobile-nav-menu-dash {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+/* Remove any default browser margins/padding */
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.bg-gradient-tamil {
+    background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Modern card styling for entire website */
+.modern-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(236, 72, 153, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Removed gradient line from modern cards */
+
+.modern-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2);
+    border-color: rgba(236, 72, 153, 0.3);
+}
+
+/* Modern button styling */
+.modern-btn {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.modern-btn:hover::before {
+    left: 100%;
+}
+
+/* Language-specific styling */
+.lang-ta {
+    display: none;
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.lang-en {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+}
+
+[data-lang="ta"] .lang-ta {
+    display: block !important;
+}
+
+[data-lang="ta"] .lang-en {
+    display: none !important;
+}
+
+/* Tamil font styling */
+body.lang-tamil {
+    font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+
+body.lang-tamil .lang-ta {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    line-height: 1.6;
+}
+
+/* Tamil specific button styling */
+[data-lang="ta"] .modern-btn,
+[data-lang="ta"] button {
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+/* Tamil navigation styling */
+[data-lang="ta"] nav a,
+[data-lang="ta"] .navbar-brand {
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.modern-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+/* Modern section styling */
+.modern-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.03) 0%, transparent 50%);
+    animation: float 6s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-20px, -20px) rotate(180deg);
+    }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Feature card animations */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-card {
+    animation: slideInUp 0.8s ease-out;
+    animation-fill-mode: both;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.feature-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.feature-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.feature-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+/* Enhanced professional feature card effects */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.8s ease;
+    z-index: 1;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover {
+    border-color: rgba(236, 72, 153, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(236, 72, 153, 0.25);
+}
+
+/* Professional icon container animations */
+.feature-card .w-20.h-20 {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card .w-20.h-20::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s ease;
+}
+
+.feature-card:hover .w-20.h-20::before {
+    width: 100%;
+    height: 100%;
+}
+
+/* Subtle floating animation for icons */
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.feature-card:hover img {
+    animation: iconFloat 2s ease-in-out infinite;
+}
+
+/* Professional text effects */
+.feature-card h4 {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover h4 {
+    transform: translateY(-2px);
+}
+
+.feature-card p {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover p {
+    color: #4b5563;
+    transform: translateY(-1px);
+}
+
+/* Enhanced section background animations */
+.modern-section::before {
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.03;
+    }
+
+    25% {
+        transform: translate(-10px, -10px) rotate(90deg);
+        opacity: 0.05;
+    }
+
+    50% {
+        transform: translate(-20px, -20px) rotate(180deg);
+        opacity: 0.03;
+    }
+
+    75% {
+        transform: translate(-10px, -10px) rotate(270deg);
+        opacity: 0.05;
+    }
+}
+
+/* Professional border gradient effect */
+.feature-card {
+    background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+}
+
+.feature-card::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(145deg, rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::after {
+    opacity: 1;
+}
+
+/* Premium Members Section Styles */
+.premium-members-swiper {
+    padding: 20px 10px 80px 10px;
+    overflow: visible;
+}
+
+.premium-members-swiper .swiper-slide {
+    height: auto;
+    display: flex;
+    align-items: stretch;
+    padding: 0 8px;
+}
+
+.premium-members-swiper .swiper-wrapper {
+    align-items: stretch;
+}
+
+.premium-members-swiper .swiper-slide>div {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.premium-members-swiper .swiper-pagination {
+    bottom: 20px;
+    position: relative;
+}
+
+.premium-members-swiper .swiper-pagination-bullet {
+    background: #ec4899;
+    opacity: 0.3;
+    width: 14px;
+    height: 14px;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+}
+
+.premium-members-swiper .swiper-pagination-bullet-active {
+    opacity: 1;
+    transform: scale(1.3);
+    background: linear-gradient(45deg, #ec4899, #be185d);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+/* Premium member card enhanced animations */
+@keyframes memberCardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes memberCardGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2);
+    }
+}
+
+.premium-members-swiper .swiper-slide:hover .bg-white {
+    animation: memberCardFloat 2s ease-in-out infinite, memberCardGlow 2s ease-in-out infinite;
+}
+
+/* Premium section background decorations */
+#premium-members::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.03) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+#premium-members::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.03) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Member card verification badge */
+.premium-members-swiper .swiper-slide .absolute.-top-2.-right-2 {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Enhanced hover effects for member cards */
+.premium-members-swiper .bg-white:hover {
+    border-color: rgba(236, 72, 153, 0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #fefcff 100%);
+}
+
+/* Member info styling improvements */
+.premium-members-swiper .space-y-3 .flex.justify-between {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #f9fafb;
+    transition: background 0.2s ease;
+}
+
+.premium-members-swiper .space-y-3 .flex.justify-between:hover {
+    background: #f3f4f6;
+}
+
+/* Premium badge enhanced styling */
+.premium-members-swiper .bg-gradient-to-r.from-pink-500.to-pink-600 {
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    transition: all 0.3s ease;
+}
+
+.premium-members-swiper .bg-gradient-to-r.from-pink-500.to-pink-600:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+}
+
+/* Responsive enhancements for premium section */
+@media (max-width: 768px) {
+    .premium-members-swiper {
+        padding: 15px 0 60px 0;
+    }
+
+    .premium-members-swiper .swiper-slide .mx-2 {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+    }
+
+    .premium-members-swiper .p-6 {
+        padding: 1.25rem;
+    }
+
+    .premium-members-swiper .w-28.h-28 {
+        width: 6rem;
+        height: 6rem;
+    }
+}
+
+.feature-card:hover .bg-gradient-to-br {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Page load animations */
+@keyframes pageLoad {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-load-animation {
+    animation: pageLoad 0.8s ease-out;
+}
+
+/* Section animations */
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* Custom button styles */
+.btn-primary {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+}
+
+/* Profile card styles - Updated Design */
+.profile-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+    background: #fafaf9;
+    border-radius: 20px;
+    position: relative;
+    overflow: visible;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Profile photo circle */
+.profile-photo-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid #e5e7eb;
+    background: #f3f4f6;
+    margin: 20px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.profile-photo-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Lock icon on profile photo */
+.profile-lock-icon {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e5e7eb;
+}
+
+/* Top right icons */
+.profile-card-icons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+.profile-icon-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-icon-badge.verified {
+    background: #0ea5e9;
+}
+
+.profile-icon-badge.bookmark {
+    background: #ec4899;
+}
+
+/* VM ID styling */
+.profile-vm-id {
+    color: #ec4899;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Profile details text */
+.profile-details-text {
+    color: #374151;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* Contact icons inline */
+.profile-contact-icons {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.profile-contact-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.profile-contact-icon:hover {
+    transform: scale(1.1);
+}
+
+.profile-contact-icon.whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.profile-contact-icon.call {
+    background: #ef4444;
+    color: white;
+}
+
+/* Action buttons */
+.profile-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.profile-btn-decline {
+    flex: 1;
+    background: white;
+    border: 2px solid #ef4444;
+    color: #ef4444;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.profile-btn-decline:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.profile-btn-interest {
+    flex: 1;
+    background: #10b981;
+    border: 2px solid #10b981;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.profile-btn-interest:hover {
+    background: #059669;
+    border-color: #059669;
+}
+
+/* Enhanced Step indicator */
+.step-indicator {
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.step-indicator:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
+}
+
+.step-indicator.active {
+    animation: pulse-active 2s infinite;
+}
+
+@keyframes pulse-active {
+    0% {
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 6px 25px rgba(236, 72, 153, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    }
+}
+
+/* Progress line animation */
+#progressLine {
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Step container hover effects */
+.flex.flex-col.items-center.group:hover .step-indicator {
+    transform: scale(1.05);
+}
+
+.flex.flex-col.items-center.group:hover .text-center {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* Form styles */
+.form-input {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+    outline: none;
+}
+
+/* Desktop-focused layout - Normal mode */
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #ec4899;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Profile Picture Container */
+.profile-pic-container {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-pic {
+    position: relative;
+    z-index: 1;
+}
+
+/* Premium Verified Badge Styles */
+.verified-shield {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff69b4, #ffc0cb);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    z-index: 2;
+    animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 5px #ff69b4;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 15px #ff69b4, 0 0 25px rgba(255, 105, 180, 0.5);
+        transform: scale(1.05);
+    }
+
+    100% {
+        box-shadow: 0 0 5px #ff69b4;
+        transform: scale(1);
+    }
+}
+
+/* Verified badge visibility */
+.verified-shield.hidden {
+    display: none !important;
+}
+
+/* Additional glow effect for the entire profile container when verified */
+.profile-pic-container.verified {
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.3));
+}
+
+.profile-pic-container.verified .profile-pic {
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.2);
+}
+
+/* Profile dropdown styles */
+#dropdownMenu {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+#dropdownMenu a:hover,
+#dropdownMenu button:hover {
+    background: linear-gradient(135deg, #fce7f3, #fdf2f8);
+    transform: translateX(2px);
+    transition: all 0.2s ease;
+}
+
+/* Profile picture in navbar */
+.navbar-profile-pic {
+    transition: all 0.3s ease;
+    border: 2px solid #ec4899;
+}
+
+.navbar-profile-pic:hover {
+    border-color: #be185d;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+}
+
+/* Cultural fields styling */
+.cultural-field-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cultural-field-container select:disabled,
+.cultural-field-container input:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Cultural datalist styling */
+input[list]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+}
+
+/* Custom styling for cultural information section */
+.cultural-info-section .form-input:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+.cultural-info-section label {
+    color: #374151;
+    font-weight: 600;
+}
+
+.cultural-info-section .text-gray-600 {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Password field styling */
+.password-field {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #9ca3af;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #ec4899;
+}
+
+/* Password strength indicator */
+.password-strength {
+    height: 4px;
+    border-radius: 2px;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+}
+
+.password-strength.weak {
+    background: linear-gradient(to right, #ef4444 30%, #e5e7eb 30%);
+}
+
+.password-strength.medium {
+    background: linear-gradient(to right, #f59e0b 60%, #e5e7eb 60%);
+}
+
+.password-strength.strong {
+    background: linear-gradient(to right, #10b981 100%, #e5e7eb 100%);
+}
+
+/* Enhanced border colors for validation */
+.border-green-500 {
+    border-color: #10b981 !important;
+}
+
+.border-red-500 {
+    border-color: #ef4444 !important;
+}
+
+/* Responsive dropdown */
+@media (max-width: 640px) {
+    #dropdownMenu {
+        right: -20px;
+        width: 200px;
+    }
+
+    .navbar-profile-pic {
+        width: 32px;
+        height: 32px;
+    }
+
+    .cultural-field-container {
+        gap: 8px;
+    }
+}
+
+/* Membership cards */
+.membership-card {
+    position: relative;
+    overflow: visible;
+}
+
+.membership-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+    z-index: 1;
+}
+
+.membership-card:hover::before {
+    left: 100%;
+}
+
+/* Enhanced styles for membership plan containers */
+.membership-plans-container {
+    position: relative;
+    padding-top: 2rem;
+    /* Space for badges */
+}
+
+/* Premium plan badge positioning */
+.membership-plans-container .relative {
+    margin-top: 1rem;
+    /* Ensure space for badges */
+    position: relative;
+}
+
+/* Badge styles for membership plans */
+.membership-plans-container .absolute {
+    z-index: 20;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: fit-content;
+}
+
+/* Badge hover effects */
+.membership-plans-container .absolute:hover {
+    transform: translateX(-50%) scale(1.05);
+    transition: transform 0.2s ease;
+}
+
+/* Plan card enhancements */
+.membership-plans-container .bg-white {
+    position: relative;
+    overflow: visible;
+    transition: all 0.3s ease;
+}
+
+.membership-plans-container .bg-white:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Border styles for different plans */
+.border-3 {
+    border-width: 3px;
+}
+
+/* Card spacing adjustments */
+.membership-plans-container .p-8.pt-12 {
+    padding-top: 3.5rem;
+    /* Extra space for badge */
+}
+
+/* Icon styling within cards */
+.membership-plans-container .w-16.h-16 {
+    transition: all 0.3s ease;
+}
+
+.membership-plans-container .bg-white:hover .w-16.h-16 {
+    transform: scale(1.1);
+}
+
+/* Button enhancements */
+.membership-plans-container button {
+    transition: all 0.3s ease;
+    border: none;
+    outline: none;
+}
+
+.membership-plans-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Ensure responsive design */
+@media (max-width: 768px) {
+    .membership-plans-container .transform.scale-105 {
+        transform: scale(1) !important;
+    }
+
+    .membership-plans-container .absolute {
+        font-size: 0.75rem;
+        padding: 0.375rem 0.75rem;
+        top: -12px;
+    }
+
+    .membership-plans-container .relative {
+        margin-top: 1.5rem;
+    }
+
+    .membership-plans-container .p-8.pt-12 {
+        padding-top: 2.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Match Cards Styling */
+.match-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    height: fit-content;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(236, 72, 153, 0.15);
+    border-color: rgba(236, 72, 153, 0.2);
+}
+
+.match-profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fce7f3;
+    margin: 0 auto;
+    display: block;
+}
+
+.match-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.match-age-height {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+}
+
+.match-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.match-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.match-detail-item i {
+    width: 16px;
+    flex-shrink: 0;
+}
+
+.match-btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.match-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.match-btn-disabled {
+    width: 100%;
+    background: #9ca3af;
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: not-allowed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.match-btn-outline {
+    width: 100%;
+    background: transparent;
+    color: #ec4899;
+    padding: 12px 16px;
+    border: 2px solid #ec4899;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.match-btn-outline:hover {
+    background: #ec4899;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.membership-badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Filter Panel Styling */
+.filter-group {
+    margin-bottom: 16px;
+}
+
+.filter-label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+.filter-btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.filter-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.filter-btn-secondary {
+    width: 100%;
+    background: transparent;
+    color: #6b7280;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.filter-btn-secondary:hover {
+    border-color: #ec4899;
+    color: #ec4899;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+    0% {
+        height: 0;
+        width: 0;
+        opacity: 1;
+    }
+
+    20% {
+        height: 0;
+        width: 7px;
+        opacity: 1;
+    }
+
+    40% {
+        height: 14px;
+        width: 7px;
+        opacity: 1;
+    }
+
+    100% {
+        height: 14px;
+        width: 7px;
+        opacity: 1;
+    }
+}
+
+.checkmark {
+    width: 7px;
+    height: 14px;
+    border: solid #ec4899;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    animation: checkmark 0.6s ease-in-out;
+}
+
+/* Photo Gallery Styles */
+.photo-item {
+    position: relative;
+}
+
+.photo-item img {
+    transition: all 0.3s ease;
+}
+
+.photo-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Membership Plan Styles */
+.plan-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.plan-badge.free {
+    background-color: #6b7280;
+    color: white;
+}
+
+.plan-badge.silver {
+    background-color: #9ca3af;
+    color: white;
+}
+
+.plan-badge.gold {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.plan-badge.diamond {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.plan-badge.vip {
+    background-color: #8b5cf6;
+    color: white;
+}
+
+/* Upgrade Popup Styles */
+.upgrade-popup {
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Contact Button Styles */
+.contact-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.contact-btn {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Plan Info Header */
+#planInfo {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    border-left: 4px solid #ec4899;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Quota Display Variations */
+.quota-display.unlimited {
+    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+    border: 1px solid #c4b5fd;
+}
+
+.quota-display.warning {
+    background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+    border: 1px solid #fbbf24;
+}
+
+.quota-display.error {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border: 1px solid #f87171;
+}
+
+/* Responsive Design Fixes */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.25rem !important;
+    }
+
+    .navbar-brand img {
+        width: 2.75rem !important;
+        height: 2.75rem !important;
+        margin-right: 0.5rem !important;
+    }
+
+    nav .px-4 {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    nav .h-16 {
+        height: 4rem !important;
+    }
+
+    .step-indicator {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        font-size: 0.875rem !important;
+    }
+
+    .form-input {
+        font-size: 16px !important;
+        /* Prevents zoom on iOS */
+    }
+
+    .grid-cols-1.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .px-12 {
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+    }
+
+    .text-4xl {
+        font-size: 2rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.875rem !important;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .navbar-brand {
+        font-size: 1rem !important;
+    }
+
+    .navbar-brand img {
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        margin-right: 0.5rem !important;
+    }
+
+    nav .px-4 {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+}
+
+/* Navigation specific media queries */
+@media (min-width: 769px) {
+    .navbar-brand img {
+        width: 4rem !important;
+        height: 4rem !important;
+        margin-right: 0.75rem !important;
+    }
+}
+
+/* Ensure navigation items don't wrap */
+@media (max-width: 1024px) {
+
+    nav a,
+    nav button {
+        font-size: 0.875rem !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+}
+
+/* Fix for very wide screens */
+@media (min-width: 1280px) {
+    nav .w-full {
+        max-width: 1280px !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* Mobile Modal Fixes */
+@media (max-width: 640px) {
+    .fixed.inset-0 .bg-white {
+        margin: 1rem !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* Form Validation Styles */
+.form-input:invalid {
+    border-color: #ef4444;
+}
+
+.form-input:valid {
+    border-color: #10b981;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Success/Error Messages */
+.message-success {
+    background-color: #10b981;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+.message-error {
+    background-color: #ef4444;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}
+
+/* Plan Badge Styles */
+.plan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.plan-badge.silver::before {
+    content: "🥈";
+}
+
+.plan-badge.gold::before {
+    content: "🥇";
+}
+
+.plan-badge.diamond::before {
+    content: "💎";
+}
+
+.plan-badge.vip::before {
+    content: "👑";
+}
+
+/* Watermark for Profile Pictures */
+/* Profile picture watermark overlay (for preview display) */
+.watermark-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    background: transparent;
+    color: rgba(236, 72, 153, 0.8);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Additional watermark protection styles */
+.watermark-protected {
+    position: relative;
+    overflow: hidden;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: auto;
+}
+
+/* Prevent right-click context menu on watermarked images */
+.watermark-protected::-webkit-media-controls {
+    display: none !important;
+}
+
+.watermark-protected::-webkit-media-controls-enclosure {
+    display: none !important;
+}
+
+/* Disable image drag and right-click specifically for watermarked profile images */
+.watermark-protected {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.watermark-protected img {
+    position: relative;
+    z-index: 0;
+}
+
+/* Enhanced Footer Styles */
+footer {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+}
+
+/* Ensure body takes full height */
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main content should expand to fill available space */
+main {
+    flex: 1 0 auto;
+}
+
+
+/* Footer positioning fixes */
+footer.bg-gray-800,
+footer.bg-gradient-to-r {
+    margin-top: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Footer Link Hover Effects */
+footer a {
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    transform: translateX(5px);
+}
+
+/* Footer Social Media Animations */
+footer .social-icon {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+footer .social-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+footer .social-icon:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+/* Footer Newsletter Input Animation */
+footer input[type="email"] {
+    transition: all 0.3s ease;
+}
+
+footer input[type="email"]:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+}
+
+/* Footer Stats Counter Animation */
+.footer-stat {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-stat::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(236, 72, 153, 0.2), transparent);
+    transition: left 2s ease;
+}
+
+.footer-stat:hover::after {
+    left: 100%;
+}
+
+/* Footer Background Animation */
+@keyframes footerGlow {
+
+    0%,
+    100% {
+        opacity: 0.05;
+    }
+
+    50% {
+        opacity: 0.15;
+    }
+}
+
+footer .absolute {
+    animation: footerGlow 4s ease-in-out infinite;
+}
+
+/* Footer Contact Icon Pulse */
+.contact-icon {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+    }
+}
+
+/* Footer Tooltip */
+.footer-tooltip {
+    position: relative;
+}
+
+.footer-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #374151;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.footer-tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Responsive footer adjustments */
+@media (max-width: 640px) {
+    footer .grid {
+        gap: 1.5rem;
+    }
+
+    footer .py-16 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    footer .text-2xl {
+        font-size: 1.5rem;
+    }
+
+    footer .w-12.h-12 {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    footer .grid-cols-2 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    footer .flex {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    footer input[type="email"] {
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    footer .lg\\:grid-cols-5 {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    footer .lg\\:col-span-2 {
+        grid-column: span 1;
+    }
+
+    footer .md\\:grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+
+    footer .md\\:flex-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* Footer Loading Animation */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    animation: slideInUp 0.8s ease-out;
+}
+
+/* Footer Section Stagger Animation */
+footer .grid>div {
+    opacity: 0;
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+footer .grid>div:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+footer .grid>div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+footer .grid>div:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+footer .grid>div:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+footer .grid>div:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Search Suggestions Dropdown Styles */
+.search-suggestions {
+    animation: fadeInDown 0.2s ease-out;
+    max-height: 300px;
+    overflow-y: auto;
+    min-width: 280px;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-suggestions div:hover {
+    background-color: #fdf2f8 !important;
+    transition: background-color 0.2s ease;
+}
+
+.search-suggestions .suggestion-item {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.search-suggestions .suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .search-suggestions {
+        min-width: 250px;
+        font-size: 14px;
+    }
+}
+
+/* Comprehensive Dark Mode Styles for Entire Website */
+.dark {
+    background-color: #1a1a1a;
+    color: #f1f1f1;
+}
+
+/* Background Colors */
+.dark .bg-white {
+    background-color: #2a2a2a !important;
+}
+
+.dark .bg-gray-50 {
+    background-color: #1f1f1f !important;
+}
+
+.dark .bg-gray-100 {
+    background-color: #2a2a2a !important;
+}
+
+.dark .bg-gray-200 {
+    background-color: #3a3a3a !important;
+}
+
+.dark .bg-pink-50 {
+    background-color: rgba(236, 72, 153, 0.1) !important;
+}
+
+.dark .bg-pink-100 {
+    background-color: rgba(236, 72, 153, 0.2) !important;
+}
+
+.dark .bg-gradient-to-br {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%) !important;
+}
+
+/* Text Colors */
+.dark .text-gray-800 {
+    color: #f1f1f1 !important;
+}
+
+.dark .text-gray-700 {
+    color: #e1e1e1 !important;
+}
+
+.dark .text-gray-600 {
+    color: #d1d1d1 !important;
+}
+
+.dark .text-gray-500 {
+    color: #b1b1b1 !important;
+}
+
+.dark .text-gray-900 {
+    color: #f9f9f9 !important;
+}
+
+.dark .text-black {
+    color: #f1f1f1 !important;
+}
+
+/* Border Colors */
+.dark .border-gray-200 {
+    border-color: #4a4a4a !important;
+}
+
+.dark .border-gray-300 {
+    border-color: #5a5a5a !important;
+}
+
+.dark .border {
+    border-color: #4a4a4a !important;
+}
+
+/* Navigation */
+.dark nav {
+    background-color: #2a2a2a !important;
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark nav a:hover {
+    color: #ec4899 !important;
+}
+
+/* Forms */
+.dark input,
+.dark select,
+.dark textarea {
+    background-color: #3a3a3a !important;
+    border-color: #5a5a5a !important;
+    color: #f1f1f1 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+    border-color: #ec4899 !important;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1) !important;
+}
+
+.dark .form-input {
+    background-color: #3a3a3a !important;
+    border-color: #5a5a5a !important;
+    color: #f1f1f1 !important;
+}
+
+/* Cards */
+.dark .modern-card,
+.dark .feature-card,
+.dark .match-card,
+.dark .membership-card {
+    background-color: #2a2a2a !important;
+    border-color: #4a4a4a !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .modern-card:hover,
+.dark .feature-card:hover,
+.dark .match-card:hover,
+.dark .membership-card:hover {
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2) !important;
+}
+
+/* Dropdowns and Modals */
+.dark .search-suggestions {
+    background-color: #2a2a2a !important;
+    border-color: #4a4a4a !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark #dropdownMenu {
+    background-color: #2a2a2a !important;
+    border-color: #4a4a4a !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Footer */
+.dark footer {
+    background-color: #111 !important;
+}
+
+.dark footer .text-gray-400 {
+    color: #b1b1b1 !important;
+}
+
+/* Buttons */
+.dark .bg-gray-400 {
+    background-color: #5a5a5a !important;
+}
+
+.dark .hover\\:bg-pink-50:hover {
+    background-color: rgba(236, 72, 153, 0.1) !important;
+}
+
+.dark .hover\\:bg-gray-50:hover {
+    background-color: #3a3a3a !important;
+}
+
+/* Tables */
+.dark table {
+    background-color: #2a2a2a !important;
+}
+
+.dark th,
+.dark td {
+    border-color: #4a4a4a !important;
+    color: #f1f1f1 !important;
+}
+
+/* Step Indicators and Progress */
+.dark .step-indicator {
+    background-color: #3a3a3a !important;
+    color: #f1f1f1 !important;
+}
+
+.dark .step-indicator.active {
+    background-color: #ec4899 !important;
+    color: white !important;
+}
+
+/* Specific component overrides */
+.dark .settings-card {
+    background-color: #2a2a2a !important;
+    border-color: #4a4a4a !important;
+}
+
+.dark .toggle-slider {
+    background-color: #5a5a5a !important;
+}
+
+.dark input:checked+.toggle-slider {
+    background-color: #ec4899 !important;
+}
+
+/* Gradients for dark mode */
+.dark .bg-gradient-to-r {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%) !important;
+}
+
+.dark .bg-gradient-to-br {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%) !important;
+}
+
+/* Hero sections */
+.dark .bg-gradient-to-r.from-pink-100.to-pink-200 {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(190, 24, 93, 0.1) 100%) !important;
+}
+
+/* Loading states */
+.dark .spinner {
+    border-color: #5a5a5a !important;
+    border-top-color: #ec4899 !important;
+}
+
+/* Add any additional custom styles here */
+
+/* ========================================
+   UNIFIED MEMBER CARD STYLES
+   Matches the exact design from provided image
+   ======================================== */
+
+.member-card {
+    background: #fdfdfc;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: visible;
+    border: 1px solid #f0f0f0;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Profile Photo Styling */
+.member-card .profile-photo-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #e5e7eb;
+    background: #f3f4f6;
+    margin: 0 auto;
+    position: relative;
+}
+
+.member-card .profile-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Lock Icon on Profile Photo */
+.member-card .profile-lock-overlay {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Top Right Badge Icons */
+.member-card .top-right-badges {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+.member-card .badge-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.member-card .badge-icon:hover {
+    transform: scale(1.1);
+}
+
+.member-card .verified-badge {
+    background: #0ea5e9;
+}
+
+.member-card .shortlist-badge {
+    background: #ec4899;
+}
+
+.member-card .shortlist-badge:hover {
+    background: #db2777;
+}
+
+/* Card Content Styling */
+.member-card .member-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-align: center;
+    margin-bottom: 0.25rem;
+}
+
+.member-card .member-id {
+    color: #ec4899;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.member-card .member-details {
+    color: #374151;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: center;
+    min-height: 40px;
+    margin-bottom: 1rem;
+}
+
+/* Contact Icons */
+.member-card .contact-icons-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0.75rem;
+}
+
+.member-card .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.member-card .contact-icon:hover:not(.disabled) {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.member-card .contact-icon.whatsapp {
+    background: #25d366;
+}
+
+.member-card .contact-icon.call {
+    background: #ef4444;
+}
+
+.member-card .contact-icon.disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* VIEW MORE Link */
+.member-card .view-more-link {
+    display: block;
+    text-align: center;
+    color: #06b6d4;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.member-card .view-more-link:hover {
+    color: #0891b2;
+    text-decoration: underline;
+}
+
+/* Action Buttons Row */
+.member-card .action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.member-card .action-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 2px solid;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.member-card .decline-btn {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.member-card .decline-btn:hover {
+    background: #fef2f2;
+}
+
+.member-card .interest-btn {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.member-card .interest-btn:hover {
+    background: #f0fdf4;
+}
+
+.member-card .action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsive Grid Layout */
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .members-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .members-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Dark Mode Support for Member Cards */
+.dark .member-card {
+    background: #2a2a2a;
+    border-color: #4a4a4a;
+}
+
+.dark .member-card .member-name {
+    color: #f1f1f1;
+}
+
+.dark .member-card .member-details {
+    color: #d1d1d1;
+}
+
+.dark .member-card .action-btn {
+    background: #2a2a2a;
+}
+
+.dark .member-card .decline-btn:hover {
+    background: #3a1f1f;
+}
+
+.dark .member-card .interest-btn:hover {
+    background: #1f3a2f;
+}
+
+/* ========== APP LAYOUT - NAVBAR + SIDEBAR + CONTENT ========== */
+/* Prevents navbar and sidebar overlap on authenticated pages */
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 64px);
+}
+
+.app-layout aside {
+    flex-shrink: 0;
+    width: 240px;
+}
+
+.app-layout main.content {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Ensure sidebar doesn't overlap */
+#sidebar-placeholder {
+    width: 240px;
+}
+
+@media (max-width: 768px) {
+
+    .app-layout aside,
+    #sidebar-placeholder {
+        width: 200px;
+    }
+}
+
+/* ========== RESPONSIVE LAYOUT FIX ========== */
+/* Prevents sidebar from duplicate rendering on mobile */
+
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .app-layout aside,
+    #sidebar-placeholder {
+        width: 100%;
+        max-height: 200px;
+        flex-shrink: 0;
+    }
+
+    .app-layout main.content {
+        flex-grow: 1;
+    }
+}
+
+/* Ensure no UI duplication on any device */
+#private-navbar-placeholder,
+#public-navbar-placeholder {
+    width: 100%;
+}
+
+#private-navbar-placeholder>* {
+    width: 100%;
+}
+
+#sidebar-placeholder {
+    box-sizing: border-box;
+}
+
+/* Fix navbar sticky positioning */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Allow navbars explicitly marked as fixed (e.g., Tailwind's `fixed` class) to remain fixed */
+nav.fixed {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+/* Google Translate Integration Styling - Premium Design */
+body {
+    top: 0 !important;
+}
+
+.skiptranslate iframe {
+    display: none !important;
+}
+
+/* Clean Google Translate banners suppression */
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-spinner-pos,
+.goog-tooltip,
+.goog-tooltip:hover,
+.skiptranslate>iframe {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+body {
+    top: 0px !important;
+    position: static !important;
+}
+
+
+/* ============================================================
+   GLOBAL MOBILE RESPONSIVE FIXES — VevahaMatrimony
+   Applied site-wide via style.css (loaded on all pages)
+   ============================================================ */
+
+/* Prevent horizontal scroll globally */
+body {
+    overflow-x: hidden;
+}
+
+/* Disable browser default native password reveal icons (Edge / Chrome / IE) to prevent double icons */
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Fix list item bullet alignment: force .lang-en and .lang-ta inside li to display inline */
+li .lang-en,
+li .lang-ta {
+    display: inline !important;
+}
+
+ul.list-disc li,
+ol li {
+    vertical-align: top;
+}
+
+/* --- Base Mobile Typography --- */
+@media (max-width: 640px) {
+    html {
+        font-size: 15px;
+    }
+
+    /* Hero headings */
+    .text-5xl {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .text-4xl {
+        font-size: 1.75rem !important;
+        line-height: 1.25 !important;
+    }
+
+    .text-3xl {
+        font-size: 1.5rem !important;
+    }
+
+    /* Hero section padding */
+    .hero-section,
+    section.relative.py-20 {
+        padding-top: 3.5rem !important;
+        padding-bottom: 3.5rem !important;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .max-w-7xl {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* --- Navbar Fixes --- */
+@media (max-width: 768px) {
+
+    nav a.bg-pink-600,
+    nav a[href*="login"],
+    nav a[href*="register"] {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem !important;
+    }
+
+    .navbar-brand img {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    #mobile-nav-menu a {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* --- Member Cards Scroll on Mobile (index.html & active-members) --- */
+@media (max-width: 640px) {
+    #publicProfilesGrid {
+        gap: 12px !important;
+        padding: 12px 4px 20px 4px !important;
+    }
+
+    #publicProfilesGrid .member-card,
+    #publicProfilesGrid .member-skeleton {
+        flex: 0 0 260px !important;
+        width: 260px !important;
+        min-width: 260px !important;
+    }
+
+    #scroll-left,
+    #scroll-right {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    #scroll-left {
+        left: -8px !important;
+    }
+
+    #scroll-right {
+        right: -8px !important;
+    }
+}
+
+/* --- Members Grid (active-members.html) --- */
+@media (max-width: 640px) {
+    #membersContainer {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    #membersContainer {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --- Logged-in Dashboard: remove sidebar margin on mobile --- */
+@media (max-width: 767px) {
+
+    main.md\:ml-60,
+    div.md\:ml-60,
+    .flex-1.md\:ml-60 {
+        margin-left: 0 !important;
+    }
+
+    main {
+        padding-bottom: 80px !important;
+    }
+
+    #appSidebar {
+        top: 0 !important;
+        z-index: 50 !important;
+    }
+}
+
+/* --- Profile Hero Card on home.html --- */
+@media (max-width: 640px) {
+    section.glass-card .flex.items-start {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    section.glass-card #summaryAvatar {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    section.glass-card {
+        padding: 1.25rem !important;
+    }
+}
+
+/* --- Stats Grid --- */
+@media (max-width: 640px) {
+    .grid.grid-cols-2.md\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .stat-card {
+        padding: 1rem !important;
+    }
+
+    .stat-card .text-3xl {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* --- Plan Cards (membership.html) --- */
+@media (max-width: 500px) {
+    .membership-plan-card {
+        max-width: 100% !important;
+        padding: 1rem !important;
+        height: auto !important;
+        min-height: 450px !important;
+    }
+}
+
+/* --- Matches page profile card grid --- */
+@media (max-width: 640px) {
+    .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.75rem !important;
+    }
+
+    .profile-card img.object-cover {
+        height: 160px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --- Forms: prevent iOS zoom on input focus --- */
+@media (max-width: 640px) {
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+        font-size: 16px !important;
+        width: 100%;
+    }
+
+    .grid.grid-cols-2,
+    .grid.grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --- Tables: horizontal scroll on mobile --- */
+@media (max-width: 640px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* --- Modals: full-screen friendly on mobile --- */
+@media (max-width: 640px) {
+
+    .modal-content,
+    [id*="Modal"]>div,
+    [id*="-modal"]>div {
+        width: 95vw !important;
+        max-width: 95vw !important;
+        margin: auto !important;
+        border-radius: 1rem !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* --- AI Chat Widget on mobile --- */
+@media (max-width: 640px) {
+
+    .chat-widget,
+    #chatWidget,
+    .vevaha-ai-widget {
+        bottom: 70px !important;
+        right: 8px !important;
+        width: calc(100vw - 16px) !important;
+        max-width: 360px !important;
+    }
+}
+
+/* --- Footer grid on mobile --- */
+@media (max-width: 640px) {
+    footer .grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.5rem !important;
+    }
+}
+
+/* --- Touch: remove hover transform effects on mobile (avoids sticky states) --- */
+@media (max-width: 767px) {
+
+    button,
+    a[href],
+    [role="button"] {
+        min-height: 36px;
+    }
+
+    .profile-card:hover,
+    .stat-card:hover,
+    .checklist-item:hover,
+    .activity-item:hover,
+    .sidebar-link:hover {
+        transform: none !important;
+    }
+}
+
+/* ============================================================
+   MOBILE BOTTOM NAVIGATION BAR
+   Auto-injected by mobile-bottom-nav.js for logged-in pages
+   ============================================================ */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: white;
+    border-top: 1px solid #f1f5f9;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    z-index: 45;
+    height: 60px;
+}
+
+.mobile-bottom-nav-items {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+}
+
+.mobile-bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+}
+
+.mobile-bottom-nav-item i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.mobile-bottom-nav-item span {
+    font-size: 9px;
+}
+
+.mobile-bottom-nav-item.active,
+.mobile-bottom-nav-item:active {
+    color: #ec4899;
+}
+
+.mobile-bottom-nav-item .nav-badge {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 18px);
+    background: #ec4899;
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 9999px;
+    min-width: 14px;
+    text-align: center;
+    line-height: 12px;
+}
+
+@media (max-width: 767px) {
+    .mobile-bottom-nav {
+        display: flex !important;
+    }
+}
+
+/* ============================================================
+   COMPLETE MOBILE-FIRST FRAMEWORK — VevahaMatrimony
+   All rules inside @media queries → desktop 100% untouched.
+   ============================================================ */
+
+/* --- Base: viewport, overflow, touch targets --- */
+@media (max-width: 767px) {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+        position: relative !important;
+        width: 100% !important;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    * {
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    button,
+    a[href],
+    [role="button"],
+    .ctrl-btn,
+    .btn-end,
+    [onclick],
+    .cursor-pointer {
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    img,
+    video {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+    }
+
+    section,
+    .container,
+    .max-w-7xl,
+    .mx-auto,
+    [class*="max-w-"],
+    [class*="px-4"],
+    [class*="px-6"],
+    [class*="px-8"] {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .text-5xl,
+    .text-4xl,
+    .text-3xl,
+    .text-2xl {
+        line-height: 1.25 !important;
+    }
+}
+
+/* --- Navbar / Header mobile --- */
+@media (max-width: 767px) {
+
+    nav,
+    nav>div,
+    nav .w-full,
+    nav .max-w-7xl,
+    header,
+    [class*="fixed top-0"] {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    .navbar-brand {
+        max-width: calc(100vw - 64px) !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        color: #db2777 !important;
+    }
+
+    .navbar-brand img {
+        width: 32px !important;
+        height: 32px !important;
+        margin-right: 6px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .navbar-brand>* {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+    }
+
+    /* Online/Offline toggle - mobile sized */
+    #onlineToggleBtn {
+        width: 44px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        min-width: 44px !important;
+        padding: 2px !important;
+    }
+
+    #toggleSlider {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        min-height: 20px !important;
+    }
+
+    #onlineStatusBadge {
+        font-size: 0.75rem !important;
+        padding: 2px 6px !important;
+    }
+
+    /* User menu button - compact */
+    #userMenuButton {
+        padding: 0.5rem !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    #userMenuButton>div {
+        width: 8px !important;
+        height: 8px !important;
+        font-size: 8px !important;
+    }
+}
+
+/* --- Dashboard sidebar overlay (all logged-in pages) --- */
+@media (max-width: 767px) {
+
+    /* Move main content to full width, remove desktop left margin */
+    [class*="md:ml-60"] {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Main content gets bottom padding for mobile nav */
+    main,
+    #pageMain {
+        padding-bottom: 86px !important;
+    }
+
+    /* Sidebar: full-height overlay */
+    #appSidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 260px !important;
+        z-index: 60 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s ease !important;
+        overflow-y: auto !important;
+    }
+
+    #appSidebar.open,
+    #appSidebar[data-open="true"] {
+        transform: translateX(0) !important;
+    }
+
+    /* Sidebar backdrop */
+    #sidebarBackdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        z-index: 55 !important;
+        display: none !important;
+        backdrop-filter: blur(2px);
+    }
+
+    #sidebarBackdrop.open {
+        display: block !important;
+    }
+
+    /* Sidebar toggle button - show on mobile */
+    #sidebarToggle {
+        display: flex !important;
+        z-index: 65 !important;
+    }
+
+    /* All form sections full width */
+    .field-group,
+    .form-section,
+    .profile-card,
+    .stat-card,
+    .checklist-item,
+    .settings-section,
+    .dashboard-section {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* --- Cards: full width, single column --- */
+@media (max-width: 767px) {
+
+    .member-card,
+    .profile-card,
+    .stat-card,
+    .activity-card,
+    .match-card,
+    .plan-card,
+    .membership-plan-card,
+    .dashboard-card,
+    .grid-item,
+    .card {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid: single column */
+    .grid.grid-cols-2,
+    .grid.grid-cols-3,
+    .grid.grid-cols-4,
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4,
+    [class*="grid-cols-"] {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    /* Membership plan cards - full width */
+    .membership-plan-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: unset !important;
+        height: auto !important;
+        min-height: auto !important;
+        flex: none !important;
+    }
+
+    .membership-plans-container {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 1rem !important;
+    }
+}
+
+/* --- Forms: full width, 16px font (stops iOS zoom), stacked --- */
+@media (max-width: 767px) {
+
+    input,
+    select,
+    textarea {
+        width: 100% !important;
+        font-size: 16px !important;
+        padding: 0.75rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .form-input,
+    input.form-input,
+    select.form-input,
+    textarea.form-input {
+        font-size: 16px !important;
+        width: 100% !important;
+    }
+
+    form,
+    .form-wrapper,
+    .settings-form,
+    .profile-form,
+    .registration-form,
+    .login-form {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .field-row,
+    .flex.fields,
+    .grid.form-grid,
+    [class*="grid-cols-"].form-grid {
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+
+    button[type="submit"],
+    .btn-submit,
+    .btn-save,
+    .btn-update {
+        width: 100% !important;
+        min-height: 48px !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* --- Buttons: full width & touch-friendly --- */
+@media (max-width: 767px) {
+
+    button.w-full,
+    a.w-full {
+        width: 100% !important;
+        display: block !important;
+        text-align: center !important;
+    }
+
+    button,
+    a.bg-pink-600,
+    a.bg-pink-500,
+    .btn-primary,
+    .bg-pink-600.text-white,
+    .bg-pink-500.text-white {
+        min-height: 46px !important;
+        padding: 0.75rem 1rem !important;
+        font-size: 1rem !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* --- Messages page: stack sidebar + chat on mobile --- */
+@media (max-width: 767px) {
+
+    .flex.flex-row.h-screen,
+    .flex.h-screen>aside,
+    .flex.h-screen>main,
+    [class*="thread-list"],
+    [class*="chat-area"],
+    #messagesContainer {
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+
+    [class*="thread-list"],
+    .thread-list {
+        width: 100% !important;
+        max-height: 50vh !important;
+        overflow-y: auto !important;
+        order: 1 !important;
+    }
+
+    [class*="chat-area"],
+    .chat-area {
+        width: 100% !important;
+        flex: 1 !important;
+        order: 2 !important;
+        overflow-y: auto !important;
+    }
+
+    #messageInputContainer {
+        position: sticky !important;
+        bottom: 0 !important;
+        background: #fff !important;
+        z-index: 10 !important;
+        padding: 0.75rem !important;
+    }
+
+    .msg-bubble,
+    .message-bubble {
+        max-width: 85% !important;
+        width: auto !important;
+    }
+
+    .msg-mine {
+        align-self: flex-end !important;
+    }
+
+    .msg-other {
+        align-self: flex-start !important;
+    }
+
+    .thread-item {
+        width: 100% !important;
+        display: block !important;
+    }
+}
+
+/* --- Modals & overlays: mobile-friendly --- */
+@media (max-width: 767px) {
+
+    .modal,
+    .modal-content,
+    .fixed.inset-0,
+    [id*="Modal"]>div,
+    [id*="-modal"]>div,
+    [role="dialog"]>div,
+    .modal-box {
+        width: 92vw !important;
+        max-width: 92vw !important;
+        max-height: 90vh !important;
+        margin: 1rem auto !important;
+        border-radius: 1rem !important;
+        overflow-y: auto !important;
+        padding: 1rem !important;
+        box-sizing: border-box !important;
+        position: fixed !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        top: 5vh !important;
+    }
+
+    .fixed.inset-0,
+    [class*="bg-black/"],
+    [class*="bg-gray-900/"] {
+        padding: 1rem !important;
+    }
+
+    #upgradeModal .modal-box {
+        width: 90vw !important;
+        max-width: 90vw !important;
+        padding: 1.5rem !important;
+    }
+
+    #upgradeModal .w-20 {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* --- Tables: horizontal scroll --- */
+@media (max-width: 767px) {
+
+    .overflow-x-auto,
+    table,
+    .grid.grid-cols-2,
+    .grid.grid-cols-3,
+    .grid.grid-cols-4 {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        white-space: nowrap !important;
+    }
+}
+
+/* --- Remove sticky hover on mobile --- */
+@media (max-width: 767px) {
+
+    .card:hover,
+    .profile-card:hover,
+    .stat-card:hover,
+    .member-card:hover,
+    .sidebar-link:hover,
+    .checklist-item:hover,
+    .activity-item:hover,
+    .membership-plan-card:hover {
+        transform: none !important;
+    }
+}
+
+/* --- Footer: mobile spacing & layout correction --- */
+@media (max-width: 767px) {
+
+    footer,
+    .footer {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+        padding-top: 2.5rem !important;
+        padding-bottom: 5.5rem !important;
+        overflow-x: hidden !important;
+        text-align: center !important;
+    }
+
+    footer .grid,
+    footer [class*="grid-cols-"] {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        text-align: center !important;
+    }
+
+    footer ul {
+        display: inline-block !important;
+        text-align: center !important;
+    }
+
+    footer ul li {
+        margin-bottom: 0.5rem !important;
+    }
+
+    footer ul li a {
+        display: inline-block !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    /* Contact info items: keep icon & text in a neat row */
+    footer .space-y-3>.flex,
+    footer .flex.items-center {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.5rem !important;
+        text-align: center !important;
+    }
+
+    /* Social icons: keep in a neat horizontal row */
+    footer [class*="space-x-"],
+    footer .space-x-3 {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.75rem !important;
+        margin-top: 0.75rem !important;
+    }
+
+    footer [class*="space-x-"]>*,
+    footer .space-x-3>* {
+        margin: 0 !important;
+    }
+}
+
+/* --- Hero sections: stacked buttons, smaller text --- */
+@media (max-width: 767px) {
+
+    .hero-section h1.text-5xl,
+    .hero-section h1.text-4xl,
+    .hero-section h1.text-3xl {
+        font-size: 1.75rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .hero-section [class*="sm:flex-row"],
+    .hero-section [class*="sm:flex-col"] {
+        flex-direction: column !important;
+    }
+
+    .hero-section [class*="sm:flex-row"]>*,
+    .hero-section [class*="sm:flex-col"]>* {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .hero-section .bg-pink-600.text-white,
+    .hero-section .border-2.border-white.text-white {
+        width: 100% !important;
+        text-align: center !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* --- Search / filter tabs: scrollable --- */
+@media (max-width: 767px) {
+
+    .flex.space-x-4,
+    .flex.space-x-2,
+    .flex.gap-4,
+    .flex.gap-6,
+    .flex.gap-8 {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .flex.space-x-4>*,
+    .flex.space-x-2>*,
+    .flex.gap-4>*,
+    .flex.gap-6>*,
+    .flex.gap-8>* {
+        flex-shrink: 0 !important;
+    }
+
+    .flex.space-x-4::-webkit-scrollbar,
+    .flex.space-x-2::-webkit-scrollbar,
+    .flex.gap-4::-webkit-scrollbar,
+    .flex.gap-6::-webkit-scrollbar,
+    .flex.gap-8::-webkit-scrollbar {
+        display: none;
+    }
+
+    #searchInput {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    [class*="w-48"],
+    [class*="w-64"],
+    [class*="w-80"],
+    [class*="w-96"] {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+/* --- Extra small phones (<= 480px) --- */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .text-4xl {
+        font-size: 1.6rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.4rem !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem !important;
+    }
+
+    #appSidebar {
+        width: 240px !important;
+    }
+
+    button[type="submit"],
+    .btn-submit,
+    .btn-save,
+    .btn-update {
+        min-height: 44px !important;
+    }
+
+    table {
+        font-size: 13px !important;
+    }
+}
+
+/* --- Video / Audio call pages: mobile-friendly --- */
+@media (max-width: 767px) {
+    #localVideoWrap {
+        top: auto !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: auto !important;
+        width: 90px !important;
+        height: 120px !important;
+        z-index: 35 !important;
+    }
+
+    #topBar {
+        padding: 10px 12px !important;
+    }
+
+    #bottomBar {
+        padding: 14px 12px 34px !important;
+        gap: 10px !important;
+    }
+
+    .ctrl-btn {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 18px !important;
+    }
+
+    .btn-end {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 22px !important;
+    }
+
+    #remoteVideo {
+        object-fit: cover !important;
+    }
+
+    #waitingOverlay .w-32,
+    #waitingOverlay .h-32 {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    #waitName {
+        font-size: 1.5rem !important;
+    }
+
+    .blob1 {
+        width: 300px !important;
+        height: 300px !important;
+    }
+
+    .blob2 {
+        width: 240px !important;
+        height: 240px !important;
+    }
+
+    #waitTimer {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ================================================================
+   VevahaMatrimony responsive hardening (shared across all pages)
+   ================================================================ */
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    touch-action: manipulation;
+}
+
+button,
+[role="button"],
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+    body {
+        min-width: 0 !important;
+    }
+
+    main,
+    #pageMain,
+    .page-container,
+    .container,
+    .max-w-7xl,
+    .max-w-6xl,
+    .max-w-5xl,
+    .max-w-4xl,
+    .max-w-3xl {
+        max-width: 100% !important;
+    }
+
+    main {
+        min-width: 0 !important;
+        padding-top: 5.5rem !important;
+        padding-bottom: 6rem !important;
+    }
+
+    .mobile-sidebar-open {
+        overflow: hidden !important;
+    }
+
+    #sidebarToggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        position: relative;
+        z-index: 70;
+    }
+
+    #appSidebar {
+        width: min(min(84vw, 300px), 300px) !important;
+        max-width: 300px !important;
+        height: 100dvh !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        z-index: 80 !important;
+    }
+
+    #appSidebar.open,
+    #appSidebar[data-open="true"] {
+        transform: translateX(0) !important;
+    }
+
+    #sidebarBackdrop {
+        z-index: 75 !important;
+    }
+
+    #sidebarBackdrop.open {
+        display: block !important;
+    }
+
+    nav.fixed {
+        min-height: 64px;
+    }
+
+    nav.fixed>div {
+        min-width: 0;
+        gap: .5rem !important;
+    }
+
+    nav.fixed a {
+        min-width: 0;
+    }
+
+    nav.fixed a img {
+        flex: 0 0 auto;
+    }
+
+    nav.fixed .text-xl {
+        font-size: .95rem !important;
+        line-height: 1.2;
+    }
+
+    nav.fixed .flex.items-center.gap-4 {
+        gap: .4rem !important;
+    }
+
+    #userMenuButton {
+        padding: .25rem !important;
+        gap: .25rem !important;
+    }
+
+    #userMenuButton>div {
+        flex: 0 0 auto;
+    }
+
+    .grid,
+    [class*="grid-cols-"] {
+        min-width: 0;
+    }
+
+    .flex {
+        min-width: 0;
+    }
+
+    .overflow-x-auto,
+    .table-responsive {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 560px;
+    }
+
+    .modal,
+    .modal-content,
+    [role="dialog"] {
+        max-width: calc(100vw - 1rem) !important;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar-link {
+        min-height: 44px;
+    }
+
+    .plan-card {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 1.1rem !important;
+    }
+
+    .membership-plans-container {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        justify-items: stretch !important;
+        gap: 1rem !important;
+    }
+
+    .membership-plan-card {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        flex: none !important;
+        padding: 1.1rem !important;
+        overflow: visible !important;
+    }
+
+    .membership-plan-card .absolute {
+        max-width: calc(100% - 1rem);
+        white-space: normal !important;
+    }
+
+    .membership-plan-card ul,
+    .plan-card ul {
+        padding-left: 0;
+    }
+
+    /* Messages: keep the conversation list and chat usable without page-wide overflow. */
+    .chat-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 65vh;
+    }
+
+    .chat-container>.grid {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+    }
+
+    .chat-container>.grid>div:first-child {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #threadsList,
+    .thread-list {
+        max-height: 30vh !important;
+        overflow-y: auto !important;
+        width: 100% !important;
+    }
+
+    .chat-area {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 42vh;
+        overflow: hidden !important;
+    }
+
+    #messagesContainer {
+        min-height: 220px;
+        max-height: 48vh;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    #messageInputContainer {
+        width: 100% !important;
+        padding: .65rem !important;
+        position: sticky !important;
+        bottom: 0;
+    }
+
+    #messageInputContainer>div {
+        min-width: 0;
+    }
+
+    #messageInput {
+        min-width: 0;
+        width: 100% !important;
+        max-height: 120px;
+    }
+
+    .msg-bubble,
+    .message-bubble {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .chat-area .flex.items-center.justify-between {
+        flex-wrap: wrap;
+    }
+
+    /* Forms and controls should fit their parent rather than force horizontal scrolling. */
+    .form-row,
+    .field-row,
+    .form-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .flex.gap-2,
+    .flex.gap-3,
+    .flex.gap-4 {
+        flex-wrap: wrap;
+    }
+
+    .w-screen {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 420px) {
+    nav.fixed .text-xl {
+        font-size: .82rem !important;
+    }
+
+    nav.fixed a img {
+        width: 2rem !important;
+        height: 2rem !important;
+        margin-right: .35rem !important;
+    }
+
+    .membership-plan-card,
+    .plan-card {
+        padding: .9rem !important;
+        border-radius: 1rem !important;
+    }
+
+    .chat-container {
+        border-radius: .75rem !important;
+    }
+}
+
+@media (min-width: 768px) {
+    #appSidebar {
+        transform: translateX(0) !important;
+    }
+
+    #sidebarBackdrop {
+        display: none !important;
+    }
+}
+
+
+/* VevahaMatrimony mobile usability fixes - shared components */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body.vm-sidebar-open {
+    overflow: hidden !important;
+}
+
+#vm_sidebarToggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+}
+
+#vm_sidebarToggle:focus-visible,
+#vm_sidebarClose:focus-visible,
+#sidebarToggle:focus-visible,
+#sidebarClose:focus-visible {
+    outline: 3px solid rgba(219, 39, 119, .35);
+    outline-offset: 2px;
+}
+
+#vm_appSidebar {
+    box-sizing: border-box;
+    width: min(84vw, 300px) !important;
+    max-width: 300px;
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior: contain;
+}
+
+#vm_appSidebar .vm-sidebar-link {
+    min-height: 46px;
+}
+
+#vm_sidebarBackdrop {
+    touch-action: none;
+}
+
+#vm_mainContent,
+.vm-page-main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#planGrid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 767px) {
+    body {
+        min-width: 0 !important;
+    }
+
+    main,
+    #vm_mainContent,
+    .vm-page-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    #vm_topNav>div {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    #vm_topNav a {
+        min-width: 0;
+    }
+
+    #vm_topNav a img {
+        flex: 0 0 auto;
+    }
+
+    #vm_appSidebar {
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100dvh !important;
+        transform: translateX(-105%);
+        z-index: 1002 !important;
+    }
+
+    #vm_appSidebar[aria-hidden="false"] {
+        transform: translateX(0) !important;
+    }
+
+    #vm_sidebarBackdrop {
+        z-index: 1001 !important;
+    }
+
+    #vm_sidebarClose {
+        min-width: 42px;
+        min-height: 42px;
+    }
+
+    /* Membership plans are authored as a flex row with fixed 600px cards. */
+    section .flex.flex-wrap.justify-center.gap-6>div[class*="min-w-[280px]"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 460px !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 1.15rem !important;
+        margin: 0 auto !important;
+    }
+
+    section .flex.flex-wrap.justify-center.gap-6 {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        justify-items: center;
+        gap: 1rem !important;
+    }
+
+    section .flex.flex-wrap.justify-center.gap-6>div ul {
+        margin-bottom: 1.25rem !important;
+    }
+
+    .chat-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 65dvh;
+        height: auto !important;
+    }
+
+    .chat-container>.grid {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+    }
+
+    .chat-container>.grid>div:first-child {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .thread-list,
+    #threadsList {
+        max-height: 28dvh;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+
+    .chat-area {
+        display: none !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        min-height: 55dvh;
+    }
+
+    .chat-container.vm-chat-active>.grid>div:first-child {
+        display: none !important;
+    }
+
+    .chat-container.vm-chat-active>.grid>.chat-area {
+        display: flex !important;
+    }
+
+    #messagesContainer {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overflow-wrap: anywhere;
+    }
+
+    #messageInputContainer,
+    #messageInputContainer>div {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    #messageInput {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .msg-bubble,
+    .message-bubble,
+    #messagesContainer * {
+        overflow-wrap: anywhere;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    img,
+    video,
+    iframe,
+    canvas {
+        max-width: 100%;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .grid,
+    [class*="grid-cols-"],
+    .flex {
+        min-width: 0;
+    }
+
+    .flex.gap-2,
+    .flex.gap-3,
+    .flex.gap-4 {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 390px) {
+    #vm_topNav a {
+        font-size: .9rem !important;
+    }
+
+    #vm_topNav a img {
+        width: 1.9rem !important;
+        height: 1.9rem !important;
+    }
+
+    section .flex.flex-wrap.justify-center.gap-6>div[class*="min-w-[280px]"] {
+        padding: .9rem !important;
+    }
+}
+
+@media (min-width: 768px) {
+    #vm_sidebarToggle {
+        display: none !important;
+    }
+
+    #vm_appSidebar {
+        transform: translateX(0) !important;
+    }
+
+    #vm_mainContent,
+    .vm-page-main {
+        margin-left: 15rem !important;
+    }
+}
+
+/* ==========================================================================
+   APP-LIKE MOBILE ARCHITECTURE & WHATSAPP-STYLE MESSAGES (MOBILE-FIRST)
+   Only active on screens <= 767px — Desktop is 100% untouched.
+   ========================================================================== */
+@media (max-width: 767px) {
+
+    /* Prevent horizontal scrolling and awkward bounce on all pages */
+    html,
+    body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: none !important;
+    }
+
+    /* Safe container widths */
+    .max-w-7xl,
+    .max-w-6xl,
+    .max-w-5xl,
+    .max-w-4xl,
+    .max-w-3xl,
+    .max-w-2xl,
+    .container {
+        max-width: 100% !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        box-sizing: border-box !important;
+    }
+
+    /* General Main Content Padding for after-login pages */
+    main:not(.page-messages main) {
+        padding-top: 70px !important;
+        padding-bottom: 84px !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Fixed Top Navbar on Mobile */
+    nav.fixed,
+    #vm_topNav {
+        height: 60px !important;
+        min-height: 60px !important;
+        padding: 0 !important;
+        z-index: 50 !important;
+        background: #ffffff !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    nav.fixed>div,
+    #vm_topNav>div {
+        height: 100% !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    /* Sidebar Toggle Button */
+    #sidebarToggle,
+    #vm_sidebarToggle {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        border-radius: 8px !important;
+        color: #374151 !important;
+        background: transparent !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    /* Sidebar Drawer: Full height modern native app drawer */
+    #appSidebar,
+    #vm_appSidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100dvh !important;
+        height: 100vh !important;
+        background: #ffffff !important;
+        z-index: 10000 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.28s cubic-bezier(0.33, 1, 0.68, 1) !important;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        display: block !important;
+    }
+
+    #appSidebar.open,
+    #appSidebar[data-open="true"],
+    #vm_appSidebar[aria-hidden="false"] {
+        transform: translateX(0) !important;
+    }
+
+    /* Sidebar Backdrop */
+    #sidebarBackdrop,
+    #vm_sidebarBackdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: rgba(0, 0, 0, 0.52) !important;
+        backdrop-filter: blur(2px) !important;
+        -webkit-backdrop-filter: blur(2px) !important;
+        z-index: 9999 !important;
+        display: none;
+        touch-action: none !important;
+    }
+
+    #sidebarBackdrop.open,
+    #sidebarBackdrop[style*="block"],
+    #vm_sidebarBackdrop[style*="block"] {
+        display: block !important;
+    }
+
+    body.mobile-sidebar-open,
+    body.vm-sidebar-open {
+        overflow: hidden !important;
+        touch-action: none !important;
+    }
+
+    /* ==========================================
+     WHATSAPP-STYLE MESSAGES (MOBILE SCREEN)
+     ========================================== */
+    body[data-active-nav="messages"] main,
+    body.page-messages main {
+        padding: 60px 0 0 0 !important;
+        margin: 0 !important;
+        height: calc(100dvh) !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        background: #efeae2 !important;
+    }
+
+    body[data-active-nav="messages"] .chat-container {
+        height: calc(100dvh - 60px) !important;
+        height: calc(100vh - 60px) !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    body[data-active-nav="messages"] .chat-container>.grid {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* 1. Conversations List View (Default) */
+    body[data-active-nav="messages"] .chat-container:not(.vm-chat-active)>.grid>div:first-child {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: calc(100dvh - 120px) !important;
+        /* 60px top nav + 60px bottom nav */
+        height: calc(100vh - 120px) !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    body[data-active-nav="messages"] .chat-container:not(.vm-chat-active)>.grid>.chat-area {
+        display: none !important;
+    }
+
+    /* 2. Active Chat View (When chat with a person is open) */
+    body[data-active-nav="messages"] .chat-container.vm-chat-active>.grid>div:first-child {
+        display: none !important;
+    }
+
+    body[data-active-nav="messages"] .chat-container.vm-chat-active>.grid>.chat-area {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: calc(100dvh - 60px) !important;
+        height: calc(100vh - 60px) !important;
+        overflow: hidden !important;
+    }
+
+    /* Hide bottom nav during active chat view for maximum chat keyboard room */
+    body.vm-chat-active-nav-hidden .mobile-bottom-nav,
+    body:has(.chat-container.vm-chat-active) .mobile-bottom-nav {
+        display: none !important;
+    }
+
+    /* WhatsApp Conversations List */
+    #threadsList,
+    .thread-list {
+        flex: 1 !important;
+        height: 100% !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0.25rem 0.5rem !important;
+        background: #ffffff !important;
+    }
+
+    #threadsList>div {
+        border-radius: 0.75rem !important;
+        margin-bottom: 2px !important;
+        padding: 0.75rem 0.5rem !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        transition: background-color 0.15s ease !important;
+    }
+
+    #threadsList>div:active {
+        background-color: #fce7f3 !important;
+    }
+
+    /* WhatsApp Chat Header */
+    #chatHeader {
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 0.5rem 0.75rem !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+        z-index: 30 !important;
+        flex-shrink: 0 !important;
+    }
+
+    #vmMobileChatBack {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        border-radius: 9999px !important;
+        color: #475569 !important;
+        background: transparent !important;
+        margin-right: 0.25rem !important;
+        cursor: pointer !important;
+        border: none !important;
+    }
+
+    /* WhatsApp Chat Wallpaper Background */
+    .chat-area {
+        background-color: #efeae2 !important;
+        background-image: radial-gradient(#d4ccc3 0.75px, transparent 0.75px) !important;
+        background-size: 16px 16px !important;
+    }
+
+    #messagesContainer {
+        flex: 1 !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0.75rem 0.85rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+
+    /* WhatsApp Message Bubbles */
+    .msg-bubble {
+        position: relative !important;
+        max-width: 82% !important;
+        min-width: 85px !important;
+        padding: 6px 10px 18px 10px !important;
+        font-size: 14.5px !important;
+        line-height: 1.4 !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13) !important;
+        margin-bottom: 2px !important;
+    }
+
+    /* Sent Bubble - WhatsApp Signature Light Green */
+    .msg-mine {
+        align-self: flex-end !important;
+        background-color: #d9fdd3 !important;
+        color: #111b21 !important;
+        border-radius: 8px 8px 2px 8px !important;
+    }
+
+    .msg-mine::after {
+        content: "" !important;
+        position: absolute !important;
+        right: -6px !important;
+        top: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        border-left: 8px solid #d9fdd3 !important;
+        border-bottom: 8px solid transparent !important;
+    }
+
+    /* Received Bubble - Clean Crisp White */
+    .msg-other {
+        align-self: flex-start !important;
+        background-color: #ffffff !important;
+        color: #111b21 !important;
+        border-radius: 8px 8px 8px 2px !important;
+    }
+
+    .msg-other::after {
+        content: "" !important;
+        position: absolute !important;
+        left: -6px !important;
+        top: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        border-right: 8px solid #ffffff !important;
+        border-bottom: 8px solid transparent !important;
+    }
+
+    .msg-time {
+        position: absolute !important;
+        bottom: 3px !important;
+        right: 7px !important;
+        font-size: 10.5px !important;
+        color: rgba(102, 119, 129, 0.85) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+    }
+
+    .tick-blue {
+        color: #53bdeb !important;
+    }
+
+    .tick-gray {
+        color: #8696a0 !important;
+    }
+
+    /* WhatsApp Message Input Bar */
+    #messageInputContainer {
+        background: #f0f2f5 !important;
+        border-top: 1px solid #e2e8f0 !important;
+        padding: 0.5rem 0.75rem !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        flex-shrink: 0 !important;
+        position: relative !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 30 !important;
+    }
+
+    #messageInput {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 20px !important;
+        padding: 8px 14px !important;
+        font-size: 15px !important;
+        max-height: 90px !important;
+        resize: none !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        width: 100% !important;
+    }
+
+    #sendMessageBtn {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        min-height: 42px !important;
+        border-radius: 9999px !important;
+        background: #ec4899 !important;
+        color: white !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 2px 6px rgba(236, 72, 153, 0.35) !important;
+    }
+
+    /* ==========================================
+     MOBILE BOTTOM NAVIGATION (APP-STYLE)
+     ========================================== */
+    .mobile-bottom-nav {
+        display: flex !important;
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        border-top: 1px solid #f1f5f9 !important;
+        box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.08) !important;
+        z-index: 999 !important;
+        padding-bottom: env(safe-area-inset-bottom, 0) !important;
+    }
+
+    .mobile-bottom-nav-items {
+        display: flex !important;
+        width: 100% !important;
+        height: 100% !important;
+        align-items: center !important;
+        justify-content: space-around !important;
+    }
+
+    .mobile-bottom-nav-item {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 6px 0 !important;
+        color: #94a3b8 !important;
+        font-size: 10px !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+        min-height: 44px !important;
+        transition: color 0.15s ease !important;
+        position: relative !important;
+    }
+
+    .mobile-bottom-nav-item.active {
+        color: #ec4899 !important;
+        font-weight: 700 !important;
+    }
+
+    .mobile-bottom-nav-item .nav-icon-wrap {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .mobile-bottom-nav-item i {
+        font-size: 19px !important;
+        margin-bottom: 2px !important;
+    }
+
+    /* ==========================================
+     APP-LIKE CARDS & UI ELEMENTS
+     ========================================== */
+    .glass-card,
+    .profile-card,
+    .member-card,
+    .stat-card,
+    .activity-card,
+    .dashboard-card {
+        border-radius: 1.25rem !important;
+        padding: 1rem !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Single column grids on mobile phones */
+    .grid.grid-cols-2,
+    .grid.grid-cols-3,
+    .grid.grid-cols-4,
+    [class*="grid-cols-"] {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem !important;
+    }
+
+    /* Exception for quick stats grid: 2 columns */
+    .grid.grid-cols-2.md\:grid-cols-4,
+    #quickStatsGrid,
+    .stat-cards-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.65rem !important;
+    }
+
+    /* Touch targets for all buttons */
+    button,
+    a[href],
+    [role="button"],
+    input[type="submit"] {
+        min-height: 44px !important;
+        touch-action: manipulation !important;
+    }
+
+    /* Form inputs mobile styling */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+        /* Prevents iOS auto-zoom */
+        border-radius: 0.75rem !important;
+    }
+
+    /* Hide floating chat & translate widgets inside messages page so they never obstruct chat */
+    body[data-active-nav="messages"] .vevaha-ai-widget,
+    body[data-active-nav="messages"] #chatWidget,
+    body[data-active-nav="messages"] #vevaha-chat-widget,
+    body[data-active-nav="messages"] #vm-translate-widget,
+    body[data-active-nav="messages"] #cookieConsentBanner {
+        display: none !important;
+    }
+
+    /* Position floating widgets on mobile (default: public pages without bottom nav) */
+    #vevaha-chat-widget {
+        bottom: 16px !important;
+        right: 12px !important;
+        transform: scale(0.85) !important;
+        transform-origin: bottom right !important;
+        z-index: 40 !important;
+    }
+
+    #vm-translate-widget {
+        bottom: 74px !important;
+        right: 12px !important;
+        transform: scale(0.85) !important;
+        transform-origin: bottom right !important;
+        z-index: 40 !important;
+    }
+
+    /* When bottom nav exists (after-login pages) */
+    body:has(.mobile-bottom-nav) #vevaha-chat-widget,
+    body.has-bottom-nav #vevaha-chat-widget {
+        bottom: 72px !important;
+    }
+
+    body:has(.mobile-bottom-nav) #vm-translate-widget,
+    body.has-bottom-nav #vm-translate-widget {
+        bottom: 130px !important;
+    }
+
+    #cookieConsentBanner {
+        bottom: 60px !important;
+        padding: 0.65rem 0.85rem !important;
+        font-size: 12px !important;
+        z-index: 998 !important;
+    }
+
+    /* Align WhatsApp message input and send button horizontally */
+    #messageInputContainer>div {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+    }
+
+    #messageInputContainer .flex-1 {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+        flex: 1 1 auto !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ASTRO MATCH FEATURE STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Astro Match tab active state */
+#tab-astro-match.active-astro,
+#tab-astro-match[class*="text-indigo-600"] {
+    background: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 100%);
+    color: #4f46e5 !important;
+}
+
+/* Astro candidate card score badge */
+.astro-score-badge {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+}
+
+/* Astro detail modal porutham rows */
+.porutham-row {
+    transition: all 0.2s ease;
+}
+.porutham-row:hover {
+    transform: translateX(2px);
+}
+
+/* Astro match grid responsiveness */
+#astroCandidatesGrid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+}
+@media (min-width: 768px) {
+    #astroCandidatesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1280px) {
+    #astroCandidatesGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Astro match detail modal backdrop */
+#astroDetailModal .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+}
+
+/* Score circle animation */
+@keyframes score-reveal {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.astro-score-animate {
+    animation: score-reveal 0.4s ease-out forwards;
+}
+
+/* Astro tab indicator */
+#tab-astro-match {
+    position: relative;
+}
+#tab-astro-match::after {
+    content: '✦';
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 8px;
+    color: #818cf8;
+    opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PHOTO PROMO CONSENT CHECKBOX STYLES (register.html)
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes consent-shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-6px); }
+    30%, 60%, 90% { transform: translateX(6px); }
+}
+
+.consent-shake {
+    animation: consent-shake 0.5s ease-in-out;
+}
+
+.consent-error-highlight {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2), 0 0 0 6px rgba(236, 72, 153, 0.25) !important;
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - RemarriageMatrimony</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css?v=2" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .page-load-animation { animation: fadeInUp 0.5s ease-out; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.1), 0 8px 10px -6px rgba(236, 72, 153, 0.05);
+        }
+    </style>
+    <script src="mobile-ux.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-800 page-load-animation flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="navbar-brand flex items-center text-xl sm:text-2xl font-bold text-pink-600">
+                        <img src="images/vevaha-logo.png" alt="Vevaha Logo" class="w-10 h-10 mr-2 object-contain">
+                        RemarriageMatrimony
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-600 font-medium">Home</a>
+                    <a href="register.html" class="text-gray-700 hover:text-pink-600 font-medium">Register</a>
+                    <a href="membership.html" class="text-gray-700 hover:text-pink-600 font-medium">Premium Plans</a>
+                    <a href="login.html" class="text-gray-700 hover:text-pink-600 font-medium">Active Members</a>
+                    <a href="horoscopic-chatbot.html" class="text-gray-700 hover:text-pink-600 font-medium">Astro AI</a>
+                    <a href="login.html" class="bg-pink-600 text-white px-5 py-2 rounded-xl hover:bg-pink-700 font-semibold shadow-md transition">Login</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-600 focus:outline-none p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-nav-menu" class="hidden md:hidden bg-white border-t px-4 py-3 space-y-2 shadow-lg">
+            <a href="index.html" class="block text-gray-700 hover:text-pink-600 py-1 font-medium">Home</a>
+            <a href="register.html" class="block text-gray-700 hover:text-pink-600 py-1 font-medium">Register</a>
+            <a href="membership.html" class="block text-gray-700 hover:text-pink-600 py-1 font-medium">Premium Plans</a>
+            <a href="login.html" class="block text-gray-700 hover:text-pink-600 py-1 font-medium">Active Members</a>
+            <a href="horoscopic-chatbot.html" class="block text-gray-700 hover:text-pink-600 py-1 font-medium">Astro AI</a>
+            <a href="login.html" class="block bg-pink-600 text-white px-4 py-2 rounded-xl text-center font-semibold mt-2">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="relative bg-gradient-to-r from-pink-600 to-pink-700 py-16 md:py-20 text-white text-center shadow-inner overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md mb-4 shadow-lg">
+                <i class="fas fa-user-shield text-3xl text-white"></i>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
+            <p class="text-base sm:text-lg text-pink-100 max-w-2xl mx-auto leading-relaxed">How Remarriage Matrimony collects, protects, uses, and respects your personal data.</p>
+            
+            <!-- Tab Toggle -->
+            <div class="flex justify-center gap-3 mt-8">
+                <a href="terms.html" class="px-5 py-2.5 rounded-full text-sm font-semibold transition bg-pink-800/40 text-white hover:bg-white/20">
+                    <i class="fas fa-file-contract mr-1.5"></i> Terms & Conditions
+                </a>
+                <a href="privacy-policy.html" class="px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-pink-600 shadow-md">
+                    <i class="fas fa-user-shield mr-1.5"></i> Privacy Policy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1">
+        
+        <div class="bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-2xl p-6 md:p-8 mb-8 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-2 text-pink-200 text-sm font-semibold tracking-wider uppercase mb-1">
+                    <i class="fas fa-certificate"></i> Government Registered Entity
+                </div>
+                <h3 class="text-2xl font-bold">VevahaMatrimonial Services</h3>
+                <p class="text-pink-100 text-sm mt-1">
+                    <span class="font-semibold">Udyam Reg. No.:</span> UDYAM-TN-04-0012718 &nbsp;|&nbsp; 
+                    <span class="font-semibold">GSTIN:</span> 33AEUPT8839C2ZV
+                </p>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-5 py-3 text-center flex-shrink-0">
+                <span class="block text-xs uppercase tracking-wider text-pink-200 font-semibold">Effective Date</span>
+                <span class="text-lg font-bold text-white">19 October 2026</span>
+            </div>
+        </div>
+    
+
+        <div class="bg-white rounded-2xl p-6 md:p-8 mb-8 border border-pink-200 shadow-sm">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center flex-shrink-0 text-xl font-bold shadow-sm">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="space-y-3 text-gray-700 leading-relaxed text-base">
+        
+                    <p>VevahaMatrimonial Services (&quot;we&quot;, &quot;us&quot;) respects your privacy. This Privacy Policy explains what personal data we collect through remarriagematrimony.com, why we collect it, how we use, share and protect it, and the choices and rights you have. It is published under the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 and its rules (the &quot;DPDP Act&quot;). For this policy, we act as the Data Fiduciary and you are the Data Principal.</p>
+
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Section 1: Information We Collect -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-database"></i>
+                </span>
+                <span><span class="text-pink-600">1.</span> Information We Collect</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <h3 class="text-xl font-bold text-pink-600 mt-6 mb-3 flex items-center gap-2"><i class="fas fa-caret-right text-pink-400"></i>a) Information you give us</h3>
+                <p>Account details: name, gender, date of birth, mobile number, alternate mobile number (optional, for example a parent&#x27;s or guardian&#x27;s number), email, password, and whether the profile is created for yourself, a son, daughter, sibling or other relative.</p>
+                <p>Profile details: religion, caste/community, mother tongue, marital status, height, education, occupation, income, location, family details, lifestyle, interests, partner preferences and &quot;about me&quot; text.</p>
+                <p>Photographs: profile and gallery photos you upload.</p>
+                <p>Horoscope details: date, time and place of birth, star/rashi, gotra, manglik status and horoscope files, and anything you type into the Astro AI chatbot.</p>
+                <p>Identity verification data: government ID (such as Aadhaar, PAN, passport, driving licence or voter ID), ID number (partially masked where possible), the name, date of birth and photo on it, and a selfie or liveness check if requested.</p>
+                <p>Payment information: plan purchased, amount, date, transaction ID and payment mode. Card, UPI and bank details are handled by Razorpay; we do not store full card numbers, CVV or UPI PIN.</p>
+                <p>Communications: chat messages, interests sent and received, shortlists, blocks, reports, details shared on voice or video calls features, and your emails or calls to our support team.</p>
+                <h3 class="text-xl font-bold text-pink-600 mt-6 mb-3 flex items-center gap-2"><i class="fas fa-caret-right text-pink-400"></i>b) Information collected automatically</h3>
+                <p>Device and browser type, operating system, IP address, language, time zone, and approximate location from your IP.</p>
+                <p>Pages viewed, search filters used, profiles viewed, time spent, referral source, crash logs and activity logs.</p>
+                <p>Cookies and similar technologies (see section 7).</p>
+                <h3 class="text-xl font-bold text-pink-600 mt-6 mb-3 flex items-center gap-2"><i class="fas fa-caret-right text-pink-400"></i>c) Information from others</h3>
+                <p>From a parent, guardian or relative who creates or manages a profile for you.</p>
+                <p>From our representatives, where a personal-visit verification or personal matchmaking service is provided (for example, confirmation of address, family and background details).</p>
+                <p>From ID verification and payment partners, who confirm results such as &quot;verified&quot; or &quot;payment successful&quot;.</p>
+                <p>From other members, such as reports or complaints about you.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 2: Sensitive Personal Data -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-user-lock"></i>
+                </span>
+                <span><span class="text-pink-600">2.</span> Sensitive Personal Data</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>The following are treated as sensitive personal data or information: passwords, financial and payment details, health or physical condition you choose to disclose, government ID numbers, sexual orientation if disclosed, and biometric data such as a selfie or face match used for verification. Religion, caste, horoscope and family details are highly personal. We collect these only with your explicit consent, only because they are needed for matchmaking, and you may choose not to provide them (although some features or verification may then not be available).</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 3: Why We Use Your Information -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-bullseye"></i>
+                </span>
+                <span><span class="text-pink-600">3.</span> Why We Use Your Information</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>We process your data only for specified, lawful purposes:</p>
+                <ul class="space-y-2.5 my-3 pl-2">
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to create and manage your account and show your profile to suitable members;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to suggest matches and provide search, interests, shortlists, chat and calling features, and personal matchmaking for plans that include it;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to verify your identity and prevent fake profiles, fraud, impersonation and misuse;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to process payments, issue GST invoices and manage memberships, auto-renewals and refunds;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to provide horoscope-related responses through Astro AI;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to send service messages (OTP, alerts, match and message notifications, payment receipts) by SMS, email, WhatsApp, push notification or call;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to send offers and updates, only if you have opted in (you can opt out anytime);</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to provide customer support, handle complaints and enforce our Terms;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to analyse and improve the Platform, fix errors and ensure security; and</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>to comply with legal obligations and respond to lawful requests from courts, police and government authorities.</span></li>
+                </ul>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 4: Consent -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-vote-yea"></i>
+                </span>
+                <span><span class="text-pink-600">4.</span> Consent</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>We process your personal data on the basis of your free, specific, informed and unambiguous consent given when you register, upload data or tick the relevant boxes, and for certain legitimate uses permitted by law (for example, legal compliance and security). You may withdraw consent at any time by writing to us or using your settings; this may mean we can no longer provide some or all services, and withdrawal does not affect processing done earlier. If a parent or guardian creates a profile for you, they confirm they have your consent. If you add an alternate mobile number belonging to someone else, you confirm that person has agreed to its use and display as described in this policy.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 5: Who Can See Your Information -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-users"></i>
+                </span>
+                <span><span class="text-pink-600">5.</span> Who Can See Your Information</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>Other members: Your profile details, and photos and horoscope as per your privacy settings, are visible to registered members. Your primary and alternate mobile numbers are shown only to paid members, and only when they use a contact view available under their plan; free members cannot see them. Your email is shown only to members you choose. Government ID details, income documents and payment data are never shown to other members.</p>
+                <p>Service providers: We share limited data with trusted vendors who work for us under confidentiality terms, such as cloud hosting, ID verification partners, Razorpay (payments), SMS/email/WhatsApp providers, analytics and customer support tools, and any provider that powers Astro AI.</p>
+                <p>Legal and safety: We may disclose data to government agencies, law enforcement or courts when legally required, or to protect the rights, safety and property of our members, the public or us.</p>
+                <p>Business transfer: If we merge or sell our business, your data may be transferred to the successor, which must honour this policy.</p>
+                <p>We do not sell your personal data to anyone.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 6: Photos, Horoscopes and Chats -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-images"></i>
+                </span>
+                <span><span class="text-pink-600">6.</span> Photos, Horoscopes and Chats</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>You decide the visibility of your photos and horoscope (for example, visible to all, only to members you accept, or only to premium members). Please remember that any member who can see a photo may take a screenshot, and we cannot fully prevent that. Chat messages are accessible to the sender and the recipient; we access them only as described in the Terms.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 7: Cookies and Tracking -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-cookie-bite"></i>
+                </span>
+                <span><span class="text-pink-600">7.</span> Cookies and Tracking</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>We use cookies and similar technologies to keep you logged in, remember preferences, protect against fraud, and understand how the Platform is used. You can block or delete cookies in your browser settings, though some features may not work properly. Where we use analytics or advertising tools (such as Google Analytics), they may collect data under their own privacy policies.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 8: Data Retention -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-history"></i>
+                </span>
+                <span><span class="text-pink-600">8.</span> Data Retention</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>Profile data is kept while your account is active.</p>
+                <p>If you delete your profile, we remove or anonymise your data within 30 days, except what we must keep by law, such as payment and GST invoice records (up to 8 years under tax laws), and records needed for fraud prevention, dispute resolution or legal claims.</p>
+                <p>Accounts inactive for 24 months may be deactivated after notice.</p>
+                <p>ID verification documents are kept only as long as needed for verification and legal compliance, then securely deleted or masked.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 9: Data Security -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-lock"></i>
+                </span>
+                <span><span class="text-pink-600">9.</span> Data Security</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>We use reasonable security practices, including HTTPS/TLS encryption, encrypted storage of sensitive data, access controls, password hashing, regular security reviews and staff confidentiality obligations, consistent with Indian law. No system is completely secure, so please use a strong password, never share your OTP, and log out on shared devices. If there is a personal data breach, we will notify you and the Data Protection Board of India as required by law.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 10: Your Rights -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-user-cog"></i>
+                </span>
+                <span><span class="text-pink-600">10.</span> Your Rights</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>Under the DPDP Act and other applicable law, you have the right to:</p>
+                <ul class="space-y-2.5 my-3 pl-2">
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>access a summary of your personal data and know who it has been shared with;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>correct or update inaccurate or incomplete data (most can be edited in your profile);</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>erase your data when it is no longer needed or when you withdraw consent;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>withdraw consent at any time;</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>grievance redressal, and to approach the Data Protection Board of India if unsatisfied; and</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-pink-500 mt-1 flex-shrink-0 text-xs"></i><span>nominate another person to exercise your rights in case of your death or incapacity.</span></li>
+                </ul>
+                <p>To exercise these rights, email support@remarriagematrimony.com or call +91 94871 61672. We may ask you to verify your identity first, and will respond within a reasonable time, not later than the period prescribed by law.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 11: Children -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-child"></i>
+                </span>
+                <span><span class="text-pink-600">11.</span> Children</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>The Platform is only for adults who are of legal marriageable age. We do not knowingly collect data of anyone under 18. If we find that a minor&#x27;s profile exists, we will delete it immediately. Please report any such profile to us.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 12: Transfers Outside India -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-globe-asia"></i>
+                </span>
+                <span><span class="text-pink-600">12.</span> Transfers Outside India</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>Your data is primarily stored on servers in India. If any of our service providers process data outside India, we do so only where permitted by Indian law and with appropriate safeguards. Members who are located abroad (NRIs) can view profiles from outside India.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 13: Third-Party Links -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-link"></i>
+                </span>
+                <span><span class="text-pink-600">13.</span> Third-Party Links</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>The Platform may contain links to other sites and social media pages. We are not responsible for their privacy practices and urge you to read their policies.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 14: Changes to This Policy -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-sync-alt"></i>
+                </span>
+                <span><span class="text-pink-600">14.</span> Changes to This Policy</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+                <p>We may update this policy from time to time. We will post the new version with the updated date and, for material changes, notify you by email, SMS or on the Platform and seek fresh consent where required.</p>
+
+            </div>
+        </div>
+        
+
+        <!-- Section 15: Contact and Grievance Officer -->
+        <div class="section-card bg-white rounded-2xl shadow-sm hover:shadow-md p-6 sm:p-8 mb-8 border border-pink-100 transition-all duration-300">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg flex-shrink-0">
+                    <i class="fas fa-headset"></i>
+                </span>
+                <span><span class="text-pink-600">15.</span> Contact and Grievance Officer</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-base">
+        
+
+                <div class="overflow-x-auto my-6">
+                    <table class="w-full text-left border-collapse rounded-xl overflow-hidden shadow-sm border border-pink-200">
+                        <tbody>
+            
+
+                            <tr class="bg-pink-50/40 border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">Data Fiduciary</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium">VevahaMatrimonial Services</td>
+                            </tr>
+                
+
+                            <tr class="bg-white border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">Grievance Officer / Data Protection Contact</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium">[Officer Name], VevahaMatrimonial Services</td>
+                            </tr>
+                
+
+                            <tr class="bg-pink-50/40 border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">Email</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium">support@remarriagematrimony.com</td>
+                            </tr>
+                
+
+                            <tr class="bg-white border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">Phone</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium">+91 94871 61672 (Mon to Sat, 10:00 AM to 6:00 PM IST)</td>
+                            </tr>
+                
+
+                            <tr class="bg-pink-50/40 border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">Location</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium">Tamil Nadu, India</td>
+                            </tr>
+                
+
+                            <tr class="bg-white border-b border-pink-100">
+                                <td class="py-3.5 px-5 font-semibold text-gray-800 w-2/5 border-r border-pink-100">By using remarriagematrimony.com, you acknowledge that you have read and understood these Terms &amp; Conditions and this Privacy Policy.</td>
+                                <td class="py-3.5 px-5 text-gray-700 font-medium"></td>
+                            </tr>
+                
+
+                        </tbody>
+                    </table>
+                </div>
+            
+
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="text-2xl font-bold text-pink-500">remarriagematrimony</span>
+                    <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                        Operated by VevahaMatrimonial Services.<br>
+                        UDYAM-TN-04-0012718 | GSTIN 33AEUPT8839C2ZV<br>
+                        Connecting hearts, creating families with trust and transparency.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold mb-3 text-pink-400">Quick Links</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="membership.html" class="hover:text-white transition">Premium Plans</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="terms.html" class="hover:text-white transition">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold mb-3 text-pink-400">Legal & Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="help-center.html" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="safety-tips.html" class="hover:text-white transition">Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold mb-3 text-pink-400">Contact & Support</h3>
+                    <div class="space-y-2.5 text-sm text-gray-400">
+                        <p><i class="fas fa-phone text-pink-400 mr-2"></i>+91 94871 61672</p>
+                        <p><i class="fas fa-briefcase text-pink-400 mr-2"></i>+91 90038 11739</p>
+                        <p class="break-all"><i class="fas fa-envelope text-pink-400 mr-2"></i>support@remarriagematrimony.com</p>
+                        <p><i class="fas fa-map-marker-alt text-pink-400 mr-2"></i>Tamil Nadu, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-xs text-gray-500">
+                <p>&copy; 2026 VevahaMatrimonial Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="global-settings.js"></script>
+    <script src="global-search.js"></script>
+    <script src="language.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Frequently Asked Questions - RemarriageMatrimony</title>
+ <style>
+ /* Language content visibility */
+.lang-ta { display: none; font-family: 'Noto Sans Tamil', sans-serif; }
+.lang-en { display: inline-block; }
+
+ [data-lang="ta"].lang-ta { display: inline-block !important; }
+ [data-lang="ta"].lang-en { display: none !important; }
+ li.lang-en, li.lang-ta { display: inline !important; }
+ </style>
+ <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ <link href="style.css?v=2" rel="stylesheet">
+ <style>
+ * {
+ font-family: 'Poppins', sans-serif;
+ }
+
+.page-load-animation {
+ animation: fadeInUp 0.6s ease-out;
+ }
+
+ @keyframes fadeInUp {
+ from {
+ opacity: 0;
+ transform: translateY(30px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ }
+
+.hero-gradient {
+ background: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 50%, #ec4899 100%);
+ }
+
+.faq-item {
+ transition: all 0.3s ease;
+ border: 2px solid transparent;
+ }
+
+.faq-item:hover {
+ border-color: #ec4899;
+ transform: translateY(-2px);
+ box-shadow: 0 10px 30px rgba(236, 72, 153, 0.1);
+ }
+
+.faq-question {
+ cursor: pointer;
+ transition: all 0.3s ease;
+ }
+
+.faq-question:hover {
+ background-color: #fdf2f8;
+ }
+
+.faq-answer {
+ max-height: 0;
+ overflow: hidden;
+ transition: max-height 0.4s ease, padding 0.4s ease;
+ }
+
+.faq-answer.active {
+ max-height: 1000px;
+ }
+
+.faq-icon {
+ transition: transform 0.3s ease;
+ }
+
+.faq-icon.rotate {
+ transform: rotate(180deg);
+ }
+
+ /* Consistent Rupee Symbol Styling */
+.rupee-symbol {
+ font-family: 'Arial Black', 'Helvetica', sans-serif !important;
+ letter-spacing: -0.5px !important;
+ font-weight: 900 !important;
+ }
+ </style>
+    <script src="mobile-ux.js" defer></script>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-white page-load-animation">
+ <!-- Google Translate Element --> <!-- Navigation -->
+ <nav class="bg-white shadow-lg">
+ <div class="w-full">
+ <div class="flex justify-between items-center h-16">
+ <div class="flex items-center flex-shrink-0">
+ <a href="index.html" class="navbar-brand flex items-center text-xl sm:text-2xl font-bold text-pink-600">
+ <img src="images/vevaha-logo.png" alt="VPS Logo" class="w-10 h-10 mr-2">
+                        RemarriageMatrimony
+ </a>
+ </div>
+ <!-- Desktop Navigation -->
+ <div class="hidden md:flex items-center space-x-4" id="navbarContent">
+ <a href="index.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+ Home
+ 
+ </a>
+ <a href="register.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+ Register
+ 
+ </a>
+ <a href="membership.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+ Premium Plans
+ 
+ </a>
+ <a href="login.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+ Active Members
+ 
+ </a>
+ <a href="horoscopic-chatbot.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">
+ Astro AI
+ 
+ </a>
+
+ <!-- Search Bar -->
+ <div class="relative hidden md:block">
+ <input type="text" id="searchInput" placeholder="Search..." 
+ class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-48 transition-all duration-300"
+ onfocus="showSearchSuggestions()" onblur="hideSearchSuggestions()" onkeypress="handleSearchKeyPress(event)">
+ <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+ <button onclick="performSearch()" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+ <i class="fas fa-arrow-right"></i>
+ </button>
+
+ <!-- Search Suggestions Dropdown -->
+ <div id="searchSuggestions" class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 search-suggestions hidden" style="min-width: 300px;">
+ <div class="p-2">
+ <div onmousedown="navigateToPage('advanced-search.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-heart text-pink-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ Search your match
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ Find your perfect life partner
+ 
+ </div>
+ </div>
+ </div>
+ <div onmousedown="navigateToPage('login.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-users text-blue-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ Browse profiles
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ View active members
+ 
+ </div>
+ </div>
+ </div>
+ <div onmousedown="navigateToPage('membership.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-crown text-purple-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ Premium members
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ View premium profiles
+ 
+ </div>
+ </div>
+ </div>
+ <div onmousedown="navigateToPage('settings.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-cog text-gray-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ ⚙️ Settings
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ Customize your experience
+ 
+ </div>
+ </div>
+ </div>
+ <div onmousedown="navigateToPage('about.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-info-circle text-orange-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ About us
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ Learn more about remarriagematrimony
+ 
+ </div>
+ </div>
+ </div>
+ <div onmousedown="navigateToPage('contact.html'); return false;" class="flex items-center p-3 hover:bg-pink-50 rounded-lg cursor-pointer">
+ <i class="fas fa-envelope text-green-500 mr-3"></i>
+ <div>
+ <div class="font-medium text-gray-800">
+ Contact us
+ 
+ </div>
+ <div class="text-sm text-gray-500">
+ Get in touch with remarriagematrimony
+ 
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <a href="login.html" class="bg-pink-600 text-white px-4 py-2 rounded-md hover:bg-pink-700">
+ Login
+ 
+ </a>
+ </div>
+
+ <!-- Mobile menu button -->
+ <div class="md:hidden">
+ <button id="mobile-menu-button" class="text-gray-700 hover:text-pink-600 focus:outline-none" onclick="toggleMobileMenu()">
+ <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+ </svg>
+ </button>
+ </div>
+ </div>
+ </div>
+ </nav>
+
+ <!-- Mobile Navigation Menu -->
+ <div id="mobile-nav-menu" class="hidden md:hidden bg-white shadow-lg border-t">
+ <div class="px-4 py-2 space-y-2">
+ <a href="index.html" class="block text-pink-600 font-semibold px-3 py-2 rounded-md">Home</a>
+ <a href="register.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Register</a>
+ <a href="membership.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Premium Plans</a>
+ <a href="login.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Active Members</a>
+ <a href="horoscopic-chatbot.html" class="block text-gray-700 hover:text-pink-600 px-3 py-2 rounded-md">Astro AI</a>
+ <!-- Search Bar (Mobile) -->
+ <div class="relative">
+ <input type="text" id="mobileSearchInput" placeholder="Search..." 
+ class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-full transition-all duration-300"
+ onkeypress="handleMobileSearchKeyPress(event)">
+ <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+ <button onclick="performMobileSearch()" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-pink-600">
+ <i class="fas fa-arrow-right"></i>
+ </button>
+ </div>
+ <a href="login.html" class="block bg-pink-600 text-white px-4 py-2 rounded-md hover:bg-pink-700 text-center">Login</a>
+ </div>
+ </div>
+
+
+
+ <!-- Hero Section -->
+ <section class="hero-section relative py-20 slide-in-left overflow-hidden">
+ <!-- Background Image -->
+ <div class="absolute inset-0 z-0">
+ <img src="images/faq-bg.jpg" alt="FAQ Background" class="w-full h-full object-cover">
+ <!-- Dark overlay for text readability -->
+ <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+ </div>
+
+ <!-- Content -->
+ <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+ <i class="fas fa-question-circle text-3xl text-pink-600"></i>
+ </div>
+ <h1 class="text-5xl font-bold text-white mb-6 drop-shadow-lg">
+ Frequently Asked Questions
+ 
+ </h1>
+ <p class="text-xl text-white mb-8 max-w-3xl mx-auto drop-shadow-md">
+ Find answers to common questions about RemarriageMatrimony
+ 
+ </p>
+ </div>
+ </section>
+
+ <!-- FAQ Section -->
+ <section class="py-16 bg-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-12">
+ <h2 class="text-3xl font-bold text-gray-800 mb-4">
+ Common Questions & Answers
+ 
+ </h2>
+ <p class="text-gray-600">
+ Everything you need to know about our matrimonial platform
+ 
+ </p>
+ </div>
+
+ <!-- FAQ Accordion -->
+ <div class="space-y-4">
+ <!-- FAQ Item 1 -->
+ <div class="faq-item bg-white rounded-xl shadow-lg overflow-hidden">
+ <div class="faq-question p-6 border-b border-gray-200 flex justify-between items-center" onclick="toggleFAQ(1)">
+ <h3 class="text-xl font-semibold text-gray-800">
+ How do I register on RemarriageMatrimony?
+ 
+ </h3>
+ <i id="icon-1" class="fas fa-chevron-down text-pink-600 faq-icon"></i>
+ </div>
+ <div id="answer-1" class="faq-answer bg-pink-50">
+ <div class="p-6 text-gray-700 leading-relaxed">
+ <p class="mb-4">
+ Registration on RemarriageMatrimony is simple and free! Follow these steps:
+ 
+ </p>
+ <ol class="list-decimal list-inside space-y-2 mb-4">
+ <li>
+ Click the "Register" button in the top navigation
+ 
+ </li>
+ <li>
+ Fill in your basic details (name, email, phone, date of birth)
+ 
+ </li>
+ <li>
+ Create a secure password
+ 
+ </li>
+ <li>
+ Complete your profile with photos and preferences
+ 
+ </li>
+ <li>
+ Verify your email address
+ 
+ </li>
+ <li>
+ Your profile will be reviewed and approved within 24 hours
+ 
+ </li>
+ </ol>
+ <p class="text-pink-600 font-medium">
+ 💡 Tip: Complete profiles get 3x more matches than incomplete ones!
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+
+ <!-- FAQ Item 2 -->
+ <div class="faq-item bg-white rounded-xl shadow-lg overflow-hidden">
+ <div class="faq-question p-6 border-b border-gray-200 flex justify-between items-center" onclick="toggleFAQ(2)">
+ <h3 class="text-xl font-semibold text-gray-800">
+ How is my personal data protected?
+ 
+ </h3>
+ <i id="icon-2" class="fas fa-chevron-down text-pink-600 faq-icon"></i>
+ </div>
+ <div id="answer-2" class="faq-answer bg-pink-50">
+ <div class="p-6 text-gray-700 leading-relaxed">
+ <p class="mb-4">
+ Your privacy and safety are our top priorities. We implement multiple security measures:
+ 
+ </p>
+ <div class="grid md:grid-cols-2 gap-4 mb-4">
+ <div class="bg-white p-4 rounded-lg border-l-4 border-pink-500">
+ <h4 class="font-semibold text-pink-600 mb-2">
+ Photo Protection
+ 
+ </h4>
+ <ul class="text-sm space-y-1">
+ <li>• Automatic watermarking</li>
+ <li>• Download prevention</li>
+ <li>• Misuse protection</li>
+ </ul>
+ </div>
+ <div class="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+ <h4 class="font-semibold text-blue-600 mb-2">
+ Data Security
+ 
+ </h4>
+ <ul class="text-sm space-y-1">
+ <li>• SSL encryption</li>
+ <li>• Secure data storage</li>
+ <li>• GDPR compliance</li>
+ </ul>
+ </div>
+ </div>
+ <p class="text-green-600 font-medium">
+ 🔒 Your personal information is never shared with third parties without your consent.
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+
+ <!-- FAQ Item 3 -->
+ <div class="faq-item bg-white rounded-xl shadow-lg overflow-hidden">
+ <div class="faq-question p-6 border-b border-gray-200 flex justify-between items-center" onclick="toggleFAQ(3)">
+ <h3 class="text-xl font-semibold text-gray-800">
+ How do I upgrade my membership?
+ 
+ </h3>
+ <i id="icon-3" class="fas fa-chevron-down text-pink-600 faq-icon"></i>
+ </div>
+ <div id="answer-3" class="faq-answer bg-pink-50">
+ <div class="p-6 text-gray-700 leading-relaxed">
+ <p class="mb-4">
+ Upgrading your membership unlocks premium features to find your perfect match faster:
+ 
+ </p>
+ <div class="bg-white p-4 rounded-lg mb-4 border border-pink-200">
+ <h4 class="font-semibold text-gray-800 mb-3">
+ Upgrade Process:
+ 
+ </h4>
+ <ol class="list-decimal list-inside space-y-2">
+ <li>Go to the <a href="membership.html" class="text-pink-600 underline">
+ Membership page
+ 
+ </a></li>
+ <li>Choose from Silver (<span class="rupee-symbol">₹999</span>), Gold (<span class="rupee-symbol">₹1999</span>), Diamond (<span class="rupee-symbol">₹3999</span>), or VIP (<span class="rupee-symbol">₹49,999</span>) plans</li>
+ <li>Click "Choose Plan" on your preferred membership</li>
+ <li>Complete secure payment via UPI, Card, or Net Banking</li>
+ <li>Enjoy premium features instantly!</li>
+ </ol>
+ </div>
+ <div class="bg-gradient-to-r from-pink-100 to-purple-100 p-4 rounded-lg">
+ <p class="text-purple-700 font-medium">
+ ✨ Premium members get 5x more profile views and priority support!
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- FAQ Item 4 -->
+ <div class="faq-item bg-white rounded-xl shadow-lg overflow-hidden">
+ <div class="faq-question p-6 border-b border-gray-200 flex justify-between items-center" onclick="toggleFAQ(4)">
+ <h3 class="text-xl font-semibold text-gray-800">
+ What makes RemarriageMatrimony different?
+ 
+ </h3>
+ <i id="icon-4" class="fas fa-chevron-down text-pink-600 faq-icon"></i>
+ </div>
+ <div id="answer-4" class="faq-answer bg-pink-50">
+ <div class="p-6 text-gray-700 leading-relaxed">
+ <p class="mb-4">
+ RemarriageMatrimony stands out with unique features designed for serious matrimonial connections:
+ 
+ </p>
+ <div class="grid md:grid-cols-2 gap-4 mb-4">
+ <div class="space-y-3">
+ <div class="flex items-start">
+ <i class="fas fa-shield-alt text-pink-600 mt-1 mr-3"></i>
+ <div>
+ <h5 class="font-semibold">
+ Verified Profiles
+ 
+ </h5>
+ <p class="text-sm">
+ Manual admin review for every profile
+ 
+ </p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <i class="fas fa-heart text-pink-600 mt-1 mr-3"></i>
+ <div>
+ <h5 class="font-semibold">
+ Traditional Values
+ 
+ </h5>
+ <p class="text-sm">
+ Focus on family-oriented relationships
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+ <div class="space-y-3">
+ <div class="flex items-start">
+ <i class="fas fa-headset text-pink-600 mt-1 mr-3"></i>
+ <div>
+ <h5 class="font-semibold">
+ 24/7 Support
+ 
+ </h5>
+ <p class="text-sm">
+ Round-the-clock customer assistance
+ 
+ </p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <i class="fas fa-star text-pink-600 mt-1 mr-3"></i>
+ <div>
+ <h5 class="font-semibold">
+ Success Rate
+ 
+ </h5>
+ <p class="text-sm">
+ 99% success rate with 10,000+ happy couples
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-4 rounded-lg text-center">
+ <p class="font-semibold">
+ 🎉 Join thousands of couples who found their soulmate with us!
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- FAQ Item 5 -->
+ <div class="faq-item bg-white rounded-xl shadow-lg overflow-hidden">
+ <div class="faq-question p-6 border-b border-gray-200 flex justify-between items-center" onclick="toggleFAQ(5)">
+ <h3 class="text-xl font-semibold text-gray-800">
+ Can I hide or delete my profile?
+ 
+ </h3>
+ <i id="icon-5" class="fas fa-chevron-down text-pink-600 faq-icon"></i>
+ </div>
+ <div id="answer-5" class="faq-answer bg-pink-50">
+ <div class="p-6 text-gray-700 leading-relaxed">
+ <p class="mb-4">
+ Yes! You have complete control over your profile visibility and data:
+ 
+ </p>
+ <div class="grid md:grid-cols-2 gap-4 mb-4">
+ <div class="bg-white p-4 rounded-lg border border-gray-200">
+ <h4 class="font-semibold text-blue-600 mb-3 flex items-center">
+ <i class="fas fa-eye-slash mr-2"></i>
+ Hide Profile
+ 
+ </h4>
+ <ul class="text-sm space-y-2">
+ <li>• Use the "Self-Lock" feature in your dashboard</li>
+ <li>• Profile becomes invisible to other users</li>
+ <li>• You can unhide anytime</li>
+ <li>• Data remains saved</li>
+ </ul>
+ </div>
+ <div class="bg-white p-4 rounded-lg border border-gray-200">
+ <h4 class="font-semibold text-red-600 mb-3 flex items-center">
+ <i class="fas fa-trash mr-2"></i>
+ Delete Profile
+ 
+ </h4>
+ <ul class="text-sm space-y-2">
+ <li>• Contact support to permanently delete</li>
+ <li>• All data will be removed</li>
+ <li>• Action cannot be undone</li>
+ <li>• 24-48 hour processing time</li>
+ </ul>
+ </div>
+ </div>
+ <p class="text-orange-600 font-medium">
+ ⚠️ We recommend hiding instead of deleting if you might return later.
+ 
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- CTA Section -->
+ <section class="py-16 bg-gradient-to-r from-pink-600 to-pink-700">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <h2 class="text-3xl font-bold text-white mb-4">
+ Ready to Find Your Life Partner?
+ 
+ </h2>
+ <p class="text-xl text-pink-100 mb-8">
+ Join RemarriageMatrimony with confidence, knowing your safety and privacy are our priority
+ 
+ </p>
+ <div class="flex justify-center space-x-4">
+ <a href="register.html" class="bg-white text-pink-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-pink-50 transition duration-300">
+ Start Your Journey
+ 
+ </a>
+ <a href="help-center.html" class="border-2 border-white text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-white hover:text-pink-600 transition duration-300">
+ Help Center
+ 
+ </a>
+ </div>
+ </div>
+ </section>
+ <!-- Footer -->
+ <footer class="bg-gray-800 text-white py-12 w-full mt-auto">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+ <div class="sm:col-span-2 md:col-span-1">
+ <div class="flex items-center mb-4">
+ <span class="text-xl sm:text-2xl font-bold">remarriagematrimony</span>
+ </div>
+ <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Connecting hearts, creating families. Your trusted partner in finding true love.</p>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+ <ul class="space-y-2">
+ <li><a href="about.html" class="text-gray-400 hover:text-white transition duration-300 text-sm sm:text-base">About Us</a></li>
+ <li><a href="membership.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Premium Plans</a></li>
+ <li><a href="contact.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Contact</a></li>
+ <li><a href="terms.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Terms & Conditions</a></li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold mb-4">Support</h3>
+ <ul class="space-y-2">
+ <li><a href="privacy-policy.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Privacy Policy</a></li>
+ <li><a href="faq.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">FAQ</a></li>
+ <li><a href="help-center.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Help Center</a></li>
+ <li><a href="safety-tips.html" class="text-gray-400 hover:text-white transition duration-300 text-sm:text-base">Safety Tips</a></li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+ <div class="space-y-3 text-gray-400">
+ <div class="flex items-center">
+ <i class="fas fa-phone mr-2 text-pink-400 flex-shrink-0"></i>
+ <span class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base" onclick="copyToClipboard('+91 9487161672', 'Phone number copied!')" title="Click to copy">
+ +91 9487161672
+ </span>
+ </div>
+ <div class="flex items-center">
+ <i class="fas fa-envelope mr-2 text-pink-400 flex-shrink-0"></i>
+ <a href="mailto:support@remarriagematrimony.com" class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base break-all" onclick="copyToClipboard('support@remarriagematrimony.com', 'Email copied!')" title="Click to copy or send email">
+ support@remarriagematrimony.com
+ </a>
+ </div>
+ 
+ <div class="flex items-center space-x-3 mt-4 pt-2">
+ <span class="text-sm text-gray-400">Follow us:</span>
+ <a href="https://www.instagram.com/remarriagematrimony/" target="_blank" rel="noopener noreferrer"
+ class="bg-pink-500 text-white w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-pink-600 transition duration-300 transform hover:scale-110">
+ <i class="fab fa-instagram text-sm:text-base"></i>
+ </a>
+ <a href="https://www.youtube.com/@RemarriageMatrimony" target="_blank" rel="noopener noreferrer"
+ class="bg-red-600 text-white w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-red-700 transition duration-300 transform hover:scale-110">
+ <i class="fab fa-youtube text-sm:text-base"></i>
+ </a>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+ <p class="text-xs sm:text-sm text-pink-300" id="copyright-text"></p>
+ </div>
+ </div>
+ </footer>
+
+ <!-- Legacy auth CDN scripts removed -->
+ <!-- Legacy auth removed -->
+ <script src="global-settings.js"></script>
+ <script src="watermark-system.js"></script>
+ <script src="script.js"></script>
+ <!-- Domain AI Service Verification -->
+ <script src="domain-ai-service.js"></script>
+
+ <!-- Swiper.js Script -->
+ <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+ <script>
+ // Initialize Premium Members Swiper
+ document.addEventListener('DOMContentLoaded', function() {
+ const premiumSwiper = new Swiper('.premium-members-swiper', {
+ slidesPerView: 1,
+ spaceBetween: 15,
+ autoplay: {
+ delay: 4000,
+ disableOnInteraction: false,
+ pauseOnMouseEnter: true,
+ },
+ pagination: {
+ el: '.swiper-pagination',
+ clickable: true,
+ bulletActiveClass: 'swiper-pagination-bullet-active',
+ },
+ loop: true,
+ centeredSlides: true,
+ grabCursor: true,
+ touchRatio: 1,
+ touchAngle: 45,
+ preventInteractionOnTransition: true,
+ breakpoints: {
+ 480: {
+ slidesPerView: 1,
+ spaceBetween: 15,
+ },
+ 640: {
+ slidesPerView: 2,
+ spaceBetween: 20,
+ },
+ 1024: {
+ slidesPerView: 3,
+ spaceBetween: 25,
+ },
+ },
+ effect: 'slide',
+ speed: 400,
+ resistance: true,
+ resistanceRatio: 0.85,
+ });
+ });
+ </script>
+ <script>
+ // Mobile menu toggle
+ function toggleMobileMenu() {
+ const menu = document.getElementById('mobile-nav-menu');
+ if (menu) {
+ menu.classList.toggle('hidden');
+ }
+ }
+
+ // Initialize copyright year
+ document.addEventListener('DOMContentLoaded', function() {
+ const year = new Date().getFullYear();
+ const copyrightText = document.getElementById('copyright-text');
+ if (copyrightText) {
+ copyrightText.textContent = `© ${year} remarriagematrimony. All rights reserved.`;
+ }
+ });
+
+ // Copy to clipboard function
+ function copyToClipboard(text, message) {
+ navigator.clipboard.writeText(text).then(() => {
+ // Optionally show a success message
+ const notificationContainer = document.createElement('div');
+ notificationContainer.className = 'fixed top-4 right-4 p-4 rounded-lg shadow-lg bg-green-500 text-white z-50';
+ notificationContainer.innerHTML = `
+ <div class="flex items-center">
+ <i class="fas fa-check-circle mr-2"></i>
+ <span>${message}</span>
+ </div>
+ `;
+ document.body.appendChild(notificationContainer);
+ setTimeout(() => {
+ notificationContainer.remove();
+ }, 2000);
+ }).catch(err => {
+ console.error('Failed to copy text: ', err);
+ // Optionally show an error message
+ });
+ }
+
+ // Search suggestions functionality
+ function showSearchSuggestions() {
+ const suggestions = document.getElementById('searchSuggestions');
+ if (suggestions) {
+ suggestions.classList.remove('hidden');
+ }
+ }
+
+ function hideSearchSuggestions() {
+ setTimeout(() => {
+ const suggestions = document.getElementById('searchSuggestions');
+ if (suggestions) {
+ suggestions.classList.add('hidden');
+ }
+ }, 150);
+ }
+
+ function navigateToPage(url) {
+ window.location.href = url;
+ }
+
+ // Handle search key press for desktop search
+ function handleSearchKeyPress(event) {
+ if (event.key === 'Enter') {
+ performSearch();
+ }
+ }
+
+ // Mobile search functionality
+ function handleMobileSearchKeyPress(event) {
+ if (event.key === 'Enter') {
+ performMobileSearch();
+ }
+ }
+
+ function performMobileSearch() {
+ const mobileSearchInput = document.getElementById('mobileSearchInput');
+ if (mobileSearchInput) {
+ const query = mobileSearchInput.value.trim();
+ if (query) {
+ const mainSearchInput = document.getElementById('searchInput');
+ if (mainSearchInput) {
+ mainSearchInput.value = query;
+ performSearch();
+ }
+ } else {
+ showNotification('Please enter a search term', 'error');
+ }
+ }
+ }
+
+ // Enhanced search functionality
+ function performSearch() {
+ const searchInput = document.getElementById('searchInput');
+ if (!searchInput) return;
+
+ const searchTerm = searchInput.value.trim().toLowerCase();
+
+ if (!searchTerm) {
+ showNotification('Please enter a search term', 'error');
+ return;
+ }
+
+ // Navigation mappings
+ const navigationMappings = {
+ 'home': 'index.html',
+ 'homepage': 'index.html',
+ 'register': 'register.html',
+ 'signup': 'register.html',
+ 'sign up': 'register.html',
+ 'membership': 'membership.html',
+ 'plans': 'membership.html',
+ 'premium': 'membership.html',
+ 'pricing': 'membership.html',
+ 'contact': 'contact.html',
+ 'contact us': 'contact.html',
+ 'about': 'about.html',
+ 'about us': 'about.html',
+ 'faq': 'faq.html',
+ 'help': 'faq.html',
+ 'login': 'login.html',
+ 'signin': 'login.html',
+ 'sign in': 'login.html',
+ 'find': 'advanced-search.html',
+ 'search': 'advanced-search.html',
+ 'find match': 'advanced-search.html',
+ 'search match': 'advanced-search.html',
+ 'matches': 'matches.html',
+ 'messages': 'messages.html',
+ 'chat': 'messages.html',
+ 'dashboard': 'home.html',
+ 'profile': 'profile.html',
+ 'requests': 'requests.html',
+ 'active members': 'active-members.html',
+ 'members': 'active-members.html',
+ 'privacy': 'privacy-policy.html',
+ 'privacy policy': 'privacy-policy.html',
+ 'terms': 'terms.html',
+ 'terms and conditions': 'terms.html',
+ 'safety': 'safety-tips.html',
+ 'safety tips': 'safety-tips.html',
+ 'settings': 'settings.html'
+ };
+
+ // Check if search term matches any page
+ const targetPage = navigationMappings[searchTerm];
+ if (targetPage) {
+ window.location.href = targetPage;
+ return;
+ }
+
+ // Check for partial matches
+ for (const [key, value] of Object.entries(navigationMappings)) {
+ if (key.includes(searchTerm) || searchTerm.includes(key)) {
+ showNotification(`Redirecting to ${key}...`, 'info');
+ setTimeout(() => {
+ window.location.href = value;
+ }, 1000);
+ return;
+ }
+ }
+
+ // Redirect to search results
+ showNotification('Redirecting to search results...', 'info');
+ setTimeout(() => {
+ window.location.href = `search-results.html?q=${encodeURIComponent(searchTerm)}`;
+ }, 1000);
+ }
+
+ // Notification system
+ function showNotification(message, type = 'info') {
+ const notification = document.createElement('div');
+ notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+ type === 'success' ? 'bg-green-500' :
+ type === 'error' ? 'bg-red-500' :
+ 'bg-blue-500'
+ } text-white max-w-sm`;
+ notification.innerHTML = `
+ <div class="flex items-center">
+ <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'} mr-2"></i>
+ <span>${message}</span>
+ </div>
+ `;
+
+ document.body.appendChild(notification);
+
+ setTimeout(() => {
+ notification.remove();
+ }, 3000);
+ }
+
+ // FAQ accordion toggle handler
+ function toggleFAQ(index) {
+ const answer = document.getElementById(`answer-${index}`);
+ const icon = document.getElementById(`icon-${index}`);
+
+ if (!answer || !icon) {
+ return;
+ }
+
+ const isOpen = answer.classList.contains('active');
+
+ document.querySelectorAll('.faq-answer').forEach(section => {
+ section.classList.remove('active');
+ });
+
+ document.querySelectorAll('.faq-icon').forEach(indicator => {
+ indicator.classList.remove('rotate');
+ });
+
+ if (!isOpen) {
+ answer.classList.add('active');
+ icon.classList.add('rotate');
+ }
+ }
+ </script>
+ <script src="vevaha-ai-widget.js"></script>
+ <script src="premium-member-actions.js"></script>
+<script src="global-search.js"></script>
+<script src="language.js"></script>
+
+    <script src="/pwa-register.js"></script>
+    <script src="/pwa-install-banner.js"></script>
+</body>
+
+</html>

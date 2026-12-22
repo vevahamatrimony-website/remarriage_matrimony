@@ -1,0 +1,16 @@
+﻿{
+    "mode":  "gateway",
+    "branch":  "",
+    "gpay_number":  "9876543210",
+    "qr_url":  "/images/vevaha-logo.png",
+    "account_name":  "Remarriage Matrimony",
+    "upi_id":  "remarriage@okaxis",
+    "payee_name":  "Remarriage Matrimony",
+    "ifsc":  "",
+    "instructions":  "Scan QR or pay via UPI. Enter the 12-digit UTR number and upload your receipt screenshot below. Plan is activated within 2 hours of verification.",
+    "account_number":  "",
+    "telegram_recipients":  [
+
+                            ],
+    "bank_name":  ""
+}
