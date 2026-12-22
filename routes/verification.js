@@ -260,6 +260,12 @@ router.post('/verify', async (req, res) => {
                         if (isValidName(combined)) return combined;
                     }
 
+                    // 2b. Array split name (e.g. Surepass full_name_split: ["FIRST", "LAST"])
+                    if (Array.isArray(payload.full_name_split) && payload.full_name_split.length) {
+                        const joined = payload.full_name_split.filter(Boolean).join(' ').trim();
+                        if (isValidName(joined)) return joined;
+                    }
+
                     // 3. Check nested objects
                     const nestedKeys = ['passport_details', 'passport_info', 'name_details', 'result', 'details', 'user_details', 'summary'];
                     for (const nKey of nestedKeys) {
@@ -285,7 +291,22 @@ router.post('/verify', async (req, res) => {
                     return null;
                 };
 
-                const verifiedName = extractVerifiedName(data);
+                // Reject deactivated / invalid PAN even when API returns HTTP 200
+                if ((docType === 'pan_card' || docType === 'pan') && data.data.pan_status && data.data.pan_status !== 'E' && !/EXISTING\s+AND\s+VALID/i.test(data.data.pan_status_desc || '')) {
+                    return res.status(400).json({
+                        error: `PAN verification failed: ${data.data.pan_status_desc || data.data.pan_status}`,
+                        surepass_response: data
+                    });
+                }
+
+                let verifiedName = extractVerifiedName(data);
+
+                // Surepass PAN-adv returns status_code=200 + pan_status="E" ("EXISTING AND VALID")
+                // with full_name=null when Aadhaar is not seeded on the PAN.
+                if (!verifiedName && (docType === 'pan_card' || docType === 'pan') &&
+                    (data.data.pan_status === 'E' || /EXISTING\s+AND\s+VALID/i.test(data.data.pan_status_desc || ''))) {
+                    verifiedName = `Verified User (PAN ${data.data.pan_number || cleanDocNo})`;
+                }
 
                 if (!verifiedName) {
                     console.error('[Surepass] Verification returned success=true but all name/holder fields were null:', JSON.stringify(data));
