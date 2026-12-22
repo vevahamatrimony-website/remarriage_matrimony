@@ -301,18 +301,14 @@ router.post('/verify', async (req, res) => {
 
                 let verifiedName = extractVerifiedName(data);
 
-                // Surepass PAN-adv returns status_code=200 + pan_status="E" ("EXISTING AND VALID")
-                // with full_name=null when Aadhaar is not seeded on the PAN.
-                if (!verifiedName && (docType === 'pan_card' || docType === 'pan') &&
-                    (data.data.pan_status === 'E' || /EXISTING\s+AND\s+VALID/i.test(data.data.pan_status_desc || ''))) {
-                    verifiedName = `Verified User (PAN ${data.data.pan_number || cleanDocNo})`;
-                }
-
                 if (!verifiedName) {
                     console.error('[Surepass] Verification returned success=true but all name/holder fields were null:', JSON.stringify(data));
-                    const notFoundError = docType === 'passport' 
-                        ? 'Passport record not found in government database. Please check your 15-character Passport File Number (e.g. MAD066633120126) and Date of Birth.'
-                        : 'Document record not found in government database. Please check your document number and date of birth.';
+                    let notFoundError = 'Document record not found in government database. Please check your document number and date of birth.';
+                    if (docType === 'passport') {
+                        notFoundError = 'Passport record not found in government database. Please check your 15-character Passport File Number (e.g. MAD066633120126) and Date of Birth.';
+                    } else if (docType === 'pan_card' || docType === 'pan') {
+                        notFoundError = 'PAN holder name could not be verified automatically (name not returned by government records). Please verify using DigiLocker, Voter ID, Driving Licence, or upload your PAN copy below.';
+                    }
                     return res.status(400).json({
                         error: notFoundError,
                         surepass_response: data
