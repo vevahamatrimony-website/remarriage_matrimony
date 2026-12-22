@@ -193,10 +193,9 @@ router.post('/verify', async (req, res) => {
                 break;
             case 'pan_card':
             case 'pan':
-                // Surepass PAN Advanced verification — no DOB required
-                endpoint = '/api/v1/pan/pan-adv';
-                payload = { id_number: docNumber.toUpperCase() };
-                break;
+                return res.status(400).json({
+                    error: 'PAN Card verification is temporarily disabled. Please verify using DigiLocker, Voter ID, Driving Licence, or Passport.'
+                });
             case 'aadhaar':
             case 'aadhar':
                 endpoint = '/api/v1/aadhaar-v2/generate-otp';
