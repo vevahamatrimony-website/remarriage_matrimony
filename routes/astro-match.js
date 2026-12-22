@@ -25,6 +25,17 @@ try {
 } catch (_) {
     // Mocked for test environments
 }
+let detectSchemaColumns = async () => ({ hasSiteKey: false });
+let applySiteFilter = (q) => q;
+let applyMediaPrivacyForViewer = (p) => p;
+let siteConfig = { siteKey: 'remarriage' };
+try {
+    const iso = require('../lib/site-isolation');
+    detectSchemaColumns = iso.detectSchemaColumns;
+    applySiteFilter = iso.applySiteFilter;
+    applyMediaPrivacyForViewer = iso.applyMediaPrivacyForViewer;
+    siteConfig = require('../config/site');
+} catch (_) {}
 
 // ══════════════════════════════════════════════════════════════════════
 // RULESET VERSION — bump when any lookup table changes
@@ -336,11 +347,11 @@ function evalVedha(brideIdx, groomIdx) {
 // MASTER MATCH CALCULATOR
 // ══════════════════════════════════════════════════════════════════════
 function calculateTenPorutham(bride, groom) {
-    // Resolve Nakshatra objects
-    const brideNak = NAKSHATRAS.find(n => normalize(n.name) === normalize(bride.star) || normalize(n.code) === normalize(bride.star));
-    const groomNak = NAKSHATRAS.find(n => normalize(n.name) === normalize(groom.star) || normalize(n.code) === normalize(groom.star));
-    const brideRasi = RASIS.find(r => normalize(r.name) === normalize(bride.rasi) || normalize(r.code) === normalize(bride.rasi));
-    const groomRasi = RASIS.find(r => normalize(r.name) === normalize(groom.rasi) || normalize(r.code) === normalize(groom.rasi));
+    // Resolve Nakshatra & Rasi objects across English, Tamil, and form values
+    const brideNak = resolveNakshatra(bride.star);
+    const groomNak = resolveNakshatra(groom.star);
+    const brideRasi = resolveRasi(bride.rasi);
+    const groomRasi = resolveRasi(groom.rasi);
 
     const brideIdx = brideNak ? brideNak.id : null;
     const groomIdx = groomNak ? groomNak.id : null;
@@ -395,6 +406,82 @@ function normalize(s) {
     return s.toString().toLowerCase().replace(/[\s_\-().]/g, '').trim();
 }
 
+function stripParensNorm(s) {
+    if (!s) return '';
+    return normalize(s.toString().replace(/\([^)]*\)/g, ''));
+}
+
+const RASI_ALIAS_TO_CODE = {
+    mesha: 'MESHA', mesham: 'MESHA', aries: 'MESHA',
+    rishabha: 'RISHABHA', rishabam: 'RISHABHA', rishaba: 'RISHABHA', rishab: 'RISHABHA', taurus: 'RISHABHA',
+    mithuna: 'MITHUNA', mithunam: 'MITHUNA', midhunam: 'MITHUNA', gemini: 'MITHUNA',
+    kataka: 'KATAKA', katakam: 'KATAKA', kadagam: 'KATAKA', karkata: 'KATAKA', cancer: 'KATAKA',
+    simha: 'SIMHA', simmam: 'SIMHA', simham: 'SIMHA', leo: 'SIMHA',
+    kanya: 'KANYA', kanni: 'KANYA', virgo: 'KANYA',
+    tula: 'TULA', thulam: 'TULA', tulam: 'TULA', libra: 'TULA',
+    vrischika: 'VRISCHIKA', vrishchika: 'VRISCHIKA', viruchigam: 'VRISCHIKA', scorpio: 'VRISCHIKA',
+    dhanus: 'DHANUS', dhanu: 'DHANUS', dhanusu: 'DHANUS', sagittarius: 'DHANUS',
+    makara: 'MAKARA', makaram: 'MAKARA', magaram: 'MAKARA', capricorn: 'MAKARA',
+    kumbha: 'KUMBHA', kumbam: 'KUMBHA', kumbham: 'KUMBHA', aquarius: 'KUMBHA',
+    meena: 'MEENA', meenam: 'MEENA', pisces: 'MEENA'
+};
+
+const STAR_ALIAS_TO_CODE = {
+    ashwini: 'ASHWINI', aswini: 'ASHWINI',
+    bharani: 'BHARANI', barani: 'BHARANI',
+    krittika: 'KRITTIKA', karthigai: 'KRITTIKA', krithika: 'KRITTIKA',
+    rohini: 'ROHINI',
+    mrigashira: 'MRIGASHIRA', mrigashirsha: 'MRIGASHIRA', mirugasirisham: 'MRIGASHIRA', mrigasirisa: 'MRIGASHIRA',
+    ardra: 'ARDRA', thiruvadirai: 'ARDRA', tiruvadirai: 'ARDRA',
+    punarvasu: 'PUNARVASU', punarpoosam: 'PUNARVASU',
+    pushya: 'PUSHYA', poosam: 'PUSHYA',
+    ashlesha: 'ASHLESHA', ayilyam: 'ASHLESHA', aayilyam: 'ASHLESHA',
+    magha: 'MAGHA', magam: 'MAGHA', makha: 'MAGHA',
+    purvaphalguni: 'PURVA_PHALGUNI', pooram: 'PURVA_PHALGUNI',
+    uttaraphalguni: 'UTTARA_PHALGUNI', uthiram: 'UTTARA_PHALGUNI', uttaram: 'UTTARA_PHALGUNI',
+    hasta: 'HASTA', hastham: 'HASTA',
+    chitra: 'CHITRA', chithirai: 'CHITRA', chithra: 'CHITRA',
+    swati: 'SWATI', swathi: 'SWATI',
+    vishakha: 'VISHAKHA', visakam: 'VISHAKHA', vishaka: 'VISHAKHA',
+    anuradha: 'ANURADHA', anusham: 'ANURADHA',
+    jyeshtha: 'JYESHTHA', kettai: 'JYESHTHA', jyeshta: 'JYESHTHA',
+    mula: 'MULA', moola: 'MULA', moolam: 'MULA',
+    purvaashadha: 'PURVA_ASHADHA', purvashadha: 'PURVA_ASHADHA', pooradam: 'PURVA_ASHADHA',
+    uttaraashadha: 'UTTARA_ASHADHA', uttarashadha: 'UTTARA_ASHADHA', uthiradam: 'UTTARA_ASHADHA', uttaradam: 'UTTARA_ASHADHA',
+    shravana: 'SHRAVANA', thiruvonam: 'SHRAVANA', tiruvonam: 'SHRAVANA', sravana: 'SHRAVANA',
+    dhanishta: 'DHANISHTA', avittam: 'DHANISHTA', dhanishtha: 'DHANISHTA',
+    shatabhisha: 'SHATABHISHA', sathayam: 'SHATABHISHA', satayam: 'SHATABHISHA', shatabhishak: 'SHATABHISHA',
+    purvabhadrapada: 'PURVA_BHADRAPADA', poorattathi: 'PURVA_BHADRAPADA', purattadhi: 'PURVA_BHADRAPADA',
+    uttarabhadrapada: 'UTTARA_BHADRAPADA', uthirattathi: 'UTTARA_BHADRAPADA', uttarattadhi: 'UTTARA_BHADRAPADA',
+    revati: 'REVATI', revathi: 'REVATI'
+};
+
+function resolveRasi(input) {
+    if (!input) return null;
+    const full = normalize(input);
+    const bare = stripParensNorm(input);
+    const aliasCode = RASI_ALIAS_TO_CODE[full] || RASI_ALIAS_TO_CODE[bare];
+    if (aliasCode) return RASIS.find(r => r.code === aliasCode) || null;
+    return RASIS.find(r => {
+        const rn = normalize(r.name);
+        const rc = normalize(r.code);
+        return rn === full || rc === full || rn === bare || rc === bare || full.startsWith(rc) || rn.includes(bare);
+    }) || null;
+}
+
+function resolveNakshatra(input) {
+    if (!input) return null;
+    const full = normalize(input);
+    const bare = stripParensNorm(input);
+    const aliasCode = STAR_ALIAS_TO_CODE[full] || STAR_ALIAS_TO_CODE[bare];
+    if (aliasCode) return NAKSHATRAS.find(n => n.code === aliasCode) || null;
+    return NAKSHATRAS.find(n => {
+        const nn = normalize(n.name);
+        const nc = normalize(n.code);
+        return nn === full || nc === full || nn === bare || nc === bare || full.startsWith(nn);
+    }) || null;
+}
+
 // ══════════════════════════════════════════════════════════════════════
 // 108 PADA TO RASI MAPPING & VALIDATION
 // ══════════════════════════════════════════════════════════════════════
@@ -434,8 +521,8 @@ function getExpectedRasiForPada(nakshatraId, pada) {
 }
 
 function validateRasiNakshatraPada(rasiInput, starInput, padaInput) {
-    const nak = NAKSHATRAS.find(n => normalize(n.name) === normalize(starInput) || normalize(n.code) === normalize(starInput));
-    const rasi = RASIS.find(r => normalize(r.name) === normalize(rasiInput) || normalize(r.code) === normalize(rasiInput));
+    const nak = resolveNakshatra(starInput);
+    const rasi = resolveRasi(rasiInput);
 
     if (!nak) {
         return { valid: false, error: `Invalid nakshatra: '${starInput}' is not recognized.` };
@@ -507,6 +594,9 @@ function extractAstroData(profile) {
         city: profile.city,
         state: profile.state,
         profile_picture_url: profile.profile_picture_url,
+        hide_photo: profile.hide_photo || false,
+        is_verified: profile.is_verified,
+        profile_status: profile.profile_status,
         plan_name: profile.plan_name,
         education: profile.education,
         job_roles: profile.job_roles,
@@ -531,12 +621,8 @@ router.get('/my-data', requireAuth, async (req, res) => {
         if (error) throw error;
 
         const hasAstroData = !!(profile.rasi && profile.star);
-        const resolvedNak = profile.star
-            ? NAKSHATRAS.find(n => normalize(n.name) === normalize(profile.star) || normalize(n.code) === normalize(profile.star))
-            : null;
-        const resolvedRasi = profile.rasi
-            ? RASIS.find(r => normalize(r.name) === normalize(profile.rasi) || normalize(r.code) === normalize(profile.rasi))
-            : null;
+        const resolvedNak = resolveNakshatra(profile.star);
+        const resolvedRasi = resolveRasi(profile.rasi);
 
         res.json({
             profile: {
@@ -582,15 +668,16 @@ router.get('/candidates', requireAuth, async (req, res) => {
         }
 
         // Query profiles with rasi AND star fields populated
-        let query = supabaseAdmin
+        const schema = await detectSchemaColumns(supabaseAdmin);
+        let query = applySiteFilter(supabaseAdmin
             .from('profiles')
             .select(`id, member_id, full_name, gender, rasi, star,
                      date_of_birth, city, state, profile_picture_url,
-                     plan_name, education, job_roles, caste, is_managed, is_blocked, hide_photo`)
+                     plan_name, education, job_roles, caste, is_managed, is_blocked, hide_photo, is_verified, profile_status`)
             .eq('is_blocked', false)
             .neq('id', req.userId)
             .not('rasi', 'is', null)
-            .not('star', 'is', null);
+            .not('star', 'is', null), schema.hasSiteKey, siteConfig.siteKey, 'profiles');
 
         if (targetGender) {
             query = query.ilike('gender', `${targetGender}%`);
@@ -603,12 +690,12 @@ router.get('/candidates', requireAuth, async (req, res) => {
         if (error) throw error;
 
         // Also get offline members with rasi+star
-        let offlineQuery = supabaseAdmin
+        let offlineQuery = applySiteFilter(supabaseAdmin
             .from('offline_members')
             .select('*')
             .eq('status', 'active')
             .not('rasi', 'is', null)
-            .not('star', 'is', null);
+            .not('star', 'is', null), schema.hasSiteKey, siteConfig.siteKey, 'offline_members');
 
         if (targetGender) {
             offlineQuery = offlineQuery.ilike('gender', `${targetGender}%`);
@@ -689,12 +776,14 @@ router.get('/candidates', requireAuth, async (req, res) => {
         });
 
         // Apply client-requested filters
-        let filtered = enriched;
+        let filtered = enriched.map(item => applyMediaPrivacyForViewer(item, req.userId));
         if (rasi_filter) {
-            filtered = filtered.filter(p => normalize(p.rasi) === normalize(rasi_filter));
+            const rf = normalize(rasi_filter);
+            filtered = filtered.filter(p => normalize(p.rasi).includes(rf));
         }
         if (star_filter) {
-            filtered = filtered.filter(p => normalize(p.star) === normalize(star_filter));
+            const sf = normalize(star_filter);
+            filtered = filtered.filter(p => normalize(p.star).includes(sf));
         }
         if (min_score !== undefined && min_score !== '') {
             const minS = parseFloat(min_score);
@@ -711,7 +800,7 @@ router.get('/candidates', requireAuth, async (req, res) => {
         res.json({
             myAstroData: { rasi: myRasi, star: myStar, hasData: !!(myRasi && myStar) },
             candidates: filtered,
-            total: filtered.total,
+            total: filtered.length,
             ruleset: RULESET_VERSION
         });
     } catch (err) {

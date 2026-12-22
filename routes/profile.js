@@ -4,7 +4,7 @@ const { requireAuth } = require('../middleware/auth');
 const { requireDivorceFinalized, validateRemarriagePayload } = require('../middleware/remarriageGuard');
 const limits = require('../middleware/limits');
 const siteConfig = require('../config/site');
-const { detectSchemaColumns, applySiteFilter, isOngoingDivorceRestricted, sanitizeProfilePayloadForSchema } = require('../lib/site-isolation');
+const { detectSchemaColumns, applySiteFilter, isOngoingDivorceRestricted, sanitizeProfilePayloadForSchema, getUserPrivacyMetadata, syncUserPrivacyMetadata, applyMediaPrivacyForViewer } = require('../lib/site-isolation');
 
 // Timeout constants
 const TIMEOUT_MS = {
@@ -47,7 +47,7 @@ router.get('/browse-uploaded', requireAuth, async (req, res) => {
                 id, member_id, full_name, gender,
                 date_of_birth, city, state,
                 education, job_roles, caste, marital_status,
-                plan_name, profile_picture_url, about_myself, last_seen, hide_photo
+                plan_name, profile_picture_url, about_myself, last_seen, hide_photo, is_verified, profile_status
             `)
             .eq('is_blocked', false)
             .eq('is_managed', true)
@@ -107,12 +107,12 @@ router.get('/browse-uploaded', requireAuth, async (req, res) => {
             if (p.date_of_birth) {
                 age = Math.floor((Date.now() - new Date(p.date_of_birth)) / (365.25 * 24 * 3600 * 1000));
             }
-            return {
+            return applyMediaPrivacyForViewer({
                 ...p,
                 age,
                 phone: p.mobile_number,
                 whatsapp: p.mobile_number
-            };
+            }, req.userId);
         });
 
         // Combine both offline_members and is_managed profiles
@@ -140,7 +140,7 @@ router.get('/public', async (req, res) => {
                     id, member_id, full_name, gender,
                     date_of_birth, city, state,
                     education, job_roles, caste, marital_status,
-                    plan_name, profile_picture_url, about_myself, last_seen, hide_photo
+                    plan_name, profile_picture_url, about_myself, last_seen, hide_photo, is_verified, profile_status
                 `)
                 .eq('is_blocked', false)
                 .not('full_name', 'is', null)
@@ -160,7 +160,7 @@ router.get('/public', async (req, res) => {
             if (p.date_of_birth) {
                 age = Math.floor((Date.now() - new Date(p.date_of_birth)) / (365.25 * 24 * 3600 * 1000));
             }
-            return {
+            return applyMediaPrivacyForViewer({
                 id: p.id,
                 member_id: p.member_id,
                 full_name: p.full_name || 'Member',
@@ -175,8 +175,10 @@ router.get('/public', async (req, res) => {
                 profile_picture_url: p.profile_picture_url,
                 about_myself: p.about_myself,
                 is_online: p.last_seen ? (Date.now() - new Date(p.last_seen).getTime() < 5 * 60 * 1000) : false,
-                hide_photo: p.hide_photo || false
-            };
+                hide_photo: p.hide_photo || false,
+                is_verified: p.is_verified,
+                profile_status: p.profile_status
+            }, null);
         });
 
         // 2. If count is small, fetch active offline_members as well
@@ -399,6 +401,33 @@ router.put('/me', requireAuth, async (req, res) => {
         if (updates.hide_photo === '') updates.hide_photo = null;
         if (updates.hide_horoscope === '') updates.hide_horoscope = null;
 
+        // Track user's explicit media-hide choice separately from admin verification lock
+        if ((updates.hide_photo !== undefined && updates.hide_photo !== null) ||
+            (updates.hide_horoscope !== undefined && updates.hide_horoscope !== null)) {
+            const [meta, { data: curProf }] = await Promise.all([
+                getUserPrivacyMetadata(supabaseAdmin, req.userId),
+                supabaseAdmin.from('profiles').select('profile_status, is_verified').eq('id', req.userId).maybeSingle()
+            ]);
+            const patchMeta = {};
+            if (typeof updates.hide_photo === 'boolean') {
+                patchMeta.user_hide_photo = updates.hide_photo;
+                const photoApproved = meta.photo_verified === true || (curProf?.profile_status === 'verified' && curProf?.is_verified === true);
+                if (updates.hide_photo === false && !photoApproved) {
+                    updates.hide_photo = true;
+                }
+            }
+            if (typeof updates.hide_horoscope === 'boolean') {
+                patchMeta.user_hide_horoscope = updates.hide_horoscope;
+                const horoApproved = meta.horoscope_verified === true || (curProf?.profile_status === 'verified' && curProf?.is_verified === true);
+                if (updates.hide_horoscope === false && !horoApproved) {
+                    updates.hide_horoscope = true;
+                }
+            }
+            if (Object.keys(patchMeta).length > 0) {
+                await syncUserPrivacyMetadata(supabaseAdmin, req.userId, patchMeta);
+            }
+        }
+
         const { data, error } = await withTimeout(
             supabaseAdmin.from('profiles').update(updates).eq('id', req.userId).select().single(),
             TIMEOUT_MS.QUERY,
@@ -438,7 +467,7 @@ router.get('/matches', requireAuth, async (req, res) => {
         const profiles = (data || []).map(p => {
             let age = null;
             if (p.date_of_birth) age = Math.floor((Date.now() - new Date(p.date_of_birth)) / (365.25 * 24 * 3600 * 1000));
-            return { ...p, age };
+            return applyMediaPrivacyForViewer({ ...p, age }, req.userId);
         });
 
         res.json({ profiles, total: profiles.length });
@@ -780,6 +809,8 @@ router.get('/:member_id', requireAuth, async (req, res) => {
         if (req.userId !== finalProfile.id && !finalProfile.id.toString().startsWith('offline_')) {
             supabaseAdmin.from('profile_views').insert({ viewer_id: req.userId, viewed_id: finalProfile.id }).then(()=>{});
         }
+
+        finalProfile = applyMediaPrivacyForViewer(finalProfile, req.userId);
 
         res.json({ 
             profile: finalProfile,

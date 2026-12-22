@@ -3,6 +3,7 @@ const { supabaseAdmin } = require('../lib/supabase');
 const { requireAuth } = require('../middleware/auth');
 const { requireDivorceFinalized } = require('../middleware/remarriageGuard');
 const limits = require('../middleware/limits');
+const { applyMediaPrivacyForViewer } = require('../lib/site-isolation');
 
 
 // Timeout constants
@@ -122,8 +123,8 @@ router.get('/', requireAuth, async (req, res) => {
                 .from('match_requests')
                 .select(`
                     id, updated_at, sender_id, receiver_id,
-                    sender:profiles!match_requests_sender_id_fkey(member_id, full_name, profile_picture_url, is_managed, hide_photo),
-                    receiver:profiles!match_requests_receiver_id_fkey(member_id, full_name, profile_picture_url, is_managed, hide_photo)
+                    sender:profiles!match_requests_sender_id_fkey(id, member_id, full_name, profile_picture_url, is_managed, hide_photo, is_verified, profile_status),
+                    receiver:profiles!match_requests_receiver_id_fkey(id, member_id, full_name, profile_picture_url, is_managed, hide_photo, is_verified, profile_status)
                 `)
                 .eq('status', 'accepted')
                 .or(`sender_id.eq.${req.userId},receiver_id.eq.${req.userId}`),
@@ -140,8 +141,8 @@ router.get('/', requireAuth, async (req, res) => {
                 .select(`
                     id, content, is_read, created_at,
                     sender_id, receiver_id,
-                    sender:profiles!messages_sender_id_fkey(member_id, full_name, profile_picture_url, is_managed, hide_photo),
-                    receiver:profiles!messages_receiver_id_fkey(member_id, full_name, profile_picture_url, is_managed, hide_photo)
+                    sender:profiles!messages_sender_id_fkey(id, member_id, full_name, profile_picture_url, is_managed, hide_photo, is_verified, profile_status),
+                    receiver:profiles!messages_receiver_id_fkey(id, member_id, full_name, profile_picture_url, is_managed, hide_photo, is_verified, profile_status)
                 `)
                 .or(`sender_id.eq.${req.userId},receiver_id.eq.${req.userId}`)
                 .order('created_at', { ascending: false }),
@@ -162,11 +163,12 @@ router.get('/', requireAuth, async (req, res) => {
             // Skip managed profiles from inbox
             if (other?.is_managed) return;
 
+            const safeOther = other ? applyMediaPrivacyForViewer(other, req.userId) : null;
             conversations[otherId] = {
-                member_id: other?.member_id,
-                name: other?.full_name,
-                photo: other?.profile_picture_url,
-                hide_photo: other?.hide_photo || false,
+                member_id: safeOther?.member_id,
+                name: safeOther?.full_name,
+                photo: safeOther?.profile_picture_url,
+                hide_photo: safeOther?.hide_photo || false,
                 last_message: 'Start a conversation',
                 last_time: req2.updated_at,
                 unread: 0
@@ -184,11 +186,12 @@ router.get('/', requireAuth, async (req, res) => {
 
             if (!conversations[otherId]) {
                 // Failsafe in case a message exists without an accepted request
+                const safeOther = other ? applyMediaPrivacyForViewer(other, req.userId) : null;
                 conversations[otherId] = {
-                    member_id: other?.member_id,
-                    name: other?.full_name,
-                    photo: other?.profile_picture_url,
-                    hide_photo: other?.hide_photo || false,
+                    member_id: safeOther?.member_id,
+                    name: safeOther?.full_name,
+                    photo: safeOther?.profile_picture_url,
+                    hide_photo: safeOther?.hide_photo || false,
                     last_message: msg.content,
                     last_time: msg.created_at,
                     unread: 0
@@ -228,7 +231,7 @@ router.get('/:member_id', requireAuth, async (req, res) => {
         const { data: other } = await withTimeout(
             supabaseAdmin
                 .from('profiles')
-                .select('id, full_name, profile_picture_url, plan_name, last_seen, is_manually_online, is_managed, hide_photo')
+                .select('id, full_name, profile_picture_url, plan_name, last_seen, is_manually_online, is_managed, hide_photo, is_verified, profile_status')
                 .eq('member_id', member_id)
                 .single(),
             TIMEOUT_MS.QUERY,
@@ -261,22 +264,23 @@ router.get('/:member_id', requireAuth, async (req, res) => {
             'markMessagesRead'
         );
 
+        const safeOther = applyMediaPrivacyForViewer(other, req.userId);
         res.json({
             messages: data || [],
             recipient: {
                 member_id,
-                full_name: other.full_name,
-                profile_picture_url: other.profile_picture_url,
-                plan_name: other.plan_name,
-                last_seen: other.last_seen,
-                is_manually_online: other.is_manually_online,
-                is_managed: other.is_managed,
-                hide_photo: other.hide_photo || false
+                full_name: safeOther.full_name,
+                profile_picture_url: safeOther.profile_picture_url,
+                plan_name: safeOther.plan_name,
+                last_seen: safeOther.last_seen,
+                is_manually_online: safeOther.is_manually_online,
+                is_managed: safeOther.is_managed,
+                hide_photo: safeOther.hide_photo || false
             },
             other_user: {
                 member_id,
-                name: other.full_name,
-                photo: other.profile_picture_url
+                name: safeOther.full_name,
+                photo: safeOther.profile_picture_url
             }
         });
     } catch (err) {

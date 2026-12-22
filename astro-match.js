@@ -191,22 +191,37 @@
         document.getElementById('astroFilterStar')?.addEventListener('change', () => {});
     }
 
+    async function astroFetchJson(url, opts = {}) {
+        if (window.VM && typeof window.VM.api === 'function') {
+            return window.VM.api(opts.method || 'GET', url, opts.body ? JSON.parse(opts.body) : undefined);
+        }
+        const token = (window.VMAuth?.token && window.VMAuth.token()) || localStorage.getItem('vm_token') || '';
+        const headers = { ...(opts.headers || {}) };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(url, { ...opts, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        return data;
+    }
+
     // ── Load Data ─────────────────────────────────────────────────
     async function loadAstroMatchData() {
+        const loading = document.getElementById('astroLoadingState');
+        const textEl = document.getElementById('astroMyDataText');
         try {
-            const token = localStorage.getItem('vm_token');
-            if (!token) return;
+            const token = (window.VMAuth?.token && window.VMAuth.token()) || localStorage.getItem('vm_token') || '';
+            const isLogged = window.VMAuth?.isLoggedIn ? window.VMAuth.isLoggedIn() : !!token;
+            if (!isLogged && !token) {
+                if (textEl) textEl.innerHTML = `<span class="text-red-500">Please <a href="login.html" class="underline font-semibold">log in</a> to view your Rasi & Nakshatra matches.</span>`;
+                if (loading) loading.innerHTML = `<div class="text-center p-8"><p class="font-bold text-gray-700 mb-3">Sign in required for Astro Match</p><a href="login.html" class="bg-pink-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold inline-block">Go to Login</a></div>`;
+                return;
+            }
 
-            const headers = { Authorization: `Bearer ${token}` };
-
-            // Fetch my astro data and candidates in parallel
-            const [myRes, candidatesRes] = await Promise.all([
-                fetch('/api/astro-match/my-data', { headers }),
-                fetch('/api/astro-match/candidates', { headers })
+            // Fetch my astro data and candidates in parallel (with automatic JWT refresh via VM.api)
+            const [myData, candidatesData] = await Promise.all([
+                astroFetchJson('/api/astro-match/my-data'),
+                astroFetchJson('/api/astro-match/candidates')
             ]);
-
-            const myData = await myRes.json();
-            const candidatesData = await candidatesRes.json();
 
             myAstroData = myData;
 
@@ -214,7 +229,6 @@
             updateMyAstroBanner(myData);
 
             // Hide loading
-            const loading = document.getElementById('astroLoadingState');
             if (loading) loading.classList.add('hidden');
 
             if (!myData.hasAstroData) {
@@ -298,7 +312,8 @@
             ? (am.score >= 70 ? 'text-green-600' : am.score >= 40 ? 'text-yellow-600' : 'text-red-500')
             : 'text-gray-400';
 
-        const imgSrc = candidate.profile_picture_url || '/images/placeholder-profile.svg';
+        const isCardPhotoHidden = candidate.hide_photo === true || !candidate.profile_picture_url;
+        const imgSrc = isCardPhotoHidden ? '/images/placeholder-profile.svg' : candidate.profile_picture_url;
         const age = candidate.age ? `${candidate.age} yrs` : '';
         const location = [candidate.city, candidate.state].filter(Boolean).join(', ');
         const details = [age, candidate.caste, candidate.education, location].filter(Boolean).join(' · ') || 'Details hidden';
@@ -397,10 +412,9 @@
         const candidate = allCandidates.find(c => c.member_id == memberId);
         if (!candidate) return;
 
-        // If we have cached result, use it. Otherwise, recalculate.
+        // Calculate live detailed breakdown
         let matchResult = null;
-        const token = localStorage.getItem('vm_token');
-        if (!token) return;
+        if (!myAstroData?.profile) return;
 
         // Determine bride/groom orientation based on current user gender
         const myGender = (myAstroData?.profile?.gender || '').toLowerCase();
@@ -414,12 +428,11 @@
         const groomName  = isBride ? candidate.full_name : myAstroData.profile.full_name;
 
         try {
-            const res = await fetch('/api/astro-match/calculate', {
+            matchResult = await astroFetchJson('/api/astro-match/calculate', {
                 method: 'POST',
-                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ bride_rasi: brideRasi, bride_star: brideStar, groom_rasi: groomRasi, groom_star: groomStar })
             });
-            matchResult = await res.json();
         } catch (err) {
             console.error('[AstroMatch] Calculate error:', err);
         }
@@ -470,14 +483,16 @@
             </div>`;
         }
 
-        const imgSrc = candidate.profile_picture_url || '/images/placeholder-profile.svg';
+        const isPhotoHidden = candidate.hide_photo === true || !candidate.profile_picture_url;
+        const imgSrc = isPhotoHidden ? '/images/placeholder-profile.svg' : candidate.profile_picture_url;
 
         const modal = document.createElement('div');
         modal.id = 'astroDetailModal';
-        modal.className = 'fixed inset-0 z-[200] flex items-center justify-center p-4';
+        modal.className = 'fixed inset-0 flex justify-center p-4 overflow-y-auto';
+        modal.style.cssText = 'z-index:9999;align-items:flex-start;-webkit-overflow-scrolling:touch;';
         modal.innerHTML = `
-        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeAstroDetailModal()"></div>
-        <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;">
+        <div class="fixed inset-0" style="background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);" onclick="closeAstroDetailModal()"></div>
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col" style="max-height:calc(100vh - 32px);margin:auto;z-index:1;">
             <!-- Header -->
             <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-6 text-white flex-shrink-0">
                 <div class="flex items-center justify-between mb-4">
@@ -566,8 +581,8 @@
 
         let filtered = [...allCandidates];
 
-        if (rasi) filtered = filtered.filter(c => c.rasi && c.rasi.toLowerCase() === rasi.toLowerCase());
-        if (star) filtered = filtered.filter(c => c.star && c.star.toLowerCase() === star.toLowerCase());
+        if (rasi) filtered = filtered.filter(c => c.rasi && c.rasi.toLowerCase().includes(rasi.toLowerCase()));
+        if (star) filtered = filtered.filter(c => c.star && c.star.toLowerCase().includes(star.toLowerCase()));
         if (minScore > 0) filtered = filtered.filter(c => c.astro_match && c.astro_match.score !== null && c.astro_match.score >= minScore);
         if (cls) filtered = filtered.filter(c => c.astro_match && c.astro_match.classification === cls);
 
