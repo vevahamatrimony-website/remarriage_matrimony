@@ -48,8 +48,8 @@
         const email = u?.email_address || u?.email || '';
 
         return `
-        <div id="vmManualPayModal" class="fixed inset-0 z-[300] flex items-center justify-center p-3 sm:p-4 overflow-y-auto" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(6px)">
-            <div class="relative bg-white rounded-3xl shadow-2xl max-w-xl w-full mx-auto my-6 p-6 sm:p-8 flex flex-col max-h-[92vh] overflow-y-auto animate-in" style="font-family:'Poppins',sans-serif">
+        <div id="vmManualPayModal" class="fixed inset-0 flex justify-center p-3 sm:p-4 overflow-y-auto" style="z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:flex-start;-webkit-overflow-scrolling:touch">
+            <div class="relative bg-white rounded-3xl shadow-2xl w-full p-5 sm:p-8 flex flex-col animate-in" style="font-family:'Poppins',sans-serif;max-width:36rem;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;margin:auto">
                 
                 <!-- Header -->
                 <div class="flex items-center justify-between pb-4 border-b border-gray-100">

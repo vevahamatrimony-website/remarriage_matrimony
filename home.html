@@ -628,9 +628,9 @@
             </main>
         </div>
     </div><!-- Plan Action Modal -->
-    <div id="planActionModal" class="hidden fixed inset-0 z-[120] items-center justify-center p-4">
+    <div id="planActionModal" class="hidden fixed inset-0 items-center justify-center p-4 overflow-y-auto" style="z-index:9999">
         <div class="absolute inset-0 modal-backdrop" onclick="closePlanModal()"></div>
-        <div class="relative bg-white rounded-[2.5rem] shadow-2xl max-w-lg w-full p-8 modal-animate">
+        <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8 modal-animate" style="max-height:calc(100vh - 32px);overflow-y:auto;margin:auto">
             <div class="flex items-start justify-between mb-6">
                 <div>
                     <p class="text-sm uppercase tracking-wide text-pink-500 font-semibold mb-1">Membership Upgrade</p>
@@ -653,10 +653,10 @@
                         class="fas fa-lock text-sm"></i><span>Pay Now with Razorpay</span></button></div>
         </div>
     </div><!-- Full Profile Modal -->
-    <div id="profileModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4">
+    <div id="profileModal" class="fixed inset-0 hidden items-center justify-center p-4 overflow-y-auto" style="z-index:9999">
         <div class="absolute inset-0 modal-backdrop" onclick="closeProfileModal()"></div>
-        <div class="relative w-full max-w-4xl bg-white rounded-[2.5rem] shadow-2xl overflow-hidden modal-animate  flex flex-col"
-            style="max-height: 85vh;">
+        <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden modal-animate flex flex-col"
+            style="max-height:calc(100vh - 32px);margin:auto;">
             <div
                 class="bg-gradient-to-br from-pink-500 to-purple-600 p-6 text-white flex justify-between items-center shrink-0">
                 <h2 class="text-2xl font-bold">Full Profile Details</h2><button onclick="closeProfileModal()"
@@ -668,9 +668,9 @@
             </div>
         </div>
     </div><!-- Profile Completion Modal -->
-    <div id="completionModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div id="completionModal" class="fixed inset-0 hidden items-center justify-center p-4 overflow-y-auto" style="z-index:9999">
         <div class="absolute inset-0 modal-backdrop" onclick="closeCompletionModal()"></div>
-        <div class="relative w-full max-w-lg bg-white rounded-[2.5rem] shadow-2xl overflow-hidden modal-animate">
+        <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden modal-animate" style="max-height:calc(100vh - 32px);overflow-y:auto;margin:auto">
             <div class="bg-gradient-to-br from-pink-500 to-pink-600 p-8 text-white relative"><button
                     onclick="closeCompletionModal()"
                     class="absolute top-6 right-6 text-white opacity-60 hover:opacity-100 transition"><i
@@ -713,10 +713,10 @@
         </div>
     </div>
     <!-- -- Membership Details Modal ---------------------------------- -->
-    <div id="membershipModal" class="hidden fixed inset-0 z-[130] items-center justify-center p-4"
-        style="background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)">
+    <div id="membershipModal" class="hidden fixed inset-0 items-center justify-center p-4 overflow-y-auto"
+        style="z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)">
         <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden"
-            style="max-height: 85vh;">
+            style="max-height:calc(100vh - 32px);margin:auto;">
             <div class="bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 p-5 text-white relative shrink-0">
                 <button onclick="closeMembershipDetails()"
                     class="absolute top-5 right-5 text-white/70 hover:text-white transition"><i
@@ -749,10 +749,10 @@
     </div>
 
     <!-- Plan Features Modal -->
-    <div id="planFeaturesModal" class="hidden fixed inset-0 z-[140] items-center justify-center p-4"
-        style="background:rgba(0,0,0,0.65);backdrop-filter:blur(5px)">
+    <div id="planFeaturesModal" class="hidden fixed inset-0 items-center justify-center p-4 overflow-y-auto"
+        style="z-index:9999;background:rgba(0,0,0,0.65);backdrop-filter:blur(5px)">
         <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md flex flex-col overflow-hidden"
-            style="max-height: 85vh;">
+            style="max-height:calc(100vh - 32px);margin:auto;">
             <div id="pfmHeader"
                 class="bg-gradient-to-r from-pink-500 to-purple-600 p-5 text-white relative flex-shrink-0">
                 <button onclick="closePlanFeaturesModal()"
@@ -841,7 +841,7 @@
             const PLAN_DATA = [{
                 key: 'silver',
                 name: 'Silver Plan',
-                price: 'â‚¹1,179',
+                price: '₹1,179',
                 duration: '1 Month',
                 icon: 'fa-medal',
                 color: 'gray'
@@ -849,7 +849,7 @@
             {
                 key: 'gold',
                 name: 'Gold Plan',
-                price: 'â‚¹2,359',
+                price: '₹2,359',
                 duration: '3 Months',
                 icon: 'fa-award',
                 color: 'yellow',
@@ -858,7 +858,7 @@
             {
                 key: 'diamond',
                 name: 'Diamond Plan',
-                price: 'â‚¹4,719',
+                price: '₹4,719',
                 duration: '6 Months',
                 icon: 'fa-gem',
                 color: 'blue',
@@ -867,7 +867,7 @@
             {
                 key: 'vip',
                 name: 'VIP Plan',
-                price: 'â‚¹58,999',
+                price: '₹58,999',
                 duration: '12 Months',
                 icon: 'fa-crown',
                 color: 'pink'
@@ -1084,7 +1084,7 @@
                 if (urlParams.get('payment') === 'success') {
                     const planName = urlParams.get('plan') || 'Premium';
                     setTimeout(() => {
-                        VM.toast(`ðŸŽ‰ Payment successful! Your ${planName.toUpperCase()} plan is now active.`, 'success');
+                        VM.toast(`🎉 Payment successful! Your ${planName.toUpperCase()} plan is now active.`, 'success');
                     }, 500);
                     window.history.replaceState({}, document.title, window.location.pathname);
                 }
@@ -1430,7 +1430,7 @@
                         }
                     }
 
-                    console.log('ðŸž [DEBUG] Initiating Razorpay with options:', JSON.stringify(options, null, 2));
+                    console.log('🐞 [DEBUG] Initiating Razorpay with options:', JSON.stringify(options, null, 2));
 
                     const rzp = new Razorpay(options);
                     rzp.on('payment.failed', function (response) {
@@ -1667,7 +1667,7 @@
                         <img src="${p.profile_picture_url || 'https://ui-avatars.com/api/?name=User'}" class="h-48 w-full object-cover">
                         <div class="p-4 flex-1 flex flex-col">
                             <h3 class="font-bold text-gray-900">${p.full_name}</h3>
-                            <p class="text-xs text-gray-500">${p.age || '--'} Yrs â€¢ ${p.city || '--'}</p>
+                            <p class="text-xs text-gray-500">${p.age || '--'} Yrs • ${p.city || '--'}</p>
                             <div class="mt-4 pt-4 border-t border-gray-100 flex gap-2">
                                 <button onclick="openProfileModal('${p.id}')" class="flex-1 py-2 bg-gray-50 rounded-lg text-xs font-bold">View Profile</button>
                                 <button class="w-10 h-10 bg-pink-50 text-pink-600 rounded-lg"><i class="fas fa-video"></i></button>

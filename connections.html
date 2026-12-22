@@ -9,14 +9,14 @@
 <script src="auth-guard.js"></script><meta charset="UTF-8"><link rel="icon" type="image/png" href="/images/vevaha-logo.png"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Connections - RemarriageMatrimony</title><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link href="style.css?v=2" rel="stylesheet"><style>
         * { font-family: 'Poppins', sans-serif; }
 
-        /* â”€â”€ Page entry animation â”€â”€ */
+        /* ── Page entry animation ── */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(24px); }
             to   { opacity: 1; transform: translateY(0); }
         }
         .page-load-animation { animation: fadeInUp 0.5s ease-out both; }
 
-        /* â”€â”€ Online pulse â”€â”€ */
+        /* ── Online pulse ── */
         @keyframes pulse-green {
             0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
             70%  { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
@@ -24,7 +24,7 @@
         }
         .pulse-online { animation: pulse-green 2s infinite; }
 
-        /* â”€â”€ Connection card â”€â”€ */
+        /* ── Connection card ── */
         .connection-card {
             background: #fff;
             border-radius: 20px;
@@ -38,7 +38,7 @@
             transform: translateY(-3px);
         }
 
-        /* â”€â”€ Avatar ring â”€â”€ */
+        /* ── Avatar ring ── */
         .avatar-ring {
             padding: 3px;
             background: linear-gradient(135deg, #ec4899, #a855f7);
@@ -53,7 +53,7 @@
             display: block;
         }
 
-        /* â”€â”€ Action buttons â”€â”€ */
+        /* ── Action buttons ── */
         .btn-action {
             flex: 1;
             display: flex;
@@ -91,11 +91,11 @@
         }
         .btn-video:hover { opacity: .92; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(168,85,247,0.35); }
 
-        /* â”€â”€ Badge â”€â”€ */
+        /* ── Badge ── */
         .status-online  { background:#dcfce7; color:#16a34a; }
         .status-offline { background:#f3f4f6; color:#6b7280; }
 
-        /* â”€â”€ Modal overlay â”€â”€ */
+        /* ── Modal overlay ── */
         #upgradeModal { transition: opacity .3s; }
         #upgradeModal .modal-box { transition: transform .3s; }
     
@@ -204,7 +204,7 @@ body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%
     </div>
 </aside>
 <div id="sidebarBackdrop" class="fixed inset-0 bg-black bg-opacity-40 z-30 hidden md:hidden"></div>
-<main class="flex-1 md:ml-60 px-4 sm:px-6 lg:px-8 py-8 pt-24 min-h-screen"><div class="page-load-animation max-w-5xl mx-auto py-4"><!-- â”€â”€ Page Header â”€â”€ --><div class="mb-8 rounded-2xl overflow-hidden relative"
+<main class="flex-1 md:ml-60 px-4 sm:px-6 lg:px-8 py-8 pt-24 min-h-screen"><div class="page-load-animation max-w-5xl mx-auto py-4"><!-- ── Page Header ── --><div class="mb-8 rounded-2xl overflow-hidden relative"
                  style="background: linear-gradient(135deg,#fff 60%,#fdf2f8); border:1px solid #fce7f3; box-shadow:0 2px 12px rgba(219,39,119,0.07);"><div class="absolute right-0 top-0 w-56 h-56 rounded-full opacity-20 blur-3xl"
                      style="background:radial-gradient(circle,#f9a8d4,transparent); pointer-events:none;"></div><div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6"><div><h1 class="text-2xl sm:text-3xl font-bold text-gray-800 flex items-center gap-3 mb-1"><span class="w-11 h-11 rounded-xl flex items-center justify-center"
                                   style="background:linear-gradient(135deg,#ec4899,#a855f7);"><i class="fas fa-user-friends text-white text-lg"></i></span>
@@ -212,14 +212,14 @@ body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%
                         </h1><p class="text-gray-500 text-sm ml-14">Members who mutually accepted your interest</p></div><div id="countBadge"
                          class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm"
                          style="background:#fdf2f8; color:#be185d; border:1.5px solid #fbcfe8;"><i class="fas fa-link"></i><span id="connectionsCount">0</span> Connections
-                    </div></div></div><!-- â”€â”€ Loading â”€â”€ --><div id="loadingState" class="flex flex-col items-center justify-center py-24 gap-4"><div class="w-16 h-16 rounded-full border-4 border-pink-200 border-t-pink-500 animate-spin"></div><p class="text-gray-400 font-medium text-sm animate-pulse">Loading your connectionsâ€¦</p></div><!-- â”€â”€ Empty State â”€â”€ --><div id="emptyState" class="hidden text-center py-20"><div class="w-28 h-28 rounded-full flex items-center justify-center mx-auto mb-6"
+                    </div></div></div><!-- ── Loading ── --><div id="loadingState" class="flex flex-col items-center justify-center py-24 gap-4"><div class="w-16 h-16 rounded-full border-4 border-pink-200 border-t-pink-500 animate-spin"></div><p class="text-gray-400 font-medium text-sm animate-pulse">Loading your connections…</p></div><!-- ── Empty State ── --><div id="emptyState" class="hidden text-center py-20"><div class="w-28 h-28 rounded-full flex items-center justify-center mx-auto mb-6"
                      style="background:linear-gradient(135deg,#fce7f3,#f3e8ff);"><i class="fas fa-users text-5xl" style="color:#e879a0;"></i></div><h3 class="text-2xl font-bold text-gray-800 mb-2">No connections yet</h3><p class="text-gray-500 text-sm max-w-sm mx-auto mb-8">Send interests from the Matches page to start building your connections!</p><a href="matches.html"
                    class="inline-flex items-center gap-2 text-white font-semibold px-8 py-3 rounded-xl shadow-md transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 transform"
                    style="background:linear-gradient(135deg,#ec4899,#a855f7);"><i class="fas fa-search"></i> Find Matches
-                </a></div><!-- â”€â”€ Connections Grid â”€â”€ --><!--
+                </a></div><!-- ── Connections Grid ── --><!--
                 Uses a single-column list on mobile, 2-col on md screens.
                 max-w-5xl + proper padding ensures cards never overflow.
-            --><div id="connectionsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Cards injected by connections.js --></div></div><!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• UPGRADE MODAL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --><div id="upgradeModal"
+            --><div id="connectionsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Cards injected by connections.js --></div></div><!-- ════════════════ UPGRADE MODAL ════════════════ --><div id="upgradeModal"
          class="fixed inset-0 z-50 hidden items-center justify-center p-4"
          style="background:rgba(17,24,39,0.6); backdrop-filter:blur(4px); opacity:0;"><div class="modal-box bg-white rounded-3xl p-8 w-full max-w-sm shadow-2xl relative overflow-hidden"
              style="transform:scale(.95);"><!-- Decorative blobs --><div class="absolute -top-16 -right-16 w-40 h-40 rounded-full opacity-20 blur-2xl pointer-events-none"

@@ -23,8 +23,8 @@
         if (existing) existing.remove();
 
         const modalHtml = `
-            <div id="premiumGateModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
-                <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden transform animate-in fade-in zoom-in duration-300">
+            <div id="premiumGateModal" class="fixed inset-0 flex justify-center p-4 overflow-y-auto" style="z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);align-items:flex-start;-webkit-overflow-scrolling:touch;">
+                <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full transform animate-in fade-in zoom-in duration-300" style="max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;margin:auto;">
                     <div class="bg-gradient-to-r from-pink-600 to-purple-600 p-8 text-center text-white">
                         <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-crown text-3xl"></i>
