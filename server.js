@@ -30,7 +30,9 @@ app.use(express.urlencoded({ extended: true, limit: '1gb' }));
 
 // CORS — allow frontend origin (Hostinger production)
 const allowedOrigins = [
-    process.env.FRONTEND_URL || 'https://www.remarriagematrimony.com',
+    process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com',
+    'https://www.vevahamarumanam.com',
+    'https://vevahamarumanam.com',
     'https://www.remarriagematrimony.com',
     'https://remarriagematrimony.com',
     'http://localhost:3000',

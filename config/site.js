@@ -5,7 +5,7 @@ module.exports = {
     siteKey: process.env.SITE_KEY || 'remarriage',
     siteName: process.env.SITE_NAME || 'Remarriage Matrimony',
     shortName: 'RemarriageMatrimony',
-    domain: process.env.FRONTEND_URL || 'https://www.remarriagematrimony.com',
+    domain: process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'RM',
     supportEmail: process.env.SMTP_USER || 'support@remarriagematrimony.com',
     supportPhone: process.env.SUPPORT_PHONE || '+91 9487161672',
