@@ -757,6 +757,9 @@ router.post('/register', async (req, res) => {
         if (!profileInsert.email_address) profileInsert.email_address = email;
         if (!profileInsert.mobile_number) profileInsert.mobile_number = mobile_number;
         if (!profileInsert.full_name) profileInsert.full_name = full_name;
+        if (req.body.subcaste === 'Other' && req.body.subcasteOther) {
+            profileInsert.subcaste = String(req.body.subcasteOther).trim();
+        }
 
         profileInsert = sanitizeProfilePayloadForSchema(profileInsert, schema);
 

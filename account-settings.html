@@ -222,7 +222,7 @@ body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%
                                         </div>
                                         <p class="text-xs text-gray-500 mt-3 text-center">Image or PDF format</p></div></div></div><!-- Religious Info --><div class="mb-10"><h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-pray text-pink-600 mr-3"></i>
                                 Religious Information
-                            </h2><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6"><div><label class="block text-gray-700 font-semibold mb-3">Religion</label><select name="religion" class="w-full form-input h-12"><option value="">Select Religion</option><option value="Hindu">Hindu</option><option value="Muslim">Muslim</option><option value="Christian">Christian</option><option value="Sikh">Sikh</option><option value="Buddhist">Buddhist</option><option value="Jain">Jain</option><option value="Other">Other</option></select></div><div><label class="block text-gray-700 font-semibold mb-3">Caste</label><input type="text" name="caste" class="w-full form-input h-12"></div><div><label class="block text-gray-700 font-semibold mb-3">Subcaste</label><input type="text" name="subcaste" class="w-full form-input h-12"></div><div><label class="block text-gray-700 font-semibold mb-3">Mother Tongue</label><select name="motherTongue" class="w-full form-input h-12"><option value="">Select Language</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Kannada">Kannada</option><option value="Hindi">Hindi</option><option value="English">English</option><option value="Other">Other</option></select></div></div></div><!-- Education & Career --><div class="mb-10"><h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-graduation-cap text-pink-600 mr-3"></i>
+                            </h2><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6"><div><label class="block text-gray-700 font-semibold mb-3">Religion</label><select name="religion" class="w-full form-input h-12"><option value="">Select Religion</option><option value="Hindu">Hindu</option><option value="Muslim">Muslim</option><option value="Christian">Christian</option><option value="Sikh">Sikh</option><option value="Buddhist">Buddhist</option><option value="Jain">Jain</option><option value="Other">Other</option></select></div><div><label class="block text-gray-700 font-semibold mb-3">Caste</label><input type="text" name="caste" class="w-full form-input h-12"></div><div><label class="block text-gray-700 font-semibold mb-3">Subcaste</label><select name="subcaste" id="subcasteSelect" class="w-full form-input h-12" onchange="toggleAccountSubcasteOther()"><option value="">Select Subcaste</option><option value="Other">Other</option></select><div id="subcasteOtherContainer" class="mt-2 hidden"><input type="text" id="subcasteOtherInput" class="w-full form-input h-12" placeholder="Specify Subcaste"></div></div><div><label class="block text-gray-700 font-semibold mb-3">Mother Tongue</label><select name="motherTongue" class="w-full form-input h-12"><option value="">Select Language</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Kannada">Kannada</option><option value="Hindi">Hindi</option><option value="English">English</option><option value="Other">Other</option></select></div></div></div><!-- Education & Career --><div class="mb-10"><h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-graduation-cap text-pink-600 mr-3"></i>
                                 Education & Career
                             </h2><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6"><div><label class="block text-gray-700 font-semibold mb-3">Education *</label><input type="text" name="education" id="accountEducation" class="w-full form-input h-12" placeholder="e.g. B.Tech, B.Ed, MBA, B.Sc" list="accountEducationSuggestions"><datalist id="accountEducationSuggestions"><option value="B.Tech"><option value="B.E"><option value="B.Ed"><option value="B.Sc"><option value="B.Com"><option value="B.A"><option value="BBA"><option value="BCA"><option value="M.Tech"><option value="M.E"><option value="M.Ed"><option value="MBA"><option value="MCA"><option value="M.Sc"><option value="M.Com"><option value="M.A"><option value="MBBS"><option value="MD"><option value="MS"><option value="BDS"><option value="MDS"><option value="B.Pharm"><option value="M.Pharm"><option value="LLB"><option value="LLM"><option value="CA"><option value="ICWA"><option value="CS"><option value="Diploma"><option value="Intermediate/12th"><option value="High School"><option value="PhD / Doctorate"><option value="Other"></datalist></div><div><label class="block text-gray-700 font-semibold mb-3">Studied At</label><input type="text" name="studiedAt" class="w-full form-input h-12" placeholder="University / College / Institution name"></div><div><label class="block text-gray-700 font-semibold mb-3">Employment Status</label><select name="employment" class="w-full form-input h-12"><option value="">Select Status</option><option value="working">Working</option><option value="not-working">Not Working</option></select></div><div><label class="block text-gray-700 font-semibold mb-3">Occupation</label><input type="text" name="occupation" class="w-full form-input h-12"></div><div><label class="block text-gray-700 font-semibold mb-3">Works At</label><input type="text" name="worksAt" class="w-full form-input h-12" placeholder="Company / Organization name"></div><div><label class="block text-gray-700 font-semibold mb-3">Annual Income</label><select name="annualIncome" class="w-full form-input h-12"><option value="">Select Income Range</option><option value="below-1-lakh">< ₹1 Lakh</option><option value="1-5-lakhs">₹1-5 Lakhs</option><option value="5-10-lakhs">₹5-10 Lakhs</option><option value="10-25-lakhs">₹10-25 Lakhs</option><option value="25-plus-lakhs">₹25+ Lakhs</option></select></div></div></div><!-- Address Section --><div class="mb-10"><h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-map-marker-alt text-pink-600 mr-3"></i>
 Address
@@ -323,7 +323,7 @@ Address
                                 class="bg-gray-300 text-gray-700 px-8 py-3 rounded-xl font-bold text-lg hover:bg-gray-400"><i class="fas fa-undo mr-2"></i>Cancel
                             </button><button type="submit" id="saveButton"
                                 class="bg-gradient-to-r from-pink-600 to-pink-700 text-white px-12 py-3 rounded-xl font-bold text-lg hover:from-pink-700 hover:to-pink-800 shadow-lg"><i class="fas fa-save mr-2"></i>Save Changes
-                            </button></div></form></div></div></main><script src="global-settings.js"></script><script src="api-client.js"></script><script src="vevaha-ai-widget.js"></script><script>
+                            </button></div></form></div></div></main><script src="global-settings.js"></script><script src="subcaste-options.js"></script><script src="api-client.js"></script><script src="vevaha-ai-widget.js"></script><script>
         (function () {
             const form = document.getElementById('accountForm');
             const loadingState = document.getElementById('loadingState');
@@ -638,7 +638,11 @@ Address
 
                                 // Date formatting for input[type=date]
                                 if (htmlName === 'dob' && val) val = val.split('T')[0];
-                                el.value = val;
+                                if (htmlName === 'subcaste' && el.tagName === 'SELECT' && typeof window.populateSubcasteSelect === 'function') {
+                                    window.populateSubcasteSelect(el, p.caste || '', val, { preserveUnknown: true });
+                                } else {
+                                    el.value = val;
+                                }
                             }
                         }
                     });
@@ -713,6 +717,10 @@ Address
                         }
                     }
                 });
+                const subOtherEl = document.getElementById('subcasteOtherInput');
+                if (updates.subcaste === 'Other' && subOtherEl && subOtherEl.value.trim()) {
+                    updates.subcaste = subOtherEl.value.trim();
+                }
 
                 VM.setLoading(btn, true, 'Save Changes');
                 console.log("DEBUG: Sending updates...", updates);
@@ -779,6 +787,25 @@ Address
             window.handleLogout = async function () {
                 await VM.auth.logout();
             };
+
+            window.toggleAccountSubcasteOther = function () {
+                const sel = document.getElementById('subcasteSelect');
+                const box = document.getElementById('subcasteOtherContainer');
+                const inp = document.getElementById('subcasteOtherInput');
+                if (!sel || !box) return;
+                if (sel.value === 'Other') box.classList.remove('hidden');
+                else { box.classList.add('hidden'); if (inp) inp.value = ''; }
+            };
+            if (form.elements['caste'] && form.elements['subcaste']) {
+                const syncAcSub = () => {
+                    if (typeof window.populateSubcasteSelect === 'function') {
+                        window.populateSubcasteSelect(form.elements['subcaste'], form.elements['caste'].value, form.elements['subcaste'].value, { preserveUnknown: true });
+                        window.toggleAccountSubcasteOther();
+                    }
+                };
+                form.elements['caste'].addEventListener('change', syncAcSub);
+                form.elements['caste'].addEventListener('input', syncAcSub);
+            }
 
             init();
         })();

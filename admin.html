@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <script src="subcaste-options.js"></script>
     <style>
         * { font-family: 'Plus Jakarta Sans', sans-serif; }
         .sidebar-scroll::-webkit-scrollbar { width: 5px; }
@@ -922,7 +922,28 @@
                     </div>
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">Caste / Community</label>
-                        <input type="text" id="amCaste" placeholder="e.g. Kongu Vellalar" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                        <select id="amCaste" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium">
+                            <option value="">Select Caste</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Subcaste</label>
+                        <select id="amSubcaste" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium">
+                            <option value="">Select Subcaste</option>
+                        </select>
+                        <input type="text" id="amSubcasteOther" placeholder="Specify Subcaste" class="hidden mt-2 w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Membership Plan</label>
+                        <select id="amPlan" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
+                            <option value="free">Free</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="vip">VIP</option>
+                        </select>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -935,21 +956,9 @@
                         <input type="text" id="amJob" placeholder="e.g. Software Engineer" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">City / Town</label>
-                        <input type="text" id="amCity" placeholder="e.g. Chennai, Coimbatore" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">Membership Plan</label>
-                        <select id="amPlan" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-bold">
-                            <option value="free">Free</option>
-                            <option value="silver">Silver</option>
-                            <option value="gold">Gold</option>
-                            <option value="diamond">Diamond</option>
-                            <option value="vip">VIP</option>
-                        </select>
-                    </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">City / Town</label>
+                    <input type="text" id="amCity" placeholder="e.g. Chennai, Coimbatore" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl">
                 </div>
                 <div class="pt-2 flex justify-end space-x-2">
                     <button type="button" onclick="closeModal('addMemberModal')" class="px-4 py-2 bg-gray-200 rounded-xl font-bold">Cancel</button>
@@ -1748,8 +1757,36 @@
         }
 
         // Add Member Modal Handlers
+        function syncAmSubcaste() {
+            var casteEl = document.getElementById('amCaste');
+            var subEl = document.getElementById('amSubcaste');
+            var otherEl = document.getElementById('amSubcasteOther');
+            if (!subEl || typeof window.populateSubcasteSelect !== 'function') return;
+            window.populateSubcasteSelect(subEl, casteEl ? casteEl.value : '', subEl.value, { preserveUnknown: false });
+            if (otherEl) {
+                if (subEl.value === 'Other') otherEl.classList.remove('hidden');
+                else { otherEl.classList.add('hidden'); otherEl.value = ''; }
+            }
+        }
         function openAddMemberModal() {
             document.getElementById('addMemberForm').reset();
+            var casteEl = document.getElementById('amCaste');
+            if (casteEl && casteEl.options.length <= 1 && window.CASTE_SUBCASTES) {
+                Object.keys(window.CASTE_SUBCASTES).forEach(function(c) {
+                    var o = document.createElement('option'); o.value = c; o.textContent = c; casteEl.appendChild(o);
+                });
+                var otherOpt = document.createElement('option'); otherOpt.value = 'Other'; otherOpt.textContent = 'Other'; casteEl.appendChild(otherOpt);
+                casteEl.onchange = syncAmSubcaste;
+            }
+            var subEl = document.getElementById('amSubcaste');
+            if (subEl) subEl.onchange = function() {
+                var o = document.getElementById('amSubcasteOther');
+                if (o) {
+                    if (subEl.value === 'Other') o.classList.remove('hidden');
+                    else { o.classList.add('hidden'); o.value = ''; }
+                }
+            };
+            syncAmSubcaste();
             openModal('addMemberModal');
         }
 
@@ -1759,6 +1796,9 @@
             btn.disabled = true;
             btn.textContent = 'Creating...';
             try {
+                var subVal = document.getElementById('amSubcaste') ? document.getElementById('amSubcaste').value.trim() : '';
+                var subOtherVal = document.getElementById('amSubcasteOther') ? document.getElementById('amSubcasteOther').value.trim() : '';
+                if (subVal === 'Other' && subOtherVal) subVal = subOtherVal;
                 var res = await authFetch('/api/admin/members', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1769,6 +1809,7 @@
                         email_address: document.getElementById('amEmail').value.trim(),
                         date_of_birth: document.getElementById('amDob').value || null,
                         caste: document.getElementById('amCaste').value.trim(),
+                        subcaste: subVal || null,
                         education: document.getElementById('amEducation').value.trim(),
                         job_roles: document.getElementById('amJob').value.trim(),
                         city: document.getElementById('amCity').value.trim(),
