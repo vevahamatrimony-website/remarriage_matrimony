@@ -379,8 +379,8 @@
  <i class="fas fa-medal text-3xl text-gray-600"></i>
  </div>
  <h3 class="text-xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Silver Plan</h3>
- <div id="price-silver" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹999 + GST</div>
- <div id="total-silver" class="text-xs text-gray-500 font-semibold mb-1">(Total: ₹1,179 incl. GST)</div>
+ <div id="price-silver" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹999</div>
+ <div id="total-silver" class="text-xs text-gray-500 font-semibold mb-1 hidden"></div>
  <p id="duration-silver" class="text-gray-500 mb-2">1 Month</p>
  <div class="bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 mb-4">
  <p class="text-xs text-blue-700 font-semibold flex items-center justify-center">
@@ -427,8 +427,8 @@
  <i class="fas fa-award text-3xl text-yellow-600"></i>
  </div>
  <h3 class="text-xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Gold Plan</h3>
- <div id="price-gold" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹1,999 + GST</div>
- <div id="total-gold" class="text-xs text-gray-500 font-semibold mb-1">(Total: ₹2,359 incl. GST)</div>
+ <div id="price-gold" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹1,999</div>
+ <div id="total-gold" class="text-xs text-gray-500 font-semibold mb-1 hidden"></div>
  <p id="duration-gold" class="text-gray-500 mb-6">3 Months</p>
 
  <ul class="text-left space-y-3 mb-8 flex-grow">
@@ -470,8 +470,8 @@
  <i class="fas fa-gem text-3xl text-blue-600"></i>
  </div>
  <h3 class="text-xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Diamond Plan</h3>
- <div id="price-diamond" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹3,999 + GST</div>
- <div id="total-diamond" class="text-xs text-gray-500 font-semibold mb-1">(Total: ₹4,719 incl. GST)</div>
+ <div id="price-diamond" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹3,999</div>
+ <div id="total-diamond" class="text-xs text-gray-500 font-semibold mb-1 hidden"></div>
  <p id="duration-diamond" class="text-gray-500 mb-6">6 Months</p>
 
  <ul class="text-left space-y-3 mb-8 flex-grow">
@@ -513,8 +513,8 @@
  <i class="fas fa-crown text-3xl text-pink-600"></i>
  </div>
  <h3 class="text-xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">VIP Plan</h3>
- <div id="price-vip" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹49,999 + GST</div>
- <div id="total-vip" class="text-xs text-gray-500 font-semibold mb-1">(Total: ₹58,999 incl. GST)</div>
+ <div id="price-vip" class="text-2xl font-black text-pink-600 mb-1" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">₹49,999</div>
+ <div id="total-vip" class="text-xs text-gray-500 font-semibold mb-1 hidden"></div>
  <p id="duration-vip" class="text-gray-500 mb-6">12 Months</p>
 
  <ul class="text-left space-y-3 mb-8 flex-grow">
@@ -860,8 +860,8 @@
  </div>
  <div class="flex items-center">
  <i class="fas fa-envelope mr-2 text-pink-400 flex-shrink-0"></i>
- <a href="mailto:support@remarriagematrimony.com" class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base break-all" onclick="copyToClipboard('support@remarriagematrimony.com', 'Email copied!')" title="Click to copy or send email">
- support@remarriagematrimony.com
+ <a href="mailto:vevahamatrimonydb@gmail.com" class="cursor-pointer hover:text-pink-300 transition duration-300 text-sm:text-base break-all" onclick="copyToClipboard('vevahamatrimonydb@gmail.com', 'Email copied!')" title="Click to copy or send email">
+ vevahamatrimonydb@gmail.com
  </a>
  </div>
  
@@ -1019,6 +1019,7 @@
  const res = await fetch('/api/packages');
  if (!res.ok) return;
  const data = await res.json();
+ const gstEnabled = !!data.gst_enabled;
  const pkgs = data.packages || data;
  ['silver', 'gold', 'diamond', 'vip'].forEach(key => {
  const pkg = pkgs[key];
@@ -1027,11 +1028,17 @@
  const totalEl = document.getElementById('total-' + key);
  const durEl = document.getElementById('duration-' + key);
  if (priceEl && pkg.base_price != null) {
- priceEl.textContent = '₹' + Number(pkg.base_price).toLocaleString('en-IN') + ' + GST';
+ priceEl.textContent = '₹' + Number(pkg.base_price).toLocaleString('en-IN') + (gstEnabled ? ' + GST' : '');
  }
  if (totalEl) {
+ if (gstEnabled) {
  const total = pkg.total_price != null ? pkg.total_price : Math.round(Number(pkg.base_price) * 1.18);
  totalEl.textContent = '(Total: ₹' + Number(total).toLocaleString('en-IN') + ' incl. GST)';
+ totalEl.classList.remove('hidden');
+ } else {
+ totalEl.textContent = '';
+ totalEl.classList.add('hidden');
+ }
  }
  if (durEl && pkg.duration_label) {
  durEl.textContent = pkg.duration_label;

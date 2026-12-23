@@ -88,7 +88,7 @@ const VEVAHA_AI_CONFIG = {
             // Fallback response for better UX
             return {
                 success: false,
-                reply: `I apologize, but I'm experiencing technical difficulties. Please contact support at +91 73974 49549 for immediate assistance.`,
+                reply: `I apologize, but I'm experiencing technical difficulties. Please contact support at +91 9487161672 for immediate assistance.`,
                 error: error.message,
                 environment: environment
             };

@@ -515,7 +515,7 @@
                                     <th class="p-3.5">Member Identity</th>
                                     <th class="p-3.5">Plan Tier</th>
                                     <th class="p-3.5">Gross Amount</th>
-                                    <th class="p-3.5">Base + 18% GST</th>
+                                    <th class="p-3.5" id="legacyGstCol" style="display:none">Base + 18% GST</th>
                                     <th class="p-3.5">Method</th>
                                     <th class="p-3.5">Status</th>
                                     <th class="p-3.5 text-right">Date</th>
@@ -1522,6 +1522,16 @@
             });
 
             try {
+                try {
+                    var pkgRes = await fetch('/api/packages');
+                    var pkgData = await pkgRes.json();
+                    window.__LEGACY_GST_ENABLED = !!(pkgData && pkgData.gst_enabled);
+                } catch (_e) {
+                    window.__LEGACY_GST_ENABLED = false;
+                }
+                var legacyGstCol = document.getElementById('legacyGstCol');
+                if (legacyGstCol) legacyGstCol.style.display = window.__LEGACY_GST_ENABLED ? '' : 'none';
+
                 var res = await authFetch('/api/admin/payments?' + params.toString());
                 var d = await res.json();
                 if (!d.success) throw new Error(d.error);
@@ -1529,8 +1539,9 @@
                 var html = '';
                 (d.payments || []).forEach(function(p) {
                     var gross = p.inr_amount || 0;
-                    var base = (gross / 1.18).toFixed(2);
-                    var gst = (gross - parseFloat(base)).toFixed(2);
+                    var showGst = window.__LEGACY_GST_ENABLED === true;
+                    var base = showGst ? (gross / 1.18).toFixed(2) : gross.toFixed(2);
+                    var gst = showGst ? (gross - parseFloat(base)).toFixed(2) : '0.00';
                     var stColor = p.status === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700';
 
                     html += '<tr class="hover:bg-gray-50/80 transition">' +
@@ -1538,7 +1549,7 @@
                         '<td class="p-3.5"><p class="font-bold text-gray-900">' + p.full_name + '</p><p class="text-[10px] font-mono text-pink-600 font-bold">' + p.member_id + '</p></td>' +
                         '<td class="p-3.5"><span class="badge-' + (p.plan_name || 'silver') + ' px-2.5 py-0.5 rounded font-extrabold text-[10px] uppercase">' + (p.plan_name || 'silver') + '</span></td>' +
                         '<td class="p-3.5 font-bold text-gray-900">₹' + gross.toLocaleString('en-IN') + '</td>' +
-                        '<td class="p-3.5 text-gray-500 font-mono text-[11px]">₹' + base + ' + ₹' + gst + '</td>' +
+                        (window.__LEGACY_GST_ENABLED ? '<td class="p-3.5 text-gray-500 font-mono text-[11px]">₹' + base + ' + ₹' + gst + '</td>' : '') +
                         '<td class="p-3.5 text-gray-600 font-semibold">' + (p.method || 'Online') + '</td>' +
                         '<td class="p-3.5"><span class="' + stColor + ' px-2 py-0.5 rounded text-[10px] font-bold uppercase">' + p.status + '</span></td>' +
                         '<td class="p-3.5 text-right text-gray-400 text-[11px]">' + new Date(p.created_at).toLocaleDateString() + '</td>' +

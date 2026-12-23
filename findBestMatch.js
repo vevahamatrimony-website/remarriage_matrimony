@@ -60,7 +60,7 @@ async function findBestMatch(matrimonyId) {
         } else if (error.message.includes('not found')) {
             return `🔮 Profile ${matrimonyId} not found in our database. Please verify the Matrimony ID.`;
         } else {
-            return "🔮 Technical difficulty in horoscopic analysis. Please try again or contact our astrology support team at +91 73974 49549.";
+            return "🔮 Technical difficulty in horoscopic analysis. Please try again or contact our astrology support team at +91 9487161672.";
         }
     }
 }

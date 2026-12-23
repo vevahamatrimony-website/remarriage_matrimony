@@ -434,7 +434,7 @@
                             </div>
 
                             <div class="flex flex-wrap gap-4 w-full md:w-auto">
-                                <a href="mailto:vpsamyenterprises@gmail.com"
+                                <a href="mailto:adhisakthienterprises09@gmail.com"
                                     class="flex-1 md:flex-none flex items-center gap-3 p-4 bg-white rounded-2xl border border-purple-100 transition-all hover:shadow-md hover:border-purple-300 group">
                                     <div
                                         class="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
@@ -443,7 +443,7 @@
                                     <div>
                                         <p class="text-[10px] text-purple-400 font-bold uppercase tracking-wider">Email
                                             Us</p>
-                                        <p class="text-sm font-bold text-gray-800">vpsamyenterprises@gmail.com</p>
+                                        <p class="text-sm font-bold text-gray-800">adhisakthienterprises09@gmail.com</p>
                                     </div>
                                 </a>
 
@@ -769,7 +769,7 @@
                         <div class="flex items-baseline gap-2 mt-1"><span id="pfmPrice"
                                 class="text-xl font-bold">&#x20B9;0</span><span class="text-white/70 text-sm">/ <span
                                     id="pfmDuration">Time</span></span></div>
-                        <div class="text-[10px] text-white/80 mt-0.5">(18% GST included)</div>
+                        <div id="pfmGstNote" class="text-[10px] text-white/80 mt-0.5 hidden">(18% GST included)</div>
                         <p id="pfmTagline" class="text-white/80 text-xs mt-1">Tagline</p>
                     </div>
                 </div>
@@ -841,7 +841,7 @@
             const PLAN_DATA = [{
                 key: 'silver',
                 name: 'Silver Plan',
-                price: '₹1,179',
+                price: '₹999',
                 duration: '1 Month',
                 icon: 'fa-medal',
                 color: 'gray'
@@ -849,7 +849,7 @@
             {
                 key: 'gold',
                 name: 'Gold Plan',
-                price: '₹2,359',
+                price: '₹1,999',
                 duration: '3 Months',
                 icon: 'fa-award',
                 color: 'yellow',
@@ -858,7 +858,7 @@
             {
                 key: 'diamond',
                 name: 'Diamond Plan',
-                price: '₹4,719',
+                price: '₹3,999',
                 duration: '6 Months',
                 icon: 'fa-gem',
                 color: 'blue',
@@ -867,12 +867,13 @@
             {
                 key: 'vip',
                 name: 'VIP Plan',
-                price: '₹58,999',
+                price: '₹49,999',
                 duration: '12 Months',
                 icon: 'fa-crown',
                 color: 'pink'
             }
             ];
+            let HOME_GST_ENABLED = false;
 
             const PLAN_FEATURES_DATA = {
                 silver: {
@@ -1208,15 +1209,19 @@
                     const res = await fetch('/api/packages');
                     if (!res.ok) return;
                     const d = await res.json();
+                    HOME_GST_ENABLED = !!d.gst_enabled;
                     const pkgs = d.packages || d;
                     PLAN_DATA.forEach(plan => {
                         const pkg = pkgs[plan.key];
                         if (pkg) {
-                            const tot = pkg.total_price != null ? pkg.total_price : Math.round(Number(pkg.base_price) * 1.18);
+                            const base = Number(pkg.base_price || 0);
+                            const tot = HOME_GST_ENABLED ? (pkg.total_price != null ? pkg.total_price : Math.round(base * 1.18)) : base;
                             plan.price = '₹' + Number(tot).toLocaleString('en-IN');
                             if (pkg.duration_label) plan.duration = pkg.duration_label;
                         }
                     });
+                    const pfmGst = document.getElementById('pfmGstNote');
+                    if (pfmGst) pfmGst.classList.toggle('hidden', !HOME_GST_ENABLED);
                 } catch (e) {
                     console.warn('Could not sync PLAN_DATA:', e);
                 }
@@ -1290,8 +1295,8 @@
                         <div class="text-center mb-1">
                             <span class="text-2xl font-black text-pink-600" style="font-family: 'Arial Black', 'Helvetica', sans-serif; letter-spacing: -0.5px; font-weight: 900;">${plan.price}</span>
                         </div>
-                        <p class="text-gray-500 text-xs text-center mb-1">${plan.duration}</p>
-                        <div class="text-[10px] text-gray-400 text-center mb-4">(18% GST included)</div>
+                        <p class="text-gray-500 text-xs text-center ${HOME_GST_ENABLED ? 'mb-1' : 'mb-4'}">${plan.duration}</p>
+                        ${HOME_GST_ENABLED ? '<div class="text-[10px] text-gray-400 text-center mb-4">(18% GST included)</div>' : ''}
                         <ul class="space-y-2.5 mb-6 flex-grow">
                             ${featuresHtml}
                             <li class="text-center">

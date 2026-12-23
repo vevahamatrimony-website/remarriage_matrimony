@@ -7,7 +7,7 @@ module.exports = {
     shortName: 'RemarriageMatrimony',
     domain: process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'RM',
-    supportEmail: process.env.SMTP_USER || 'support@remarriagematrimony.com',
+    supportEmail: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com',
     supportPhone: process.env.SUPPORT_PHONE || '+91 9487161672',
     communityRestriction: {
         enabled: false // Open to all castes

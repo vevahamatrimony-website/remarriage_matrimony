@@ -26,12 +26,12 @@ function withTimeout(promise, timeoutMs, operation) {
     ]);
 }
 
-// Plan price list fallback (paise = INR x 100)
+// Plan price list fallback (paise = INR x 100) — flat prices when GST is OFF
 const PLAN_PRICES = {
-    silver:  117900,   // ₹999 + 18% GST = ₹1,178.82 ~ ₹1,179
-    gold:    235900,   // ₹1,999 + 18% GST = ₹2,358.82 ~ ₹2,359
-    diamond: 471900,   // ₹3,999 + 18% GST = ₹4,718.82 ~ ₹4,719
-    vip:     5899900   // ₹49,999 + 18% GST = ₹58,998.82 ~ ₹58,999
+    silver:  99900,    // ₹999
+    gold:    199900,   // ₹1,999
+    diamond: 399900,   // ₹3,999
+    vip:     4999900   // ₹49,999
 };
 
 function getDynamicPackages() {
@@ -47,9 +47,13 @@ function getDynamicPackages() {
 function getPlanPrices() {
     const data = getDynamicPackages();
     if (data && data.packages) {
+        const gstEnabled = !!data.gst_enabled;
         const map = {};
         for (const [k, v] of Object.entries(data.packages)) {
-            const tot = v.total_price || Math.round((v.base_price || 0) * 1.18);
+            const base = Number(v.base_price || 0);
+            const tot = gstEnabled
+                ? (v.total_price || Math.round(base * 1.18))
+                : (base || Number(v.total_price || 0));
             map[k] = Math.round(tot * 100);
         }
         return map;
@@ -95,13 +99,14 @@ router.get('/settings', (req, res) => {
 // ══════════════════════════════════════════════════════════════
 router.get('/packages', (req, res) => {
     const pkgs = getDynamicPackages();
-    if (pkgs) return res.json(pkgs);
+    if (pkgs) return res.json({ ...pkgs, gst_enabled: !!pkgs.gst_enabled });
     res.json({
+        gst_enabled: false,
         packages: {
-            silver: { key: 'silver', name: 'Silver Plan', base_price: 999, total_price: 1179, duration_days: 30, duration_label: '1 Month' },
-            gold: { key: 'gold', name: 'Gold Plan', base_price: 1999, total_price: 2359, duration_days: 90, duration_label: '3 Months' },
-            diamond: { key: 'diamond', name: 'Diamond Plan', base_price: 3999, total_price: 4719, duration_days: 180, duration_label: '6 Months' },
-            vip: { key: 'vip', name: 'VIP Plan', base_price: 49999, total_price: 58999, duration_days: 365, duration_label: '12 Months' }
+            silver: { key: 'silver', name: 'Silver Plan', base_price: 999, total_price: 999, gst_amount: 0, duration_days: 30, duration_label: '1 Month' },
+            gold: { key: 'gold', name: 'Gold Plan', base_price: 1999, total_price: 1999, gst_amount: 0, duration_days: 90, duration_label: '3 Months' },
+            diamond: { key: 'diamond', name: 'Diamond Plan', base_price: 3999, total_price: 3999, gst_amount: 0, duration_days: 180, duration_label: '6 Months' },
+            vip: { key: 'vip', name: 'VIP Plan', base_price: 49999, total_price: 49999, gst_amount: 0, duration_days: 365, duration_label: '12 Months' }
         }
     });
 });
@@ -290,7 +295,12 @@ router.post('/create-order', requireAuth, async (req, res) => {
             'getProfileInfo'
         );
 
-        if (plan === 'silver' && process.env.RAZORPAY_SILVER_PLAN_ID) {
+        const pkgsData = getDynamicPackages();
+        const silverSubAmtInr = Number(process.env.RAZORPAY_SILVER_PLAN_AMOUNT || pkgsData?.razorpay_subscription?.amount || 1179);
+        const silverAutoRenew = pkgsData?.packages?.silver?.auto_renew !== false;
+        const useSilverSub = plan === 'silver' && process.env.RAZORPAY_SILVER_PLAN_ID && silverAutoRenew && Math.round(silverSubAmtInr * 100) === amount;
+
+        if (useSilverSub) {
             // Auto-renewal Subscription Logic
             const subscription = await withTimeout(
                 razorpay.subscriptions.create({

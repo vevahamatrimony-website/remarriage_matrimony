@@ -502,8 +502,8 @@
                         <div class="plan-card">
                             <div class="plan-icon" style="background:rgba(148,163,184,0.15)"><i class="fas fa-medal" style="color:#64748b"></i></div>
                             <p class="font-bold text-gray-800 text-sm mb-1">Silver</p>
-                            <div class="plan-price"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">999</span><small> + GST/mo</small></div>
-                            <div class="text-[10px] text-gray-400 -mt-1 mb-2">(Total: ₹1,179 incl. GST)</div>
+                            <div class="plan-price" id="bill-price-silver"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">999</span><small>/mo</small></div>
+                            <div id="bill-total-silver" class="text-[10px] text-gray-400 -mt-1 mb-2 hidden"></div>
                             <div class="mt-3 space-y-1">
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Basic visibility</div>
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> 15 contacts views</div>
@@ -514,13 +514,13 @@
                                     </button>
                                 </div>
                             </div>
-                            <button class="plan-btn plan-btn-outline" onclick="choosePlan('silver',999)">Select Silver</button>
+                            <button id="bill-btn-silver" class="plan-btn plan-btn-outline" onclick="choosePlan('silver',999)">Select Silver</button>
                         </div>
                         <div class="plan-card recommended">
                             <div class="plan-icon" style="background:rgba(234,179,8,0.15)"><i class="fas fa-crown" style="color:#ca8a04"></i></div>
                             <p class="font-bold text-gray-800 text-sm mb-1">Gold</p>
-                            <div class="plan-price"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">1,999</span><small> + GST/3mo</small></div>
-                            <div class="text-[10px] text-gray-400 -mt-1 mb-2">(Total: ₹2,359 incl. GST)</div>
+                            <div class="plan-price" id="bill-price-gold"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">1,999</span><small>/3mo</small></div>
+                            <div id="bill-total-gold" class="text-[10px] text-gray-400 -mt-1 mb-2 hidden"></div>
                             <div class="mt-3 space-y-1">
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Extended messaging</div>
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Priority listing</div>
@@ -531,13 +531,13 @@
                                     </button>
                                 </div>
                             </div>
-                            <button class="plan-btn plan-btn-primary" onclick="choosePlan('gold',1999)"><i class="fas fa-crown mr-1"></i> Select Gold</button>
+                            <button id="bill-btn-gold" class="plan-btn plan-btn-primary" onclick="choosePlan('gold',1999)"><i class="fas fa-crown mr-1"></i> Select Gold</button>
                         </div>
                         <div class="plan-card">
                             <div class="plan-icon" style="background:rgba(99,102,241,0.15)"><i class="fas fa-gem" style="color:#6366f1"></i></div>
                             <p class="font-bold text-gray-800 text-sm mb-1">Diamond</p>
-                            <div class="plan-price"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">3,999</span><small> + GST/6mo</small></div>
-                            <div class="text-[10px] text-gray-400 -mt-1 mb-2">(Total: ₹4,719 incl. GST)</div>
+                            <div class="plan-price" id="bill-price-diamond"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">3,999</span><small>/6mo</small></div>
+                            <div id="bill-total-diamond" class="text-[10px] text-gray-400 -mt-1 mb-2 hidden"></div>
                             <div class="mt-3 space-y-1">
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Unlimited messages</div>
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Voice & video calls</div>
@@ -548,13 +548,13 @@
                                     </button>
                                 </div>
                             </div>
-                            <button class="plan-btn plan-btn-outline" onclick="choosePlan('diamond',3999)">Select Diamond</button>
+                            <button id="bill-btn-diamond" class="plan-btn plan-btn-outline" onclick="choosePlan('diamond',3999)">Select Diamond</button>
                         </div>
                         <div class="plan-card">
                             <div class="plan-icon" style="background:rgba(236,72,153,0.15)"><i class="fas fa-star" style="color:#ec4899"></i></div>
                             <p class="font-bold text-gray-800 text-sm mb-1">VIP</p>
-                            <div class="plan-price"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">49,999</span><small> + GST/yr</small></div>
-                            <div class="text-[10px] text-gray-400 -mt-1 mb-2">(Total: ₹58,999 incl. GST)</div>
+                            <div class="plan-price" id="bill-price-vip"><sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">49,999</span><small>/yr</small></div>
+                            <div id="bill-total-vip" class="text-[10px] text-gray-400 -mt-1 mb-2 hidden"></div>
                             <div class="mt-3 space-y-1">
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Dedicated manager</div>
                                 <div class="plan-feature"><i class="fas fa-check-circle"></i> Curated matches</div>
@@ -565,7 +565,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <button class="plan-btn plan-btn-outline" onclick="choosePlan('vip',49999)">Select VIP</button>
+                            <button id="bill-btn-vip" class="plan-btn plan-btn-outline" onclick="choosePlan('vip',49999)">Select VIP</button>
                         </div>
                     </div>
                 </div>
@@ -634,8 +634,8 @@
                 <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,rgba(236,72,153,0.05),rgba(168,85,247,0.05));border:1px solid rgba(236,72,153,0.12)">
                     <p class="text-xs text-gray-500 font-medium mb-1">Selected Plan</p>
                     <p class="text-2xl font-extrabold text-gray-900" id="modalPlanName">Gold</p>
-                    <p class="text-3xl font-extrabold gradient-text mt-1" id="modalPlanPrice">₹2,999</p>
-                    <p class="text-xs text-gray-500 font-semibold mt-1" id="modalPlanTotal">Total: ₹2,359 (including 18% GST)</p>
+                    <p class="text-3xl font-extrabold gradient-text mt-1" id="modalPlanPrice">₹1,999</p>
+                    <p class="text-xs text-gray-500 font-semibold mt-1 hidden" id="modalPlanTotal"></p>
                     <p class="text-xs text-gray-400 mt-1" id="modalPlanDurationText">per month · auto-renews monthly</p>
                 </div>
                 <button onclick="proceedToPayment()" class="w-full py-4 rounded-2xl font-bold text-white text-base shadow-lg hover:-translate-y-1 transition-all" style="background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 8px 24px rgba(236,72,153,0.4)">
@@ -696,7 +696,7 @@
                             <span id="pfmPrice" class="text-xl font-bold">&#x20B9;0</span>
                             <span class="text-white/70 text-sm">/ <span id="pfmDuration">Time</span></span>
                         </div>
-                        <div class="text-[10px] text-white/80 mt-0.5">(18% GST included)</div>
+                        <div id="pfmGstNote" class="text-[10px] text-white/80 mt-0.5 hidden">(18% GST included)</div>
                         <p id="pfmTagline" class="text-white/80 text-xs mt-1">Tagline</p>
                     </div>
                 </div>
@@ -735,11 +735,57 @@
             };
 
             const PLAN_DATA = [
-                { key: 'silver',  name: 'Silver Plan',  price: '₹999 + GST',    duration: '1 Month'   },
-                { key: 'gold',    name: 'Gold Plan',    price: '₹1,999 + GST',  duration: '3 Months'  },
-                { key: 'diamond', name: 'Diamond Plan', price: '₹3,999 + GST',  duration: '6 Months'  },
-                { key: 'vip',     name: 'VIP Plan',     price: '₹49,999 + GST', duration: '12 Months' }
+                { key: 'silver',  name: 'Silver Plan',  price: '₹999',    duration: '1 Month'   },
+                { key: 'gold',    name: 'Gold Plan',    price: '₹1,999',  duration: '3 Months'  },
+                { key: 'diamond', name: 'Diamond Plan', price: '₹3,999',  duration: '6 Months'  },
+                { key: 'vip',     name: 'VIP Plan',     price: '₹49,999', duration: '12 Months' }
             ];
+            let BILLING_GST_ENABLED = false;
+            const DUR_SUFFIX = { silver: '/mo', gold: '/3mo', diamond: '/6mo', vip: '/yr' };
+
+            async function syncBillingPackages() {
+                try {
+                    const res = await fetch('/api/packages');
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    BILLING_GST_ENABLED = !!data.gst_enabled;
+                    const pkgs = data.packages || {};
+                    ['silver', 'gold', 'diamond', 'vip'].forEach(k => {
+                        const pkg = pkgs[k];
+                        if (!pkg) return;
+                        const base = Number(pkg.base_price || PLANS[k]?.price || 0);
+                        const total = BILLING_GST_ENABLED ? Number(pkg.total_price || Math.round(base * 1.18)) : base;
+                        if (PLANS[k]) {
+                            PLANS[k].price = base;
+                            PLANS[k].total = total;
+                            PLANS[k].duration = pkg.duration_label || PLANS[k].duration;
+                        }
+                        const pd = PLAN_DATA.find(x => x.key === k);
+                        if (pd) {
+                            pd.price = '₹' + base.toLocaleString('en-IN') + (BILLING_GST_ENABLED ? ' + GST' : '');
+                            if (pkg.duration_label) pd.duration = pkg.duration_label;
+                        }
+                        const pEl = document.getElementById('bill-price-' + k);
+                        const tEl = document.getElementById('bill-total-' + k);
+                        const bEl = document.getElementById('bill-btn-' + k);
+                        if (pEl) {
+                            pEl.innerHTML = `<sup class="text-gray-500 text-xs">₹</sup><span class="text-gray-800">${base.toLocaleString('en-IN')}</span><small>${BILLING_GST_ENABLED ? ' + GST' : ''}${DUR_SUFFIX[k] || ''}</small>`;
+                        }
+                        if (tEl) {
+                            if (BILLING_GST_ENABLED) {
+                                tEl.textContent = `(Total: ₹${total.toLocaleString('en-IN')} incl. GST)`;
+                                tEl.classList.remove('hidden');
+                            } else {
+                                tEl.textContent = '';
+                                tEl.classList.add('hidden');
+                            }
+                        }
+                        if (bEl) bEl.setAttribute('onclick', `choosePlan('${k}',${base})`);
+                    });
+                    const pfmGst = document.getElementById('pfmGstNote');
+                    if (pfmGst) pfmGst.classList.toggle('hidden', !BILLING_GST_ENABLED);
+                } catch (_) {}
+            }
 
             const PLAN_FEATURES_DATA = {
                 silver: {
@@ -859,27 +905,31 @@
                 } catch (_) {}
 
                 const plan = PLANS[planKey] || {};
+                const baseVal = Number(plan.price || price || 0);
+                const total = BILLING_GST_ENABLED
+                    ? Number(plan.total || Math.round(baseVal * 1.18))
+                    : baseVal;
                 document.getElementById('modalPlanName').textContent = plan.label || planKey;
-                document.getElementById('modalPlanPrice').textContent = formatCurrency(price) + ' + GST';
-                
-                // Show total including 18% GST
-                let total = price;
+                document.getElementById('modalPlanPrice').textContent = BILLING_GST_ENABLED
+                    ? (formatCurrency(baseVal) + ' + GST')
+                    : formatCurrency(total);
+
                 let durationDesc = 'One-time payment';
-                if (planKey === 'silver') {
-                    total = 1179;
-                    durationDesc = '1 Month · Auto-renews monthly';
-                } else if (planKey === 'gold') {
-                    total = 2359;
-                    durationDesc = '3 Months reach';
-                } else if (planKey === 'diamond') {
-                    total = 4719;
-                    durationDesc = '6 Months reach';
-                } else if (planKey === 'vip') {
-                    total = 58999;
-                    durationDesc = '12 Months reach';
+                if (planKey === 'silver') durationDesc = '1 Month validity';
+                else if (planKey === 'gold') durationDesc = '3 Months reach';
+                else if (planKey === 'diamond') durationDesc = '6 Months reach';
+                else if (planKey === 'vip') durationDesc = '12 Months reach';
+
+                const modalTotalEl = document.getElementById('modalPlanTotal');
+                if (modalTotalEl) {
+                    if (BILLING_GST_ENABLED) {
+                        modalTotalEl.textContent = `Total: ${formatCurrency(total)} (including 18% GST)`;
+                        modalTotalEl.classList.remove('hidden');
+                    } else {
+                        modalTotalEl.textContent = '';
+                        modalTotalEl.classList.add('hidden');
+                    }
                 }
-                
-                document.getElementById('modalPlanTotal').textContent = `Total: ${formatCurrency(total)} (including 18% GST)`;
                 document.getElementById('modalPlanDurationText').textContent = durationDesc;
                 document.getElementById('planModal').classList.remove('hidden');
             };
@@ -1017,6 +1067,18 @@
                         
                         // Draw letterhead background
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        // Refresh contact strip over old letterhead contact emails/number
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(114, 533, 1012, 104);
+                        ctx.fillStyle = '#334155';
+                        ctx.textAlign = 'center';
+                        ctx.font = 'bold 21px Poppins, Arial, sans-serif';
+                        ctx.fillText('vevahamatrimonydb@gmail.com   |   adhisakthienterprises09@gmail.com   |   +91 9487161672', 620, 554);
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = '16px Poppins, Arial, sans-serif';
+                        ctx.fillText('UDYAM-TN-04-0140682  ·  TNUHDB Keezhakuppam, Vallam, Panruti Taluk, Cuddalore District, Tamil Nadu – 607103', 620, 594);
+                        ctx.textAlign = 'left';
                         
                         // Set text drawing parameters
                         ctx.fillStyle = '#1e293b'; // Slate 800
@@ -1072,66 +1134,43 @@
                         ctx.lineTo(1120, 1095);
                         ctx.stroke();
                         
-                        // Calculate tax breakdown (18% GST)
-                        let totalAmt = Number(amount || 0);
-                        let baseAmt = 0;
-                        let gstAmt = 0;
-                        
-                        if (totalAmt === 1179) {
-                            baseAmt = 999;
-                            gstAmt = 180;
-                        } else if (totalAmt === 2359) {
-                            baseAmt = 1999;
-                            gstAmt = 360;
-                        } else if (totalAmt === 4719) {
-                            baseAmt = 3999;
-                            gstAmt = 720;
-                        } else if (totalAmt === 58999) {
-                            baseAmt = 49999;
-                            gstAmt = 9000;
-                        } else if (totalAmt === 999) {
-                            baseAmt = 847;
-                            gstAmt = 152;
-                        } else if (totalAmt === 1999) {
-                            baseAmt = 1694;
-                            gstAmt = 305;
-                        } else if (totalAmt === 3999) {
-                            baseAmt = 3389;
-                            gstAmt = 610;
-                        } else if (totalAmt === 49999) {
-                            baseAmt = 42372;
-                            gstAmt = 7627;
-                        } else {
-                            baseAmt = Math.round(totalAmt / 1.18);
-                            gstAmt = totalAmt - baseAmt;
-                        }
-                        
-                        // Table Rows
+                        const totalAmt = Number(amount || 0);
                         ctx.fillStyle = '#475569';
                         ctx.font = '22px Poppins, Arial, sans-serif';
-                        
-                        // Base Plan Row
-                        ctx.fillText(planLabel + ' (Base Price)', 140, 1130);
-                        ctx.textAlign = 'right';
-                        ctx.fillText(formatCurrency(baseAmt) + '.00', 1100, 1130);
-                        ctx.textAlign = 'left';
-                        
-                        // GST Row
-                        ctx.fillText('GST (18%)', 140, 1175);
-                        ctx.textAlign = 'right';
-                        ctx.fillText(formatCurrency(gstAmt) + '.00', 1100, 1175);
-                        ctx.textAlign = 'left';
-                        
+
+                        if (BILLING_GST_ENABLED) {
+                            const baseAmt = Math.round(totalAmt / 1.18);
+                            const gstAmt = totalAmt - baseAmt;
+
+                            // Base Plan Row
+                            ctx.fillText(planLabel + ' (Base Price)', 140, 1130);
+                            ctx.textAlign = 'right';
+                            ctx.fillText(formatCurrency(baseAmt) + '.00', 1100, 1130);
+                            ctx.textAlign = 'left';
+
+                            // GST Row
+                            ctx.fillText('GST (18%)', 140, 1175);
+                            ctx.textAlign = 'right';
+                            ctx.fillText(formatCurrency(gstAmt) + '.00', 1100, 1175);
+                            ctx.textAlign = 'left';
+                        } else {
+                            // Flat Plan Row (No GST)
+                            ctx.fillText(planLabel, 140, 1145);
+                            ctx.textAlign = 'right';
+                            ctx.fillText(formatCurrency(totalAmt) + '.00', 1100, 1145);
+                            ctx.textAlign = 'left';
+                        }
+
                         // Divider
                         ctx.beginPath();
                         ctx.moveTo(120, 1225);
                         ctx.lineTo(1120, 1225);
                         ctx.stroke();
-                        
+
                         // Total Row
                         ctx.fillStyle = '#1e293b';
                         ctx.font = 'bold 24px Poppins, Arial, sans-serif';
-                        ctx.fillText('TOTAL (GST Inclusive)', 140, 1255);
+                        ctx.fillText(BILLING_GST_ENABLED ? 'TOTAL (GST Inclusive)' : 'TOTAL PAID', 140, 1255);
                         ctx.textAlign = 'right';
                         ctx.fillText(formatCurrency(totalAmt) + '.00', 1100, 1255);
                         ctx.textAlign = 'left';
@@ -1165,7 +1204,7 @@
                         ctx.fillStyle = '#94a3b8';
                         ctx.font = 'italic 18px Poppins, Arial, sans-serif';
                         ctx.fillText('This is a computer-generated invoice and does not require a physical signature.', 380, 1530);
-                        ctx.fillText('For billing questions, please contact support@remarriagematrimony.com', 380, 1565);
+                        ctx.fillText('For billing questions, please contact vevahamatrimonydb@gmail.com', 380, 1565);
                         
                         // Trigger JPG download
                         canvas.toBlob(function(blob) {
@@ -1247,6 +1286,7 @@
 
             async function loadBillingData() {
                 if (!window.VMAuth || !VMAuth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+                await syncBillingPackages();
                 
                 // Check for payment success in URL query parameters
                 const urlParams = new URLSearchParams(window.location.search);

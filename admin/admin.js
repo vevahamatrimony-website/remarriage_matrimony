@@ -2720,7 +2720,7 @@
     const COMPANY = {
         name: 'Remarriage Matrimony',
         address: 'TNUHDB Keezhakuppam, Vallam, Panruti Taluk, Cuddalore District, Tamil Nadu – 607103',
-        phone: '+91 9487161672', email: 'support@remarriagematrimony.com'
+        phone: '+91 9487161672', email: 'vevahamatrimonydb@gmail.com'
     };
     function amountInWords(n) {
         const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];

@@ -136,7 +136,12 @@ app.use('/api/payment', require('./routes/payment'));
 app.get('/api/packages', (req, res) => {
     try {
         const pkgs = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'packages.json'), 'utf8'));
-        res.json({ success: true, packages: pkgs.packages || pkgs });
+        res.json({
+            success: true,
+            gst_enabled: !!pkgs.gst_enabled,
+            gst_rate: pkgs.gst_rate ?? 0.18,
+            packages: pkgs.packages || pkgs
+        });
     } catch (e) {
         res.status(500).json({ error: 'Failed to load packages' });
     }

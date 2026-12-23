@@ -7,7 +7,7 @@ const MAX_HISTORY_ITEMS = 6;
 const SITE_KNOWLEDGE = `RemarriageMatrimony quick facts:
 - Official website: https://www.remarriagematrimony.com
 - Business Hours: 10:00 AM to 06:00 PM (Monday to Saturday).
-- Support: +91 9487161672 | support@remarriagematrimony.com
+- Support: +91 9487161672 | vevahamatrimonydb@gmail.com
 - Key Pages: /membership.html, /active-members.html, /horoscopic-chatbot.html, /register.html.
 - Trust: Manual verification of all profiles, photo watermarking, secure data storage.`;
 
@@ -16,8 +16,8 @@ const STATIC_RESPONSES = [
         id: 'plans',
         triggers: ['membership', 'plan', 'upgrade', 'pricing', 'silver', 'gold', 'diamond', 'vip', 'cost', 'payment', 'price', 'money', 'subscribe'],
         replies: {
-            en: 'Vanakkam! We offer four Premium tiers (prices include 18% GST):\n\n1. **Silver** (₹1,179, 1 Month) - 15 Contacts\n2. **Gold** (₹2,359, 3 Months) - 30 Contacts\n3. **Diamond** (₹4,719, 6 Months) - 50 Contacts\n4. **VIP** (₹58,999, 12 Months) - Unlimited matching & concierge help.\n\nAll plans include verified profile access and messaging.',
-            ta: 'வணக்கம்! எங்களிடம் நான்கு பிரீமியம் திட்டங்கள் உள்ளன (18% GST உட்பட):\n\n1. **சில்வர்** (₹1,179, 1 மாதம்) - 15 தொடர்புகள்\n2. **கோல்ட்** (₹2,359, 3 மாதங்கள்) - 30 தொடர்புகள்\n3. **டைமண்ட்** (₹4,719, 6 மாதங்கள்) - 50 தொடர்புகள்\n4. **விஐபி** (₹58,999, 12 மாதங்கள்) - வரம்பற்ற பொருத்தங்கள் மற்றும் கன்சியர்ஜ் உதவி.\n\nஅனைத்து திட்டங்களிலும் சரிபார்க்கப்பட்ட சுயவிவர அணுகல் மற்றும் செய்தி அனுப்புதல் சேர்க்கப்பட்டுள்ளது.'
+            en: 'Vanakkam! We offer four Premium tiers:\n\n1. **Silver** (₹999, 1 Month) - 15 Contacts\n2. **Gold** (₹1,999, 3 Months) - 30 Contacts\n3. **Diamond** (₹3,999, 6 Months) - 50 Contacts\n4. **VIP** (₹49,999, 12 Months) - Unlimited matching & concierge help.\n\nAll plans include verified profile access and messaging.',
+            ta: 'வணக்கம்! எங்களிடம் நான்கு பிரீமியம் திட்டங்கள் உள்ளன:\n\n1. **சில்வர்** (₹999, 1 மாதம்) - 15 தொடர்புகள்\n2. **கோல்ட்** (₹1,999, 3 மாதங்கள்) - 30 தொடர்புகள்\n3. **டைமண்ட்** (₹3,999, 6 மாதங்கள்) - 50 தொடர்புகள்\n4. **விஐபி** (₹49,999, 12 மாதங்கள்) - வரம்பற்ற பொருத்தங்கள் மற்றும் கன்சியர்ஜ் உதவி.\n\nஅனைத்து திட்டங்களிலும் சரிபார்க்கப்பட்ட சுயவிவர அணுகல் மற்றும் செய்தி அனுப்புதல் சேர்க்கப்பட்டுள்ளது.'
         },
         linkLabel: 'View Plans',
         linkUrl: 'https://www.remarriagematrimony.com/membership.html'
@@ -36,8 +36,8 @@ const STATIC_RESPONSES = [
         id: 'contact',
         triggers: ['contact', 'phone', 'support', 'reach you', 'help', 'address', 'location', 'office', 'whatsapp', 'call', 'number', 'hours', 'time'],
         replies: {
-            en: 'Vanakkam! We are here to help during our business hours (10:00 AM - 06:00 PM):\n\n- **Call/Support**: +91 9487161672\n- **WhatsApp**: +91 73974 49549\n- **Email**: support@remarriagematrimony.com',
-            ta: 'வணக்கம்! எங்கள் அலுவலக நேரத்தில் (காலை 10 - மாலை 6) நாங்கள் உதவத் தயாராக உள்ளோம்:\n\n- **தொலைபேசி**: +91 9487161672\n- **வாட்ஸ்அப்**: +91 73974 49549\n- **மின்னஞ்சல்**: support@remarriagematrimony.com'
+            en: 'Vanakkam! We are here to help during our business hours (10:00 AM - 06:00 PM):\n\n- **Call/Support**: +91 9487161672\n- **WhatsApp**: +91 9487161672\n- **Email**: vevahamatrimonydb@gmail.com',
+            ta: 'வணக்கம்! எங்கள் அலுவலக நேரத்தில் (காலை 10 - மாலை 6) நாங்கள் உதவத் தயாராக உள்ளோம்:\n\n- **தொலைபேசி**: +91 9487161672\n- **வாட்ஸ்அப்**: +91 9487161672\n- **மின்னஞ்சல்**: vevahamatrimonydb@gmail.com'
         },
         linkLabel: 'Contact Us',
         linkUrl: 'https://www.remarriagematrimony.com/contact.html'
@@ -86,8 +86,8 @@ const STATIC_RESPONSES = [
         id: 'deleteAccount',
         triggers: ['delete', 'remove profile', 'deactivate', 'cancel', 'close account', 'stop'],
         replies: {
-            en: 'Vanakkam! If you want to take a break, you can "Self-Lock" your profile from the settings. To permanently delete your account, please contact our support at support@remarriagematrimony.com and we will process it in 24-48 hours.',
-            ta: 'வணக்கம்! உங்கள் சுயவிவரத்தைத் தற்காலிகமாக மறைக்க "Self-Lock" வசதியைப் பயன்படுத்தலாம். முழுமையாக நீக்க விரும்பினால், support@remarriagematrimony.com மின்னஞ்சல் செய்யவும்.'
+            en: 'Vanakkam! If you want to take a break, you can "Self-Lock" your profile from the settings. To permanently delete your account, please contact our support at vevahamatrimonydb@gmail.com and we will process it in 24-48 hours.',
+            ta: 'வணக்கம்! உங்கள் சுயவிவரத்தைத் தற்காலிகமாக மறைக்க "Self-Lock" வசதியைப் பயன்படுத்தலாம். முழுமையாக நீக்க விரும்பினால், vevahamatrimonydb@gmail.com மின்னஞ்சல் செய்யவும்.'
         },
         linkLabel: 'Contact Support',
         linkUrl: 'https://www.remarriagematrimony.com/contact.html'

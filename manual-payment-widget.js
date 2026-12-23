@@ -24,9 +24,9 @@
         try {
             const res = await fetch('/api/packages');
             const data = await res.json();
-            return data.packages || null;
+            return { gst_enabled: !!data.gst_enabled, packages: data.packages || null };
         } catch (_) {
-            return null;
+            return { gst_enabled: false, packages: null };
         }
     }
 
@@ -34,12 +34,14 @@
         return '₹' + Number(num || 0).toLocaleString('en-IN');
     }
 
-    function createModalHtml(settings, planKey, planData) {
+    function createModalHtml(settings, planKey, planData, gstEnabled) {
         const planName = planData?.name || (planKey.charAt(0).toUpperCase() + planKey.slice(1) + ' Plan');
         const duration = planData?.duration_label || (planKey === 'vip' ? '12 Months' : planKey === 'diamond' ? '6 Months' : planKey === 'gold' ? '3 Months' : '1 Month');
-        const totalAmount = planData?.total_price || (planKey === 'vip' ? 58999 : planKey === 'diamond' ? 4719 : planKey === 'gold' ? 2359 : 1179);
-        const basePrice = planData?.base_price || Math.round(totalAmount / 1.18);
-        const gstAmount = totalAmount - basePrice;
+        const fallbackBase = planKey === 'vip' ? 49999 : planKey === 'diamond' ? 3999 : planKey === 'gold' ? 1999 : 999;
+        const basePrice = Number(planData?.base_price || fallbackBase);
+        const totalAmount = gstEnabled
+            ? Number(planData?.total_price || Math.round(basePrice * 1.18))
+            : basePrice;
 
         const u = window.VMAuth?.user ? window.VMAuth.user() : null;
         const memberId = u?.member_id || localStorage.getItem('reg_member_id') || '';
@@ -75,7 +77,7 @@
                     </div>
                     <div class="text-right">
                         <div class="text-2xl font-black text-gray-900">${formatInr(totalAmount)}</div>
-                        <span class="text-[10px] text-gray-500 font-medium block">(₹${basePrice.toLocaleString('en-IN')} + 18% GST)</span>
+                        ${gstEnabled ? `<span class="text-[10px] text-gray-500 font-medium block">(₹${basePrice.toLocaleString('en-IN')} + 18% GST)</span>` : ''}
                     </div>
                 </div>
 
@@ -243,12 +245,14 @@
 
     window.openManualPaymentModal = async function (planKey = 'silver', options = {}) {
         const settings = await getPaymentSettings();
-        const pkgs = await getPackages();
+        const pkgRes = await getPackages();
+        const pkgs = pkgRes?.packages || null;
+        const gstEnabled = !!pkgRes?.gst_enabled;
         const planData = pkgs ? pkgs[planKey] : null;
 
         window.closeManualPaymentModal();
         const modalDiv = document.createElement('div');
-        modalDiv.innerHTML = createModalHtml(settings, planKey, planData);
+        modalDiv.innerHTML = createModalHtml(settings, planKey, planData, gstEnabled);
         document.body.appendChild(modalDiv.firstElementChild);
 
         const form = document.getElementById('vmManualPayForm');

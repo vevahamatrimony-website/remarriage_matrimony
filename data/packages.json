@@ -30,8 +30,8 @@
         }
       ],
       "gst_rate": 0.18,
-      "total_price": 1179,
-      "gst_amount": 180
+      "total_price": 999,
+      "gst_amount": 0
     },
     "gold": {
       "key": "gold",
@@ -63,8 +63,8 @@
         }
       ],
       "gst_rate": 0.18,
-      "total_price": 2359,
-      "gst_amount": 360
+      "total_price": 1999,
+      "gst_amount": 0
     },
     "diamond": {
       "key": "diamond",
@@ -100,8 +100,8 @@
         }
       ],
       "gst_rate": 0.18,
-      "total_price": 4719,
-      "gst_amount": 720
+      "total_price": 3999,
+      "gst_amount": 0
     },
     "vip": {
       "key": "vip",
@@ -135,8 +135,8 @@
         }
       ],
       "gst_rate": 0.18,
-      "total_price": 58999,
-      "gst_amount": 9000
+      "total_price": 49999,
+      "gst_amount": 0
     }
   },
   "active_members": {
@@ -144,5 +144,7 @@
     "gold": 0,
     "diamond": 0,
     "vip": 0
-  }
+  },
+  "gst_enabled": false,
+  "gst_rate": 0.18
 }

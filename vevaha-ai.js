@@ -16,7 +16,7 @@
             links: [{ label: 'Register Page', url: 'register.html' }]
         },
         MEMBERSHIP: {
-            keywords: ['membership', 'plan', 'silver', 'gold', 'diamond', 'vip', 'premium', 'cost', 'price', 'pay', 'gst', 'கட்டணம்', 'திட்டம்'],
+            keywords: ['membership', 'plan', 'silver', 'gold', 'diamond', 'vip', 'premium', 'cost', 'price', 'pay', 'கட்டணம்', 'திட்டம்'],
             ta: 'நாங்கள் நான்கு பிரீமியம் திட்டங்களை வழங்குகிறோம். சில்வர் திட்டம் பதினைந்து சுயவிவரங்களை பார்க்கவும் செய்திகளை அனுப்பவும் அனுமதிக்கிறது. கோல்ட் திட்டம் முப்பது சுயவிவரங்களை அனுமதிக்கிறது. டைமண்ட் திட்டம் ஐம்பது சுயவிவரங்களை வழங்குகிறது. விஐபி திட்டம் பிரத்தியேக தனிப்பயனாக்கப்பட்ட சேவைகளை வழங்குகிறது. விவரங்களை எங்கள் பிரீமியம் திட்டங்கள் பக்கத்தில் பார்க்கவும்.',
             en: 'We offer four premium membership plans. The Silver plan lets you view up to fifteen profiles and send messages. The Gold plan allows viewing thirty profiles. The Diamond plan increases the limit to fifty profiles. The VIP plan provides fifty custom profiles and exclusive personalized matchmaking. To upgrade, please check our Premium Plans page.',
             links: [{ label: 'Premium Plans', url: 'membership.html' }]
