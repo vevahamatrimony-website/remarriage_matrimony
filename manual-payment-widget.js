@@ -51,7 +51,7 @@
 
         return `
         <div id="vmManualPayModal" class="fixed inset-0 flex justify-center p-3 sm:p-4 overflow-y-auto" style="z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:flex-start;-webkit-overflow-scrolling:touch">
-            <div class="relative bg-white rounded-3xl shadow-2xl w-full p-5 sm:p-8 flex flex-col animate-in" style="font-family:'Poppins',sans-serif;max-width:36rem;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;margin:auto">
+            <div class="relative bg-white rounded-3xl shadow-2xl w-full p-5 sm:p-8 flex flex-col animate-in" style="font-family:'Poppins',sans-serif;max-width:42rem;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;margin:auto">
                 
                 <!-- Header -->
                 <div class="flex items-center justify-between pb-4 border-b border-gray-100">
@@ -88,19 +88,19 @@
                     <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100 flex flex-col sm:flex-row items-center gap-5">
                         ${settings.qr_url ? `
                         <div class="text-center flex-shrink-0">
-                            <img src="${settings.qr_url}" alt="UPI QR Code" class="w-32 h-32 object-contain bg-white p-2 rounded-xl border border-gray-200 shadow-sm mx-auto">
-                            <span class="text-[10px] text-gray-400 font-semibold block mt-1"><i class="fas fa-camera mr-1"></i>Scan with any UPI App</span>
+                            <img src="${settings.qr_url}" alt="UPI QR Code" onclick="window.open(this.src,'_blank','noopener')" title="Click to enlarge QR" style="width:220px;max-width:100%;height:auto;max-height:300px;object-fit:contain;cursor:zoom-in" class="bg-white p-2.5 rounded-2xl border border-gray-200 shadow-sm mx-auto">
+                            <span class="text-[11px] text-gray-500 font-semibold block mt-1.5"><i class="fas fa-camera mr-1"></i>Scan with any UPI App (click to enlarge)</span>
                         </div>
                         ` : ''}
                         
-                        <div class="flex-1 w-full space-y-2.5">
+                        <div class="flex-1 w-full min-w-0 space-y-2.5">
                             ${settings.upi_id ? `
-                            <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200 shadow-2xs">
-                                <div>
+                            <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-gray-200 shadow-2xs">
+                                <div class="min-w-0">
                                     <span class="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">UPI ID</span>
-                                    <span class="text-sm font-black text-gray-800 font-mono" id="vmPayUpiVal">${settings.upi_id}</span>
+                                    <span class="text-sm font-black text-gray-800 font-mono break-all" id="vmPayUpiVal">${settings.upi_id}</span>
                                 </div>
-                                <button type="button" onclick="window.copyPaymentText('${settings.upi_id}', 'UPI ID Copied!')" class="px-3 py-1.5 bg-pink-100 text-pink-700 hover:bg-pink-200 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                                <button type="button" onclick="window.copyPaymentText('${settings.upi_id}', 'UPI ID Copied!')" class="flex-shrink-0 px-3 py-1.5 bg-pink-100 text-pink-700 hover:bg-pink-200 rounded-lg text-xs font-bold transition flex items-center gap-1">
                                     <i class="fas fa-copy"></i> Copy
                                 </button>
                             </div>
