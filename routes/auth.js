@@ -12,7 +12,8 @@ const {
     profileBelongsToSite,
     generateSiteMemberId,
     sanitizeProfilePayloadForSchema,
-    syncUserPrivacyMetadata
+    syncUserPrivacyMetadata,
+    normalizeSharedSites
 } = require('../lib/site-isolation');
 const { validateRemarriagePayload } = require('../middleware/remarriageGuard');
 
@@ -48,7 +49,7 @@ async function sendEmailWithTimeout(mailOptions, timeoutMs = 15000) {
 
 // Helper to construct absolute redirect URLs with proper protocol
 function getRedirectUrl(page) {
-    let frontendUrl = process.env.FRONTEND_URL || 'https://www.remarriagematrimony.com';
+    let frontendUrl = process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com';
     if (!frontendUrl.startsWith('http://') && !frontendUrl.startsWith('https://')) {
         frontendUrl = 'https://' + frontendUrl;
     }
@@ -75,13 +76,13 @@ router.post('/send-otp', async (req, res) => {
         setTimeout(() => otpCache.delete(email.toLowerCase()), 15 * 60000 + 5000);
 
         const mailOptions = {
-            from: `"Remarriage Matrimony" <${process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com'}>`,
+            from: `"Vevaha Marumanam" <${process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com'}>`,
             to: email,
-            subject: 'Your Remarriage Matrimony Verification Code',
+            subject: 'Your Vevaha Marumanam Verification Code',
             html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
                 <div style="background-color: #db2777; padding: 20px; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 24px;">Remarriage Matrimony</h1>
+                    <h1 style="color: white; margin: 0; font-size: 24px;">Vevaha Marumanam</h1>
                 </div>
                 <div style="padding: 30px; background-color: #ffffff;">
                     <h2 style="color: #1f2937; margin-top: 0;">Email Verification</h2>
@@ -400,11 +401,11 @@ router.post('/login-mobile-otp', async (req, res) => {
         }
 
         if (!profile) {
-            return res.status(404).json({ error: 'No Remarriage Matrimony account found with this mobile number. Please register first.' });
+            return res.status(404).json({ error: 'No Vevaha Marumanam account found with this mobile number. Please register first.' });
         }
 
         if (!profileBelongsToSite(profile, siteConfig.siteKey)) {
-            return res.status(403).json({ error: 'This account is not registered on Remarriage Matrimony.' });
+            return res.status(403).json({ error: 'This account is not registered on Vevaha Marumanam.' });
         }
 
         if (profile.is_blocked) {
@@ -783,11 +784,17 @@ router.post('/register', async (req, res) => {
         const userHideHoroscope = !!profileInsert.hide_horoscope;
         profileInsert.hide_photo = true;
         profileInsert.hide_horoscope = true;
+        const sharedSites = normalizeSharedSites(req.body, siteConfig.siteKey, {
+            caste: profileInsert.caste,
+            marital_status: profileInsert.marital_status
+        });
         await syncUserPrivacyMetadata(supabaseAdmin, userId, {
             user_hide_photo: userHidePhoto,
             user_hide_horoscope: userHideHoroscope,
             photo_verified: false,
-            horoscope_verified: false
+            horoscope_verified: false,
+            shared_sites: sharedSites,
+            site_key: siteConfig.siteKey
         });
 
         // 2. Insert profile row — admin client bypasses RLS
@@ -916,7 +923,7 @@ router.post('/login', async (req, res) => {
         }
 
         if (!profileBelongsToSite(profile, siteConfig.siteKey)) {
-            return res.status(403).json({ error: 'This account is not registered on Remarriage Matrimony.' });
+            return res.status(403).json({ error: 'This account is not registered on Vevaha Marumanam.' });
         }
 
         if (profile.is_blocked) {

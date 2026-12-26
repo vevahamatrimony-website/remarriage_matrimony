@@ -39,7 +39,7 @@ const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models
 const MAX_HISTORY_ITEMS = 12;
 
 const HORO_SYSTEM_PROMPT = `
-You are VEVAHA HOROSCOPIC AI, an expert Vedic Astrologer for remarriagematrimony.com.
+You are VEVAHA HOROSCOPIC AI, an expert Vedic Astrologer for vevahamarumanam.com.
 Your expertise is EXCLUSIVELY in:
 1. Horoscope Matching (10 Porutham/Dashakoota)
 2. Rasi and Nakshatra compatibility

@@ -1,6 +1,6 @@
 
 /**
- * Global Settings Manager for RemarriageMatrimony Website
+ * Global Settings Manager for VevahaMarumanam Website
  * Handles language switching and theme management across all pages
  */
 
@@ -76,51 +76,51 @@ class VevahaGlobalSettings {
     updatePageTitle(language) {
         const pageTitleMap = {
             'index.html': {
-                en: 'remarriagematrimony - Find Your Perfect Life Partner',
+                en: 'vevahamarumanam - Find Your Perfect Life Partner',
                 ta: 'வேவாகாமேட்ரிமோனி - உங்கள் சரியான வாழ்க்கை துணையைக் கண்டறியுங்கள்'
             },
             'about.html': {
-                en: 'About Us - remarriagematrimony',
+                en: 'About Us - vevahamarumanam',
                 ta: 'எங்களைப் பற்றி - வேவாகாமேட்ரிமோனி'
             },
             'contact.html': {
-                en: 'Contact Us - remarriagematrimony',
+                en: 'Contact Us - vevahamarumanam',
                 ta: 'எங்களைத் தொடர்பு கொள்ளுங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'membership.html': {
-                en: 'Membership Plans - remarriagematrimony',
+                en: 'Membership Plans - vevahamarumanam',
                 ta: 'உறுப்பினர் திட்டங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'settings.html': {
-                en: 'Your Settings - remarriagematrimony',
+                en: 'Your Settings - vevahamarumanam',
                 ta: 'உங்கள் அமைப்புகள் - வேவாகாமேட்ரிமோனி'
             },
             'faq.html': {
-                en: 'Frequently Asked Questions - remarriagematrimony',
+                en: 'Frequently Asked Questions - vevahamarumanam',
                 ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள் - வேவாகாமேட்ரிமோனி'
             },
             'register.html': {
-                en: 'Register - remarriagematrimony',
+                en: 'Register - vevahamarumanam',
                 ta: 'பதிவு செய்யுங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'terms.html': {
-                en: 'Terms & Conditions - remarriagematrimony',
+                en: 'Terms & Conditions - vevahamarumanam',
                 ta: 'விதிமுறைகள் மற்றும் நிபந்தனைகள் - வேவாகாமேட்ரிமோனி'
             },
             'privacy-policy.html': {
-                en: 'Privacy Policy - remarriagematrimony',
+                en: 'Privacy Policy - vevahamarumanam',
                 ta: 'தனியுரிமைக் கொள்கை - வேவாகாமேட்ரிமோனி'
             },
             'help-center.html': {
-                en: 'Help Center - remarriagematrimony',
+                en: 'Help Center - vevahamarumanam',
                 ta: 'உதவி மையம் - வேவாகாமேட்ரிமோனி'
             },
             'safety-tips.html': {
-                en: 'Safety Tips - remarriagematrimony',
+                en: 'Safety Tips - vevahamarumanam',
                 ta: 'பாதுகாப்பு குறிப்புகள் - வேவாகாமேட்ரிமோனி'
             },
             'active-members.html': {
-                en: 'Active Members - remarriagematrimony',
+                en: 'Active Members - vevahamarumanam',
                 ta: 'செயலில் உள்ள உறுப்பினர்கள் - வேவாகாமேட்ரிமோனி'
             }
         };

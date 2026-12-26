@@ -1,4 +1,4 @@
-/* Remarriage Matrimony — Admin dashboard */
+/* Vevaha Marumanam — Admin dashboard */
 (function () {
     'use strict';
 
@@ -324,7 +324,7 @@
         ctx.fillStyle = top; ctx.fillRect(0, 0, W, 220);
         try { const logo = await loadImg('/images/vevaha-logo.png'); ctx.drawImage(logo, 48, 40, 84, 84); } catch (_) {}
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
-        ctx.font = '800 44px Poppins, sans-serif'; ctx.fillText('Remarriage Matrimony', 148, 72);
+        ctx.font = '800 44px Poppins, sans-serif'; ctx.fillText('Vevaha Marumanam', 148, 72);
         ctx.font = '500 26px Poppins, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText('Find your perfect life partner', 150, 112);
         ctx.font = '700 30px Poppins, sans-serif';
         const idW = ctx.measureText(r.member_id).width + 48;
@@ -390,7 +390,7 @@
             $('#shPreview').innerHTML = ''; $('#shPreview').appendChild(canvas);
         } catch (err) { $('#shPreview').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
         const fileName = `Vevaha-${r.member_id}.jpg`;
-        const caption = () => `💍 ${r.name}${r.age ? ', ' + r.age : ''}${r.caste ? ' · ' + r.caste : ''}${r.education ? ' · ' + r.education : ''}${r.place ? ' · ' + r.place : ''}\nView the full profile on Remarriage Matrimony: ${$('#shLink').value}`;
+        const caption = () => `💍 ${r.name}${r.age ? ', ' + r.age : ''}${r.caste ? ' · ' + r.caste : ''}${r.education ? ' · ' + r.education : ''}${r.place ? ' · ' + r.place : ''}\nView the full profile on Vevaha Marumanam: ${$('#shLink').value}`;
         // Save the card straight away so the shared link shows it as the WhatsApp preview
         const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
         blob = await (await fetch(dataUrl)).blob();
@@ -470,7 +470,7 @@
         $('#usCount').innerHTML = `Showing <b>${rows.length}</b> of ${us.rows.length} paid members`;
         $('#usRows').innerHTML = rows.length ? rows.map(r => {
             const tel = digits(r.mobile);
-            const wa = waLinkFor(r.mobile, `Hello ${r.name}, this is Remarriage Matrimony. ` + (r.status === 'expired' ? `Your ${r.plan_label} plan has ended. Renew now to continue contacting matches: ${location.origin}/membership.html` : `You have ${r.contacts_left == null ? 'unlimited' : r.contacts_left} contact views left on your ${r.plan_label} plan. Upgrade or renew any time: ${location.origin}/membership.html`));
+            const wa = waLinkFor(r.mobile, `Hello ${r.name}, this is Vevaha Marumanam. ` + (r.status === 'expired' ? `Your ${r.plan_label} plan has ended. Renew now to continue contacting matches: ${location.origin}/membership.html` : `You have ${r.contacts_left == null ? 'unlimited' : r.contacts_left} contact views left on your ${r.plan_label} plan. Upgrade or renew any time: ${location.origin}/membership.html`));
             const unl = r.contacts_allowed == null;
             const pct = unl ? 0 : r.contacts_pct;
             const barTone = pct >= 75 ? 'var(--red)' : pct >= 50 ? '#d97706' : 'var(--green)';
@@ -1120,7 +1120,9 @@
             ['membership_status', 'Membership status', 'select', opts(['active', 'Active'], ['expired', 'Expired'])]]],
         ['Visibility', [
             ['profile_visibility', 'Profile visibility', 'select', opts(['public', 'Visible in search'], ['hidden', 'Hidden'])],
-            ['is_managed', 'Managed by admin', 'select', YESNO], ['is_manually_online', 'Show as online', 'select', YESNO]]]
+            ['is_managed', 'Managed by admin', 'select', YESNO], ['is_manually_online', 'Show as online', 'select', YESNO],
+            ['show_on_vevaha', 'Also show on Vevaha Matrimony', 'select', YESNO],
+            ['show_on_vishvakarma', 'Also show on Vishwakarma Matrimony', 'select', YESNO]]]
     ];
     const OFFLINE_FORM = [
         ['Basic details', [['full_name', 'Full name *', 'text', null, true], ['gender', 'Gender', 'select', opts('', 'Male', 'Female')],
@@ -1405,6 +1407,20 @@
             initial.subcaste = subEl.value;
             if (casteEl) casteEl.addEventListener('change', () => syncSubcaste(''));
         }
+        if (source === 'live') {
+            const casteEl = form.elements.caste, shVk = form.elements.show_on_vishvakarma;
+            const syncCrossRm = () => {
+                if (shVk && shVk.closest('.field')) {
+                    const cVal = (casteEl && casteEl.value) || p.caste || '';
+                    const isVish = /vishwakarma|viswakarma|vishwagarma|viswagarma|kammalar/i.test(cVal);
+                    shVk.closest('.field').hidden = !isVish;
+                    if (!isVish) shVk.value = 'false';
+                }
+            };
+            syncCrossRm();
+            if (shVk) initial.show_on_vishvakarma = shVk.value;
+            if (casteEl) casteEl.addEventListener('change', syncCrossRm);
+        }
         // Choosing a plan fills in the expiry date from that package's validity period
         if (source === 'live' && form.elements.plan_name && form.elements.plan_expiry_date) {
             const planEl = form.elements.plan_name, expEl = form.elements.plan_expiry_date, statusEl = form.elements.membership_status;
@@ -1599,7 +1615,7 @@
             });
             if (body.subcaste === 'Other' && body.subcaste_other) body.subcaste = body.subcaste_other;
             delete body.subcaste_other;
-            ['hide_photo', 'hide_horoscope', 'is_managed', 'is_manually_online', 'preferred_match_horoscope', 'preferred_star_match'].forEach(k => { if (k in body) body[k] = body[k] === 'true'; });
+            ['hide_photo', 'hide_horoscope', 'is_managed', 'is_manually_online', 'preferred_match_horoscope', 'preferred_star_match', 'show_on_vevaha', 'show_on_vishvakarma'].forEach(k => { if (k in body) body[k] = body[k] === 'true'; });
             if (!isEdit) ['preferred_match_horoscope', 'preferred_star_match'].forEach(k => { if (body[k] === false) delete body[k]; }); // unticked = nothing to save
             const file = form.elements.photo.files[0];
             if (file && file.size > 5 * 1024 * 1024) {
@@ -2172,7 +2188,7 @@
 
     function waText(r, m) {
         const loginId = r.mobile || r.member_id;
-        return `Hello ${r.full_name},\n\nWelcome to Remarriage Matrimony! Your profile has been created.\n\n` +
+        return `Hello ${r.full_name},\n\nWelcome to Vevaha Marumanam! Your profile has been created.\n\n` +
             `Member ID: ${r.member_id}\nLogin ID: ${loginId}\nTemporary password: ${m.default_password}\n\n` +
             `Log in here: ${m.login_url}?u=${encodeURIComponent(loginId)}\n\n` +
             `On your first login you will be asked to create your own password.`;
@@ -2736,7 +2752,7 @@
 
     // ── Invoice (shown after a manual payment): print, PDF, WhatsApp ──
     const COMPANY = {
-        name: 'Remarriage Matrimony',
+        name: 'Vevaha Marumanam',
         address: 'TNUHDB Keezhakuppam, Vallam, Panruti Taluk, Cuddalore District, Tamil Nadu – 607103',
         phone: '+91 9487161672', email: 'vevahamatrimonydb@gmail.com'
     };
@@ -3019,7 +3035,7 @@
         $('#dashExpiringBadge').textContent = `${d.expiring.within7} in 7 days · ${d.expiring.within30} in 30 days`;
         limitedList('dashExpiring', d.expiring.rows, { title: 'Plans expiring in the next 30 days', empty: 'No paid plans end in the next 30 days.',
             search: r => [r.full_name, r.member_id, r.mobile, r.plan].join(' '), render: r => {
-            const wa = waLinkFor(r.mobile, `Hello ${r.full_name}, your Remarriage Matrimony ${titleCase(r.plan)} plan ends on ${fmtDate(r.expiry)}. Renew now to keep your contacts, messages and visibility: ${location.origin}/membership.html`);
+            const wa = waLinkFor(r.mobile, `Hello ${r.full_name}, your Vevaha Marumanam ${titleCase(r.plan)} plan ends on ${fmtDate(r.expiry)}. Renew now to keep your contacts, messages and visibility: ${location.origin}/membership.html`);
             return `<div class="mini-row">${personCell({ ...r, age: null })}
                 <span class="badge b-violet">${esc(titleCase(r.plan))}</span>
                 <span class="chip-days ${r.days_left <= 7 ? 'b-red' : 'b-amber'}">${r.days_left === 0 ? 'Today' : r.days_left + ' days'}</span>
@@ -3031,7 +3047,7 @@
         $('#dashCheckoutsBadge').textContent = d.checkouts.count ? `${d.checkouts.count} · ${inr(d.checkouts.value)}` : '';
         limitedList('dashCheckouts', d.checkouts.rows, { title: 'Incomplete checkouts (last 30 days)', empty: 'Nobody left a payment unfinished in the last 30 days.',
             search: r => [r.full_name, r.member_id, r.mobile, r.plan].join(' '), render: r => {
-            const wa = waLinkFor(r.mobile, `Hello ${r.full_name}, we noticed your ${titleCase(r.plan)} plan payment on Remarriage Matrimony was not completed. Need help? Reply here or complete it at ${location.origin}/membership.html`);
+            const wa = waLinkFor(r.mobile, `Hello ${r.full_name}, we noticed your ${titleCase(r.plan)} plan payment on Vevaha Marumanam was not completed. Need help? Reply here or complete it at ${location.origin}/membership.html`);
             return `<div class="mini-row">${personCell({ ...r, age: null })}
                 <span>${esc(titleCase(r.plan))} · <b>${inr(r.amount)}</b><br><small style="color:var(--muted)">${fmtDateTime(r.at)}</small></span>
                 ${r.mobile ? `<a class="btn btn-sm icon-btn" href="tel:${esc(digits(r.mobile))}" title="Call"><i class="fas fa-phone"></i></a>` : ''}

@@ -1,5 +1,5 @@
 
-// OpenRouter Configuration for RemarriageMatrimony AI Assistant
+// OpenRouter Configuration for VevahaMarumanam AI Assistant
 
 // OpenRouter connection test
 async function testOpenRouterConnection() {
@@ -36,8 +36,8 @@ const aiServices = {
                 headers: {
                     'Authorization': `Bearer ${apiKey}`,
                     'Content-Type': 'application/json',
-                    'HTTP-Referer': 'https://www.remarriagematrimony.com',
-                    'X-Title': 'RemarriageMatrimony Message Assistant'
+                    'HTTP-Referer': 'https://www.vevahamarumanam.com',
+                    'X-Title': 'VevahaMarumanam Message Assistant'
                 },
                 body: JSON.stringify({
                     model: 'google/gemma-3-12b-it:free',
@@ -109,8 +109,8 @@ const aiServices = {
                 headers: {
                     'Authorization': `Bearer ${apiKey}`,
                     'Content-Type': 'application/json',
-                    'HTTP-Referer': 'https://www.remarriagematrimony.com',
-                    'X-Title': 'RemarriageMatrimony Compatibility Assistant'
+                    'HTTP-Referer': 'https://www.vevahamarumanam.com',
+                    'X-Title': 'VevahaMarumanam Compatibility Assistant'
                 },
                 body: JSON.stringify({
                     model: 'mistralai/mistral-small-3.2-24b-instruct:free',

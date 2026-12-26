@@ -27,12 +27,14 @@ try {
 }
 let detectSchemaColumns = async () => ({ hasSiteKey: false });
 let applySiteFilter = (q) => q;
+let getCrossSiteSharingContext = async () => null;
 let applyMediaPrivacyForViewer = (p) => p;
 let siteConfig = { siteKey: 'remarriage' };
 try {
     const iso = require('../lib/site-isolation');
     detectSchemaColumns = iso.detectSchemaColumns;
     applySiteFilter = iso.applySiteFilter;
+    getCrossSiteSharingContext = iso.getCrossSiteSharingContext;
     applyMediaPrivacyForViewer = iso.applyMediaPrivacyForViewer;
     siteConfig = require('../config/site');
 } catch (_) {}
@@ -669,6 +671,7 @@ router.get('/candidates', requireAuth, async (req, res) => {
 
         // Query profiles with rasi AND star fields populated
         const schema = await detectSchemaColumns(supabaseAdmin);
+        const sharingCtx = await getCrossSiteSharingContext(supabaseAdmin, siteConfig.siteKey);
         let query = applySiteFilter(supabaseAdmin
             .from('profiles')
             .select(`id, member_id, full_name, gender, rasi, star,
@@ -677,7 +680,7 @@ router.get('/candidates', requireAuth, async (req, res) => {
             .eq('is_blocked', false)
             .neq('id', req.userId)
             .not('rasi', 'is', null)
-            .not('star', 'is', null), schema.hasSiteKey, siteConfig.siteKey, 'profiles');
+            .not('star', 'is', null), schema.hasSiteKey, siteConfig.siteKey, 'profiles', sharingCtx);
 
         if (targetGender) {
             query = query.ilike('gender', `${targetGender}%`);

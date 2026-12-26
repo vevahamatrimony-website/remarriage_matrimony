@@ -1,7 +1,7 @@
 ﻿{
     "name":  "remarriage-matrimony-backend",
     "version":  "1.0.0",
-    "description":  "Remarriage Matrimony Backend — Node.js + Express + Supabase",
+    "description":  "Vevaha Marumanam Backend — Node.js + Express + Supabase",
     "main":  "server.js",
     "engines":  {
                     "node":  "\u003e=20.0.0"

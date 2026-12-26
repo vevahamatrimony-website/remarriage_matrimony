@@ -33,8 +33,8 @@ const allowedOrigins = [
     process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com',
     'https://www.vevahamarumanam.com',
     'https://vevahamarumanam.com',
-    'https://www.remarriagematrimony.com',
-    'https://remarriagematrimony.com',
+    'https://www.vevahamarumanam.com',
+    'https://vevahamarumanam.com',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:3002',
@@ -96,7 +96,7 @@ app.use((req, res, next) => {
 app.get('/health', (req, res) => {
     res.json({
         status: 'OK',
-        service: 'Remarriage Matrimony API',
+        service: 'Vevaha Marumanam API',
         site_key: siteConfig.siteKey,
         site_name: siteConfig.siteName,
         remarriage_only: true,
@@ -166,7 +166,7 @@ app.post('/ai/clear-session', clearChatSession);
 app.get('/ai/health', (req, res) => {
     res.json({ 
         status: 'OK', 
-        service: 'Remarriage AI', 
+        service: 'Vevaha Marumanam AI', 
         gemini_enabled: !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_GEMINI_API_KEY),
         fallback_active: true
     });
@@ -230,10 +230,10 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`
 ╔══════════════════════════════════════════╗
-║   RemarriageMatrimony API Server             ║
+║   VevahaMarumanam API Server             ║
 ║   Port   : ${PORT}                          ║
 ║   Mode   : ${process.env.NODE_ENV || 'development'}                  ║
-║   Health : https://www.remarriagematrimony.com/health ║
+║   Health : https://www.vevahamarumanam.com/health ║
 ╚══════════════════════════════════════════╝
     `);
 });

@@ -1,6 +1,6 @@
 /**
  * language.js
- * RemarriageMatrimony Global Language & Translation Synchronizer
+ * VevahaMarumanam Global Language & Translation Synchronizer
  * Pre-synchronizes cookies synchronously before page scripts execute
  * to guarantee 100% persistent translation across navigation and reloads.
  */

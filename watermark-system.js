@@ -1,10 +1,10 @@
 
-// Centralized Watermark System for RemarriageMatrimony
+// Centralized Watermark System for VevahaMarumanam
 // This ensures all user profile photos have consistent watermarking across all pages
 
 class WatermarkSystem {
     constructor() {
-        this.watermarkText = 'remarriagematrimony';
+        this.watermarkText = 'vevahamarumanam';
         this.watermarkColor = 'rgba(255, 255, 255, 0.8)'; // White with 80% opacity
         this.strokeColor = 'rgba(255, 255, 255, 0.9)'; // White stroke
         this.cornerWatermarkColor = 'rgba(255, 255, 255, 0.8)';

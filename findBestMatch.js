@@ -71,9 +71,9 @@ function getHoroscopicAPIEndpoint() {
     const protocol = window.location.protocol;
 
     // Production domain
-    if (hostname === 'remarriagematrimony.com' || 
-        hostname === 'www.remarriagematrimony.com' ||
-        hostname.includes('remarriagematrimony.com')) {
+    if (hostname === 'vevahamarumanam.com' || 
+        hostname === 'www.vevahamarumanam.com' ||
+        hostname.includes('vevahamarumanam.com')) {
         return `${protocol}//${hostname}`;
     }
 

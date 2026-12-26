@@ -1,6 +1,6 @@
 /**
  * translate-widget.js
- * RemarriageMatrimony Custom Translate Widget
+ * VevahaMarumanam Custom Translate Widget
  * Displays a clean translate floating button.
  * Clicking opens a custom popup with English (🇬🇧) and Tamil (🇮🇳 தமிழ்) choices.
  * Absolutely NO default Google arrows, banners, boxes, or legacy icons.

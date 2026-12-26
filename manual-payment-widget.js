@@ -1,6 +1,6 @@
 /**
  * manual-payment-widget.js
- * Remarriage Matrimony — Manual Payment Modal & Submission Widget
+ * Vevaha Marumanam — Manual Payment Modal & Submission Widget
  * Seamlessly handles Admin Panel's Manual Payment Switch on public website
  */
 (function () {
@@ -134,7 +134,7 @@
                             <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
                         </summary>
                         <div class="mt-3 pt-3 border-t border-gray-200 grid grid-cols-2 gap-3 text-xs">
-                            <div><span class="text-gray-400 block font-medium">Account Name:</span><b>${settings.account_name || settings.payee_name || 'Remarriage Matrimony'}</b></div>
+                            <div><span class="text-gray-400 block font-medium">Account Name:</span><b>${settings.account_name || settings.payee_name || 'Vevaha Marumanam'}</b></div>
                             <div><span class="text-gray-400 block font-medium">Account No:</span><b class="font-mono">${settings.account_number}</b></div>
                             <div><span class="text-gray-400 block font-medium">IFSC Code:</span><b class="font-mono uppercase">${settings.ifsc || '—'}</b></div>
                             <div><span class="text-gray-400 block font-medium">Bank & Branch:</span><b>${settings.bank_name || '—'} ${settings.branch ? '(' + settings.branch + ')' : ''}</b></div>

@@ -1,4 +1,4 @@
-/* RemarriageMatrimony – robust mobile sidebar, navbar & UX
+/* VevahaMarumanam – robust mobile sidebar, navbar & UX
    Works seamlessly across both public pages and after-login pages. */
 (function () {
   'use strict';

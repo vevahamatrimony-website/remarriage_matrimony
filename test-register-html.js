@@ -19,7 +19,7 @@ assert.ok(html.includes('type="checkbox" id="photoPromoConsent"'), 'Checkbox typ
 assert.ok(!html.includes('id="photoPromoConsent" checked'), 'Checkbox is NOT checked by default');
 
 // 3. Exact label text
-const expectedLabel = 'I agree to the use of my profile photo for remarriagematrimony.com promotions and advertisements, even if hidden on my profile.';
+const expectedLabel = 'I agree to the use of my profile photo for vevahamarumanam.com promotions and advertisements, even if hidden on my profile.';
 assert.ok(html.includes(expectedLabel), 'Exact label text is present');
 
 // 4. Button #nextStep2 disabled by default and aria-disabled="true"

@@ -1,5 +1,5 @@
 /**
- * Unified Member Card Component for RemarriageMatrimony
+ * Unified Member Card Component for VevahaMarumanam
  * Matches the exact design from provided image
  */
 

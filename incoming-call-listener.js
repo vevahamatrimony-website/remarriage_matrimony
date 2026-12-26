@@ -146,7 +146,7 @@
                     <div class="icl-info">
                         <div class="icl-label">${labelText}</div>
                         <div class="icl-name">${fromName}</div>
-                        <div class="icl-sub">RemarriageMatrimony</div>
+                        <div class="icl-sub">VevahaMarumanam</div>
                     </div>
                 </div>
                 <div class="icl-actions">

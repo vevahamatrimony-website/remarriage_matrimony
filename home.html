@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ec4899">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <meta name="apple-mobile-web-app-title" content="VevahaMarumanam">
     <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
 
     <script src="call-manager.js"></script>
@@ -15,7 +15,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member Home - RemarriageMatrimony</title><!-- Razorpay MUST load in <head> per official docs -->
+    <title>Member Home - VevahaMarumanam</title><!-- Razorpay MUST load in <head> per official docs -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -287,7 +287,7 @@
                         aria-label="Open navigation"><i class="fas fa-bars text-xl"></i></button><a href="home.html"
                         class="flex items-center text-xl font-semibold text-pink-600"><img src="images/vevaha-logo.png"
                             alt="Remarriage" class="w-10 h-10 mr-2">
-                        RemarriageMatrimony
+                        VevahaMarumanam
                     </a></div><!-- Search Bar -->
                 <div class="relative hidden md:block"><input type="text" id="searchInput" placeholder="Search..."
                         class="bg-gray-100 text-gray-700 rounded-full px-4 py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white w-64 transition-all duration-300"
@@ -380,7 +380,7 @@
                                 <div class="space-y-3 flex-1">
                                     <div>
                                         <p class="text-sm text-gray-500 mb-1" id="welcomeLine">Welcome to
-                                            RemarriageMatrimony</p>
+                                            VevahaMarumanam</p>
                                         <h1 class="text-3xl font-bold gradient-text mb-2" id="summaryName">Member Name
                                         </h1><span id="summaryMemberId"
                                             class="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-purple-50 text-pink-600 text-xs font-semibold border border-pink-100">Member
@@ -820,7 +820,7 @@
                 }
             }
         </style>
-        <div class="pb-logo">remarriagematrimony</div>
+        <div class="pb-logo">vevahamarumanam</div>
         <div class="pb-title">Membership Invoice</div>
         <div id="__pbContent"></div>
     </div>
@@ -1381,7 +1381,7 @@
 
                     const options = {
                         key: resp.key_id,
-                        name: "RemarriageMatrimony",
+                        name: "VevahaMarumanam",
                         description: `${currentSelectedPlan.toUpperCase()} Membership Upgrade`,
                         theme: { color: "#ec4899" },
                         handler: async function (res) {
@@ -1577,7 +1577,7 @@
                     '.footer { margin-top: 60px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }' +
                     '@media print { .no-print { display: none; } }' +
                     '<\/style><\/head><body>' +
-                    '<div class="header"><div class="logo">remarriagematrimony<\/div><div class="receipt-title">Official Receipt<\/div><\/div>' +
+                    '<div class="header"><div class="logo">vevahamarumanam<\/div><div class="receipt-title">Official Receipt<\/div><\/div>' +
                     '<div class="info-grid">' +
                     '<div><p class="label">Member Name<\/p><p class="value">' + (p.full_name || 'N/A') + '<\/p><\/div>' +
                     '<div><p class="label">Member ID<\/p><p class="value">' + (p.member_id || '#0000') + '<\/p><\/div>' +
@@ -1585,8 +1585,8 @@
                     '<div><p class="label">Date<\/p><p class="value">' + new Date().toLocaleDateString() + '<\/p><\/div>' +
                     '<\/div>' +
                     '<div class="footer">' +
-                    '<p>Thank you for being a valued member of RemarriageMatrimony.<\/p>' +
-                    '<p>&copy; ' + new Date().getFullYear() + ' RemarriageMatrimony. All rights reserved.<\/p>' +
+                    '<p>Thank you for being a valued member of VevahaMarumanam.<\/p>' +
+                    '<p>&copy; ' + new Date().getFullYear() + ' VevahaMarumanam. All rights reserved.<\/p>' +
                     '<\/div>' +
                     '<scr' + 'ipt>window.onload = () => { window.print(); setTimeout(() => window.close(), 500); };<\/scr' + 'ipt>' +
                     '<\/body><\/html>'

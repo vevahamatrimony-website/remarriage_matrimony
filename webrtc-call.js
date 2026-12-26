@@ -1,5 +1,5 @@
 /**
- * webrtc-call.js — Pure WebRTC Call Engine for RemarriageMatrimony
+ * webrtc-call.js — Pure WebRTC Call Engine for VevahaMarumanam
  * Signaling: HTTP polling via /api/signal/* (no WebSockets needed)
  * Works reliably through any nginx/Hostinger proxy.
  */

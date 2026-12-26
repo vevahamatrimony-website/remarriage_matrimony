@@ -1,10 +1,10 @@
 /**
- * Site Identity & Rules Configuration — Remarriage Matrimony
+ * Site Identity & Rules Configuration — Vevaha Marumanam
  */
 module.exports = {
     siteKey: process.env.SITE_KEY || 'remarriage',
-    siteName: process.env.SITE_NAME || 'Remarriage Matrimony',
-    shortName: 'RemarriageMatrimony',
+    siteName: process.env.SITE_NAME || 'Vevaha Marumanam',
+    shortName: 'VevahaMarumanam',
     domain: process.env.FRONTEND_URL || 'https://www.vevahamarumanam.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'RM',
     supportEmail: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com',

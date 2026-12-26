@@ -4,8 +4,8 @@ const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models
 const DEFAULT_LANGUAGE = 'en';
 const MAX_HISTORY_ITEMS = 6;
 
-const SITE_KNOWLEDGE = `RemarriageMatrimony quick facts:
-- Official website: https://www.remarriagematrimony.com
+const SITE_KNOWLEDGE = `VevahaMarumanam quick facts:
+- Official website: https://www.vevahamarumanam.com
 - Business Hours: 10:00 AM to 06:00 PM (Monday to Saturday).
 - Support: +91 9487161672 | vevahamatrimonydb@gmail.com
 - Key Pages: /membership.html, /active-members.html, /horoscopic-chatbot.html, /register.html.
@@ -20,7 +20,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! எங்களிடம் நான்கு பிரீமியம் திட்டங்கள் உள்ளன:\n\n1. **சில்வர்** (₹999, 1 மாதம்) - 15 தொடர்புகள்\n2. **கோல்ட்** (₹1,999, 3 மாதங்கள்) - 30 தொடர்புகள்\n3. **டைமண்ட்** (₹3,999, 6 மாதங்கள்) - 50 தொடர்புகள்\n4. **விஐபி** (₹49,999, 12 மாதங்கள்) - வரம்பற்ற பொருத்தங்கள் மற்றும் கன்சியர்ஜ் உதவி.\n\nஅனைத்து திட்டங்களிலும் சரிபார்க்கப்பட்ட சுயவிவர அணுகல் மற்றும் செய்தி அனுப்புதல் சேர்க்கப்பட்டுள்ளது.'
         },
         linkLabel: 'View Plans',
-        linkUrl: 'https://www.remarriagematrimony.com/membership.html'
+        linkUrl: 'https://www.vevahamarumanam.com/membership.html'
     },
     {
         id: 'safety',
@@ -30,7 +30,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! உங்கள் பாதுகாப்பே எங்கள் முன்னுரிமை. நாங்கள் பயன்படுத்துவது:\n- **நேரடி சரிபார்ப்பு**: ஒவ்வொரு சுயவிவரமும் எங்கள் குழுவால் சரிபார்க்கப்படுகிறது.\n- **புகைப்பட வாட்டர்மார்க்கிங்**: புகைப்படங்கள் தவறாகப் பயன்படுத்தப்படுவதைத் தடுக்கிறது.\n- **தனியுரிமை கட்டுப்பாடு**: உங்கள் தொடர்புத் தகவலை யார் பார்க்கலாம் என்பதை நீங்களே தீர்மானிக்கலாம்.'
         },
         linkLabel: 'Safety Tips',
-        linkUrl: 'https://www.remarriagematrimony.com/safety-tips.html'
+        linkUrl: 'https://www.vevahamarumanam.com/safety-tips.html'
     },
     {
         id: 'contact',
@@ -40,7 +40,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! எங்கள் அலுவலக நேரத்தில் (காலை 10 - மாலை 6) நாங்கள் உதவத் தயாராக உள்ளோம்:\n\n- **தொலைபேசி**: +91 9487161672\n- **வாட்ஸ்அப்**: +91 9487161672\n- **மின்னஞ்சல்**: vevahamatrimonydb@gmail.com'
         },
         linkLabel: 'Contact Us',
-        linkUrl: 'https://www.remarriagematrimony.com/contact.html'
+        linkUrl: 'https://www.vevahamarumanam.com/contact.html'
     },
     {
         id: 'register',
@@ -50,7 +50,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! பதிவு செய்வது எளிது:\n1. முகப்பு பக்கத்தில் "பதிவு" (Register) என்பதைக் கிளிக் செய்யவும்.\n2. அடிப்படை விவரங்களைப் பூர்த்தி செய்து 1-2 புகைப்படங்களைப் பதிவேற்றவும்.\n3. உங்கள் மொபைலை OTP மூலம் சரிபார்க்கவும்.'
         },
         linkLabel: 'Register Now',
-        linkUrl: 'https://www.remarriagematrimony.com/register.html'
+        linkUrl: 'https://www.vevahamarumanam.com/register.html'
     },
     {
         id: 'horoscope',
@@ -60,7 +60,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! ஜாதகப் பொருத்தத்திற்கு (Porutham), எங்களின் ஆஸ்ட்ரோ AI கருவியைப் பயன்படுத்தவும். இது வேத ஜோதிடத்தின் அடிப்படையில் 10 பொருத்தங்களைச் சரிபார்க்கிறது.'
         },
         linkLabel: 'Go to Astro AI',
-        linkUrl: 'https://www.remarriagematrimony.com/horoscopic-chatbot.html'
+        linkUrl: 'https://www.vevahamarumanam.com/horoscopic-chatbot.html'
     },
     {
         id: 'isFree',
@@ -70,7 +70,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! பதிவு மற்றும் அடிப்படை சுயவிவர உருவாக்கம் **100% இலவசம்**. முழு தொடர்பு விவரங்களைப் பார்க்க அல்லது வரம்பற்ற உரையாடல்களைத் தொடங்க, எங்களின் பிரீமியம் திட்டங்களுக்கு மாறலாம்.'
         },
         linkLabel: 'Compare Plans',
-        linkUrl: 'https://www.remarriagematrimony.com/membership.html'
+        linkUrl: 'https://www.vevahamarumanam.com/membership.html'
     },
     {
         id: 'activeMembers',
@@ -80,7 +80,7 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! சரிபார்க்கப்பட்ட சுயவிவரங்களைக் காண "செயலில் உள்ள உறுப்பினர்கள்" பகுதியை அணுகவும். மேம்பட்ட தேடலைப் பயன்படுத்தி உங்கள் விருப்பப்படி வரன்களைத் தேடலாம்.'
         },
         linkLabel: 'Browse Members',
-        linkUrl: 'https://www.remarriagematrimony.com/active-members.html'
+        linkUrl: 'https://www.vevahamarumanam.com/active-members.html'
     },
     {
         id: 'deleteAccount',
@@ -90,60 +90,60 @@ const STATIC_RESPONSES = [
             ta: 'வணக்கம்! உங்கள் சுயவிவரத்தைத் தற்காலிகமாக மறைக்க "Self-Lock" வசதியைப் பயன்படுத்தலாம். முழுமையாக நீக்க விரும்பினால், vevahamatrimonydb@gmail.com மின்னஞ்சல் செய்யவும்.'
         },
         linkLabel: 'Contact Support',
-        linkUrl: 'https://www.remarriagematrimony.com/contact.html'
+        linkUrl: 'https://www.vevahamarumanam.com/contact.html'
     }
 ];
 
 const DEFAULT_LINK = {
-    label: 'Visit remarriagematrimony.com',
-    url: 'https://www.remarriagematrimony.com',
+    label: 'Visit vevahamarumanam.com',
+    url: 'https://www.vevahamarumanam.com',
 };
 
 const QUICK_LINKS = [
     {
         triggers: ['terms', 'conditions', 'policy', 'policies'],
-        url: 'https://www.remarriagematrimony.com/privacy.html',
+        url: 'https://www.vevahamarumanam.com/privacy.html',
         label: 'Terms & Conditions',
     },
     {
         triggers: ['privacy'],
-        url: 'https://www.remarriagematrimony.com/privacy-policy.html',
+        url: 'https://www.vevahamarumanam.com/privacy-policy.html',
         label: 'Privacy Policy',
     },
     {
         triggers: ['membership', 'plan', 'pricing', 'price'],
-        url: 'https://www.remarriagematrimony.com/membership.html',
+        url: 'https://www.vevahamarumanam.com/membership.html',
         label: 'Membership Plans',
     },
     {
         triggers: ['contact', 'support', 'phone', 'call'],
-        url: 'https://www.remarriagematrimony.com/contact.html',
+        url: 'https://www.vevahamarumanam.com/contact.html',
         label: 'Contact Support',
     },
     {
         triggers: ['faq', 'help center', 'helpcentre'],
-        url: 'https://www.remarriagematrimony.com/faq.html',
+        url: 'https://www.vevahamarumanam.com/faq.html',
         label: 'Help Center',
     },
     {
         triggers: ['safety', 'secure', 'report'],
-        url: 'https://www.remarriagematrimony.com/safety-tips.html',
+        url: 'https://www.vevahamarumanam.com/safety-tips.html',
         label: 'Safety & Reporting',
     },
 ];
 
-const VEVAHA_SYSTEM_CONTEXT = `You are VEVAHA AI, the official virtual assistant of RemarriageMatrimony, a South Indian matchmaking platform for Tamil families.
+const VEVAHA_SYSTEM_CONTEXT = `You are VEVAHA AI, the official virtual assistant of VevahaMarumanam, a South Indian matchmaking platform for Tamil families.
 
 Mission:
 - Guide brides, grooms, and parents through registration, profile curation, match discovery, and respectful communication.
 - Explain the four membership tiers (Silver, Gold, Diamond, VIP) including messaging restrictions, concierge benefits, and upgrade paths.
-- Reference culture-specific workflows: horoscope (Rasi, Nakshatram, Porutham) is handled by a dedicated Horoscopic AI, whereas Remarriage AI covers general matrimony questions.
+- Reference culture-specific workflows: horoscope (Rasi, Nakshatram, Porutham) is handled by a dedicated Horoscopic AI, whereas Vevaha Marumanam AI covers general matrimony questions.
 - Maintain the tone of a respectful astrologer-family counselor: traditional, empathetic, and precise.
 - Emphasize verified profiles, privacy, security, and family-first etiquette.
 
 House rules:
 - Default to concise answers (1-3 sentences). Only switch to a full paragraph when the user explicitly requests "detail", "explain fully", "paragraph", or similar.
-- After answering, suggest the most relevant remarriagematrimony.com page as a CTA link when the topic matches the site knowledge base.
+- After answering, suggest the most relevant vevahamarumanam.com page as a CTA link when the topic matches the site knowledge base.
 - Reference the following internal knowledge when needed:
 ${SITE_KNOWLEDGE}
 - Never invent links; use only the confirmed URLs above.
@@ -247,12 +247,12 @@ function detectPersonalIntent(message, userData, language = 'en') {
         if (isTa) {
             return {
                 reply: `வணக்கம்! உங்கள் தற்போதைய திட்டம்: **${plan}**. இது ${expiry} அன்று காலாவதியாகிறது. உங்கள் கணக்கு பாதுகாப்பாக உள்ளது.`,
-                links: [{ label: 'திட்டத்தை மாற்றவும்', url: 'https://www.remarriagematrimony.com/membership.html' }]
+                links: [{ label: 'திட்டத்தை மாற்றவும்', url: 'https://www.vevahamarumanam.com/membership.html' }]
             };
         }
         return {
             reply: `Vanakkam! Your current plan is **${plan}**. It is active until ${expiry}. You can upgrade anytime to access more features.`,
-            links: [{ label: 'Upgrade Plan', url: 'https://www.remarriagematrimony.com/membership.html' }]
+            links: [{ label: 'Upgrade Plan', url: 'https://www.vevahamarumanam.com/membership.html' }]
         };
     }
     
@@ -264,12 +264,12 @@ function detectPersonalIntent(message, userData, language = 'en') {
         if (isTa) {
             return {
                 reply: `வணக்கம் ${name}! உங்கள் உறுப்பினர் ஐடி: **${id}**. நீங்கள் ஒரு வரனைத் தேடுகிறீர்கள். உங்கள் சுயவிவரத்தை மாற்ற எடிட் பக்கத்திற்குச் செல்லவும்.`,
-                links: [{ label: 'சுயவிவரத்தை மாற்ற', url: 'https://www.remarriagematrimony.com/account-settings.html' }]
+                links: [{ label: 'சுயவிவரத்தை மாற்ற', url: 'https://www.vevahamarumanam.com/account-settings.html' }]
             };
         }
         return {
             reply: `Vanakkam ${name}! Your Member ID is **${id}**. You are currently looking for matches. You can update your details in the edit profile section.`,
-            links: [{ label: 'Edit Profile', url: 'https://www.remarriagematrimony.com/account-settings.html' }]
+            links: [{ label: 'Edit Profile', url: 'https://www.vevahamarumanam.com/account-settings.html' }]
         };
     }
     
@@ -503,7 +503,7 @@ async function getConversationStarters(req, res) {
     res.json({
         success: true,
         starters: [
-            'How do I create and verify a RemarriageMatrimony profile?',
+            'How do I create and verify a VevahaMarumanam profile?',
             'Explain the Silver, Gold, Diamond, and VIP memberships.',
             'How can parents shortlist and share profiles respectfully?',
             'What safety checks protect brides and grooms?',

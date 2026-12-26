@@ -79,7 +79,7 @@ router.get('/settings', (req, res) => {
         res.json({
             mode: settings.mode || 'gateway',
             qr_url: settings.qr_url || '',
-            payee_name: settings.payee_name || 'Remarriage Matrimony',
+            payee_name: settings.payee_name || 'Vevaha Marumanam',
             upi_id: settings.upi_id || '',
             gpay_number: settings.gpay_number || '',
             account_name: settings.account_name || '',

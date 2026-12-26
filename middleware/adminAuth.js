@@ -57,7 +57,7 @@ async function requireAdmin(req, res, next) {
             try {
                 const { data: { user }, error } = await supabaseAdmin.auth.getUser(token);
                 if (!error && user) {
-                    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@remarriagematrimony.com').toLowerCase();
+                    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@vevahamarumanam.com').toLowerCase();
                     const userEmail = (user.email || '').toLowerCase();
                     const isStaff = user.user_metadata?.staff_account === true;
 
@@ -82,7 +82,7 @@ async function requireAdmin(req, res, next) {
 
         req.adminUser = {
             id: decoded.id || 'admin-root',
-            email: decoded.email || 'vevaha@remarriagematrimony.com',
+            email: decoded.email || 'vevaha@vevahamarumanam.com',
             username: decoded.username || (decoded.role === 'owner' ? 'vevaha' : 'worker'),
             name: decoded.name || (decoded.role === 'owner' ? 'Owner' : 'Staff Worker'),
             role: decoded.role === 'staff' ? 'staff' : 'owner'

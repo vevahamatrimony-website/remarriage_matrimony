@@ -1,12 +1,12 @@
 
 // ========================================
-// REMARRIAGE MATRIMONY - SHARED NAVBAR COMPONENT
+// VEVAHA MARUMANAM - SHARED NAVBAR COMPONENT
 // Dynamically renders navbar based on auth state
 // ========================================
 
 const NAVBAR_CONFIG = {
     LOGO_SRC: 'images/vevaha-logo.png',
-    BRAND_NAME: 'RemarriageMatrimony',
+    BRAND_NAME: 'VevahaMarumanam',
     PUBLIC_LINKS: [
         { href: 'index.html', label: 'Home', labelTa: 'முகப்பு' },
         { href: 'register.html', label: 'Register', labelTa: 'பதிவு' },

@@ -55,8 +55,8 @@ const GlobalSearch = (() => {
         { page: "active-members.html", icon: "fas fa-users", title: "Browse profiles", subtitle: "View active members", color: "text-blue-500" },
         { page: "membership.html", icon: "fas fa-crown", title: "Premium members", subtitle: "View premium profiles", color: "text-purple-500" },
         { page: "settings.html", icon: "fas fa-cog", title: "⚙️ Settings", subtitle: "Customize your experience", color: "text-gray-500" },
-        { page: "about.html", icon: "fas fa-info-circle", title: "About us", subtitle: "Learn more about remarriagematrimony", color: "text-orange-500" },
-        { page: "contact.html", icon: "fas fa-envelope", title: "Contact us", subtitle: "Get in touch with remarriagematrimony", color: "text-green-500" }
+        { page: "about.html", icon: "fas fa-info-circle", title: "About us", subtitle: "Learn more about vevahamarumanam", color: "text-orange-500" },
+        { page: "contact.html", icon: "fas fa-envelope", title: "Contact us", subtitle: "Get in touch with vevahamarumanam", color: "text-green-500" }
     ];
 
     let suggestionsVisible = false;

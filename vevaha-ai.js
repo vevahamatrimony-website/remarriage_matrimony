@@ -3,16 +3,16 @@
 
     const MAX_HISTORY_ITEMS = 10;
     const QUICK_QUESTION_PROMPTS = {
-        how_to_find: 'How do I search profiles and use filters on RemarriageMatrimony to find the right matches?',
+        how_to_find: 'How do I search profiles and use filters on VevahaMarumanam to find the right matches?',
         membership_plans: 'Can you explain the Silver, Gold, Diamond, and VIP membership plans with their messaging limits?',
-        how_it_works: 'Walk me through how RemarriageMatrimony works from registration to getting connected with families.'
+        how_it_works: 'Walk me through how VevahaMarumanam works from registration to getting connected with families.'
     };
 
     const INTENTS = {
         REGISTRATION: {
             keywords: ['register', 'signup', 'sign up', 'creation', 'account', 'create profile', 'how to register', 'பதிவு', 'கணக்கு'],
             ta: 'வேவாகாமேட்ரிமோனியில் பதிவு செய்வது எளிதானது. பதிவு செய்ய, எங்கள் பதிவு பக்கத்திற்குச் சென்று உங்கள் அடிப்படை விவரங்கள், கல்வி மற்றும் தொழில் விவரங்களை நிரப்பவும். உங்கள் ஜாதகம் மற்றும் புகைப்படங்களையும் பதிவேற்றலாம். பதிவுப் பக்கத்திற்குச் சென்று உங்கள் கணக்கை உருவாக்கத் தொடங்குங்கள்.',
-            en: 'RemarriageMatrimony registration is quick and simple. To register, visit our registration page and fill in your basic details, background, education, and career details. You can also upload your horoscope and profile photos. Once completed, your profile goes live for matches to see. Please visit the Register page to begin.',
+            en: 'VevahaMarumanam registration is quick and simple. To register, visit our registration page and fill in your basic details, background, education, and career details. You can also upload your horoscope and profile photos. Once completed, your profile goes live for matches to see. Please visit the Register page to begin.',
             links: [{ label: 'Register Page', url: 'register.html' }]
         },
         MEMBERSHIP: {
@@ -24,7 +24,7 @@
         HOROSCOPE: {
             keywords: ['horoscope', 'matching', 'porutham', 'star', 'rasi', 'natchathiram', 'ஜாதகம்', 'பொருத்தம்'],
             ta: 'ஜாதக பொருத்தம் எங்கள் சேவையின் முக்கிய அம்சமாகும். உங்கள் ராசி, நட்சத்திரம் மற்றும் கிரக நிலைகளை பகுப்பாய்வு செய்து திருமண பொருத்தத்தை எங்கள் தளம் கணக்கிடுகிறது. இது உங்களுக்கு சிறந்த பொருத்தமான இணையை கண்டறிய உதவும். உங்கள் ஜாதகத்தை ஒப்பிட, எங்கள் ஜாதக பொருத்தம் பக்கத்திற்குச் செல்லவும்.',
-            en: 'Horoscope matching is a core feature of RemarriageMatrimony. Our system automatically analyzes zodiac signs, stars, and planetary positions to calculate compatibility points for you. This helps you identify matches with high planetary and cultural harmony. To start matching your stars and planetary details, please visit the Horoscope Matching page.',
+            en: 'Horoscope matching is a core feature of VevahaMarumanam. Our system automatically analyzes zodiac signs, stars, and planetary positions to calculate compatibility points for you. This helps you identify matches with high planetary and cultural harmony. To start matching your stars and planetary details, please visit the Horoscope Matching page.',
             links: [{ label: 'Horoscope Matching', url: 'horoscopic-chatbot.html' }]
         },
         SEARCH: {
@@ -36,19 +36,19 @@
         CONTACT: {
             keywords: ['support', 'contact', 'help', 'phone', 'number', 'address', 'whatsapp', 'உதவி', 'தொடர்பு'],
             ta: 'வேவாகாமேட்ரிமோனி சேவைகள் தொடர்பான உதவிக்கு, எங்கள் ஆதரவு குழுவைத் தொடர்பு கொள்ளலாம். எங்களை +91 90038 11739 என்ற எண்ணில் அழைக்கலாம் அல்லது வாட்ஸ்அப் மூலம் தொடர்பு கொள்ளலாம். எங்கள் குழு உங்களுக்கு உதவ எப்போதும் தயாராக உள்ளது. ஏதேனும் கேள்விகள் இருந்தால் எங்கள் தொடர்பு கொள்ளவும் பக்கத்தைப் பார்வையிடவும்.',
-            en: 'For support and assistance with RemarriageMatrimony services, you can reach out to our dedicated helpdesk. You can call or WhatsApp our official support number at +91 90038 11739. Our team is available to assist you with any questions. Please visit our Contact page to send us a direct message.',
+            en: 'For support and assistance with VevahaMarumanam services, you can reach out to our dedicated helpdesk. You can call or WhatsApp our official support number at +91 90038 11739. Our team is available to assist you with any questions. Please visit our Contact page to send us a direct message.',
             links: [{ label: 'Contact Us', url: 'contact.html' }]
         },
         PRIVACY: {
             keywords: ['privacy', 'policy', 'secure', 'data', 'safety', 'தனியுரிமை'],
             ta: 'வேவாகாமேட்ரிமோனி உங்கள் தனிப்பட்ட தரவு மற்றும் தனியுரிமையைப் பாதுகாக்க கடமைப்பட்டுள்ளது. உங்கள் புகைப்படங்கள், தொலைபேசி எண்கள் மற்றும் ஆவணங்களை நாங்கள் பாதுகாப்பாக வைத்திருக்கிறோம். உங்கள் சுயவிவரத்தை யார் பார்க்க வேண்டும் என்பதை நீங்களே தீர்மானிக்கலாம். எங்களின் முழுமையான தனியுரிமை கொள்கை பக்கத்தைப் பார்வையிடவும்.',
-            en: 'RemarriageMatrimony is committed to protecting your personal data and privacy. We secure your photos, phone numbers, and identity documents. You have full control over who can view your photo and profile details. Please visit our Privacy Policy page to review our complete data safety measures.',
+            en: 'VevahaMarumanam is committed to protecting your personal data and privacy. We secure your photos, phone numbers, and identity documents. You have full control over who can view your photo and profile details. Please visit our Privacy Policy page to review our complete data safety measures.',
             links: [{ label: 'Privacy Policy', url: 'privacy-policy.html' }]
         },
         TERMS: {
             keywords: ['terms', 'conditions', 'agreement', 'rules', 'விதிமுறைகள்'],
             ta: 'வேவாகாமேட்ரிமோனி சேவைகளைப் பயன்படுத்துவதன் மூலம், எங்கள் விதிமுறைகளை நீங்கள் ஒப்புக்கொள்கிறீர்கள். பயனர்கள் தங்கள் சுயவிவரங்களைச் சரிபார்த்து துல்லியமான தகவல்களை வழங்க வேண்டும். தளத்தின் தவறான பயன்பாடு கண்டிப்பாக தடைசெய்யப்பட்டுள்ளது. எங்களின் விதிமுறைகள் மற்றும் நிபந்தனைகள் பக்கத்தைப் பார்வையிடவும்.',
-            en: 'By using RemarriageMatrimony services, you agree to our standard terms and user guidelines. Users must verify their profiles and provide accurate registration details. Misuse of the platform or falsification of details is strictly prohibited. Please visit our Terms and Conditions page to review the full agreement.',
+            en: 'By using VevahaMarumanam services, you agree to our standard terms and user guidelines. Users must verify their profiles and provide accurate registration details. Misuse of the platform or falsification of details is strictly prohibited. Please visit our Terms and Conditions page to review the full agreement.',
             links: [{ label: 'Terms & Conditions', url: 'terms.html' }]
         }
     };
@@ -235,7 +235,7 @@
             if (isUnrelated) {
                 const replyText = currentLanguage === 'ta'
                     ? 'நான் வேவாகாமேட்ரிமோனி சேவைகளில் மட்டுமே உதவ முடியும். பிற தலைப்புகளுக்கு, பொதுவான AI உதவியாளரைப் பயன்படுத்தவும்.'
-                    : 'I specialize in assisting with RemarriageMatrimony services. For other topics, please use a general AI assistant.';
+                    : 'I specialize in assisting with VevahaMarumanam services. For other topics, please use a general AI assistant.';
                 appendMessage('ai', replyText);
                 pushToHistory('model', replyText);
                 setLoadingState(false);
@@ -246,7 +246,7 @@
             const isGreeting = /\b(hi|hello|hey|vanakkam|வணக்கம்|நலம்)\b/.test(msg);
             const hasBeenGreeted = sessionStorage.getItem('vevaha_ai_greeted') === 'true';
 
-            // Match other standard RemarriageMatrimony intents
+            // Match other standard VevahaMarumanam intents
             const matchedIntents = [];
             for (const [intentKey, intentData] of Object.entries(INTENTS)) {
                 const matchesKeyword = intentData.keywords.some(keyword => msg.includes(keyword));
@@ -271,11 +271,11 @@
                     sessionStorage.setItem('vevaha_ai_greeted', 'true');
                     replyText = currentLanguage === 'ta'
                         ? 'வணக்கம்! வேவாகாமேட்ரிமோனி சேவைகளில் இன்று நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?'
-                        : 'Hello! How can I assist you with RemarriageMatrimony services today?';
+                        : 'Hello! How can I assist you with VevahaMarumanam services today?';
                 } else {
                     replyText = currentLanguage === 'ta'
                         ? 'வேவாகாமேட்ரிமோனி சேவைகளில் நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?'
-                        : 'How can I assist you with RemarriageMatrimony services today?';
+                        : 'How can I assist you with VevahaMarumanam services today?';
                 }
             } else {
                 // Rule 7 Fallback

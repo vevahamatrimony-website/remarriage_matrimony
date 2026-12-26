@@ -5,14 +5,14 @@
     <meta name="theme-color" content="#ec4899">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="RemarriageMatrimony">
+    <meta name="apple-mobile-web-app-title" content="VevahaMarumanam">
     <link rel="apple-touch-icon" href="/images/vevaha-logo.png">
 
     <script src="auth-guard.js"></script>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Settings - RemarriageMatrimony</title>
+    <title>Account Settings - VevahaMarumanam</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@ body { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%
                 <i class="fas fa-bars text-xl"></i>
             </button>
             <a href="home.html" class="flex items-center text-xl font-semibold text-pink-600">
-                <img src="images/vevaha-logo.png" alt="Remarriage" class="w-10 h-10 mr-2">RemarriageMatrimony
+                <img src="images/vevaha-logo.png" alt="Remarriage" class="w-10 h-10 mr-2">VevahaMarumanam
             </a>
         </div>
         <div class="relative hidden md:block">
@@ -319,6 +319,22 @@ Address
                                     </div>
                                 </div>
                                 
+                                <!-- Cross-Website Profile Visibility -->
+                                <div id="acCrossSiteSection" class="mb-10 p-5 bg-pink-50 border border-pink-200 rounded-2xl">
+                                    <h3 class="text-lg font-bold text-pink-800 mb-2 flex items-center"><i class="fas fa-share-nodes mr-2 text-pink-600"></i>Cross-Website Profile Visibility</h3>
+                                    <p class="text-xs text-gray-600 mb-3">Choose which sister portals can also display your profile:</p>
+                                    <div class="space-y-2.5">
+                                        <label id="acCrossVevBox" class="flex items-start gap-2.5 cursor-pointer text-sm text-gray-800 font-medium">
+                                            <input type="checkbox" id="acShowOnVevaha" class="mt-1 h-4 w-4 text-pink-600 rounded">
+                                            <span>Show my profile on <strong>Vevaha Matrimony</strong> (vevahamatrimony.com)</span>
+                                        </label>
+                                        <label id="acCrossVishBox" class="hidden flex items-start gap-2.5 cursor-pointer text-sm text-gray-800 font-medium">
+                                            <input type="checkbox" id="acShowOnVishwakarma" class="mt-1 h-4 w-4 text-pink-600 rounded">
+                                            <span>Show my profile on <strong>Vishwakarma Matrimony</strong> (vishwakarmavevaha.com)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
                                 <!-- Action Buttons --><div class="flex justify-center space-x-4 mt-10"><button type="button" onclick="resetForm()"
                                 class="bg-gray-300 text-gray-700 px-8 py-3 rounded-xl font-bold text-lg hover:bg-gray-400"><i class="fas fa-undo mr-2"></i>Cancel
                             </button><button type="submit" id="saveButton"
@@ -650,6 +666,13 @@ Address
                     // Fixed fields
                     if (form.elements['email']) form.elements['email'].value = p.email_address || '';
                     if (form.elements['memberId']) form.elements['memberId'].value = p.member_id || '';
+                    if (Array.isArray(p.shared_sites)) {
+                        const veCb = document.getElementById('acShowOnVevaha');
+                        const vCb = document.getElementById('acShowOnVishwakarma');
+                        if (veCb) veCb.checked = p.shared_sites.includes('vevaha');
+                        if (vCb) vCb.checked = p.shared_sites.includes('vishvakarma');
+                    }
+                    if (typeof window.syncAccountCrossSite === 'function') window.syncAccountCrossSite();
                     if (p.profile_picture_url) {
                         document.getElementById('profilePhotoPreview').src = p.profile_picture_url;
                     } else {
@@ -721,6 +744,10 @@ Address
                 if (updates.subcaste === 'Other' && subOtherEl && subOtherEl.value.trim()) {
                     updates.subcaste = subOtherEl.value.trim();
                 }
+                const veCb = document.getElementById('acShowOnVevaha');
+                const vCb = document.getElementById('acShowOnVishwakarma');
+                if (veCb) updates.show_on_vevaha = veCb.checked;
+                if (vCb) updates.show_on_vishvakarma = vCb.checked;
 
                 VM.setLoading(btn, true, 'Save Changes');
                 console.log("DEBUG: Sending updates...", updates);
@@ -806,6 +833,14 @@ Address
                 form.elements['caste'].addEventListener('change', syncAcSub);
                 form.elements['caste'].addEventListener('input', syncAcSub);
             }
+            window.syncAccountCrossSite = function () {
+                const vBox = document.getElementById('acCrossVishBox');
+                const cVal = form.elements['caste'] ? form.elements['caste'].value : '';
+                const isVish = typeof window.isVishwakarmaCaste === 'function' ? window.isVishwakarmaCaste(cVal) : /vishwakarma|viswakarma/i.test(cVal);
+                if (vBox) vBox.classList.toggle('hidden', !isVish);
+            };
+            if (form.elements['caste']) form.elements['caste'].addEventListener('change', window.syncAccountCrossSite);
+            if (form.elements['caste']) form.elements['caste'].addEventListener('input', window.syncAccountCrossSite);
 
             init();
         })();

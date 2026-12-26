@@ -1,4 +1,4 @@
-// Mobile optimization script for RemarriageMatrimony
+// Mobile optimization script for VevahaMarumanam
 console.log('📱 Mobile optimization script loaded');
 
 // Detect mobile devices

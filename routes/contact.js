@@ -83,7 +83,7 @@ router.post('/', async (req, res) => {
         // 2. Send Email Notification via Nodemailer
         try {
             const mailOptions = {
-                from: `"RemarriageMatrimony Website" <${process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com'}>`,
+                from: `"Vevaha Marumanam Website" <${process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com'}>`,
                 to: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com', // Send to self
                 replyTo: email, // If admin hits "reply", it goes to the customer
                 subject: `New Contact Query: ${subject}`,
@@ -99,7 +99,7 @@ router.post('/', async (req, res) => {
                             <strong>Message:</strong><br><br>
                             ${message}
                         </div>
-                        <p style="font-size: 12px; color: #777; margin-top: 30px;">This email was sent automatically from the RemarriageMatrimony Contact Form.</p>
+                        <p style="font-size: 12px; color: #777; margin-top: 30px;">This email was sent automatically from the Vevaha Marumanam Contact Form.</p>
                     </div>
                 `
             };

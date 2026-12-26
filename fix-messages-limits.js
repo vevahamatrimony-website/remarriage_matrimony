@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const mPath = 'd:/remarriagematrimony-website/routes/messages.js';
+const mPath = 'd:/vevahamarumanam-website/routes/messages.js';
 let mText = fs.readFileSync(mPath, 'utf8');
 
 const importLimits = `

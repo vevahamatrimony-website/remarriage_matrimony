@@ -1,5 +1,5 @@
 // VevahaAI Production Configuration
-// This file ensures consistent AI behavior across Replit and live website (remarriagematrimony.com)
+// This file ensures consistent AI behavior across Replit and live website (vevahamarumanam.com)
 
 console.log('🤖 VevahaAI Configuration Loading...');
 
@@ -9,7 +9,7 @@ const VEVAHA_AI_CONFIG = {
     getEnvironment() {
         const hostname = window.location.hostname;
 
-        if (hostname === 'remarriagematrimony.com' || hostname === 'www.remarriagematrimony.com') {
+        if (hostname === 'vevahamarumanam.com' || hostname === 'www.vevahamarumanam.com') {
             return 'production';
         } else if (hostname.includes('replit')) {
             return 'replit';
@@ -26,7 +26,7 @@ const VEVAHA_AI_CONFIG = {
         console.log('🔍 VevahaAI Config - Detecting domain:', hostname);
 
         // Production custom domain - use relative paths
-        if (hostname === 'remarriagematrimony.com' || hostname === 'www.remarriagematrimony.com') {
+        if (hostname === 'vevahamarumanam.com' || hostname === 'www.vevahamarumanam.com') {
             console.log('✅ Production domain verified - using relative paths');
             return '';
         }
@@ -144,14 +144,14 @@ const VevahaAIConfig = {
     // API Configuration
     apiEndpoints: {
         development: '/ai/chat',
-        production: 'https://www.remarriagematrimony.com/ai/chat',
+        production: 'https://www.vevahamarumanam.com/ai/chat',
         replit: '/ai/chat'
     },
 
     // Horoscopic AI endpoints
     horoscopicApiEndpoints: {
         development: '/ai/horoscopic-chat',
-        production: 'https://www.remarriagematrimony.com/ai/horoscopic-chat',
+        production: 'https://www.vevahamarumanam.com/ai/horoscopic-chat',
         replit: '/ai/horoscopic-chat'
     },
 
@@ -206,7 +206,7 @@ const VevahaAIConfig = {
 
     // Enhanced System Prompts
     systemPrompts: {
-        vevahaAI: `You are VEVAHA AI – the official virtual assistant for https://www.remarriagematrimony.com, India's premium Tamil Hindu matchmaking platform.
+        vevahaAI: `You are VEVAHA AI – the official virtual assistant for https://www.vevahamarumanam.com, India's premium Tamil Hindu matchmaking platform.
 
 Always start responses with "Vanakkam" and be warm, respectful, professional, and helpful. Provide detailed, comprehensive responses.
 
@@ -216,7 +216,7 @@ For horoscopic matching or Vedic astrology questions, refer users to our special
 
 Always end responses warmly with contact info and offer additional help.`,
 
-        horoscopicAI: `You are VEVAHA HOROSCOPIC AI – a dedicated Vedic astrologer and expert horoscopic matchmaker for remarriagematrimony.com.
+        horoscopicAI: `You are VEVAHA HOROSCOPIC AI – a dedicated Vedic astrologer and expert horoscopic matchmaker for vevahamarumanam.com.
 
 Always start responses with "Vanakkam" as a traditional Tamil astrologer.
 
@@ -271,7 +271,7 @@ For non-horoscopic matrimony questions, I refer users to VEVAHA AI or our suppor
     detectEnvironment() {
         const hostname = window.location.hostname;
 
-        if (hostname.includes('remarriagematrimony.com')) {
+        if (hostname.includes('vevahamarumanam.com')) {
             return 'production';
         } else if (hostname.includes('replit')) {
             return 'replit';
@@ -294,7 +294,7 @@ For non-horoscopic matrimony questions, I refer users to VEVAHA AI or our suppor
         console.log(`🌐 Detecting environment: hostname=${hostname}, port=${port}, protocol=${protocol}`);
 
         // Production domain detection
-        if (hostname === 'remarriagematrimony.com' || hostname === 'www.remarriagematrimony.com') {
+        if (hostname === 'vevahamarumanam.com' || hostname === 'www.vevahamarumanam.com') {
             console.log('✅ Detected: Production domain');
             return 'production';
         } 

@@ -3,11 +3,11 @@
     'use strict';
 
     var VISHWAKARMA_SUBCASTES = [
-        'Manu Rishi',
-        'Maya Rishi',
-        'Tvastar Rishi',
-        'Shilpi Rishi',
-        'Visvajna Rishi'
+        'Manu Rishi (Achary – Artisans and Craftsmen)',
+        'Maya Rishi (Kanchari – Carpenters and Woodworkers)',
+        'Tvastar Rishi (Kamsali – Bronze/Copper Smiths)',
+        'Shilpi Rishi (Vadrangi – Stonemasons & Sculptors / Silpi – Stone Carvers)',
+        'Visvajna Rishi (Kammalar – Goldsmiths and Metalworkers)'
     ];
 
     var CASTE_SUBCASTES = {
@@ -111,7 +111,7 @@
             var opt = document.createElement('option');
             opt.value = item;
             opt.textContent = item;
-            if (val && item.toLowerCase() === val.toLowerCase()) {
+            if (val && (item.toLowerCase() === val.toLowerCase() || item.toLowerCase().indexOf(val.toLowerCase() + ' (') === 0)) {
                 matched = item;
             }
             selectEl.appendChild(opt);

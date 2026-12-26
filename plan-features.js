@@ -1,5 +1,5 @@
 /**
- * plan-features.js — RemarriageMatrimony Global Plan Feature Gating
+ * plan-features.js — VevahaMarumanam Global Plan Feature Gating
  * Load this on every authenticated page.
  * Usage: window.PlanFeatures.check(plan, feature) → true/false
  *        window.PlanFeatures.applyGating(plan)     → locks UI elements

@@ -536,8 +536,8 @@ function startMobileOtpCountdown() {
     }, 1000);
 }
 
-// remarriagematrimony Frontend Logic
-console.log('remarriagematrimony website loaded successfully!');
+// vevahamarumanam Frontend Logic
+console.log('vevahamarumanam website loaded successfully!');
 
 // currentStep is already declared at the top of the file
 
@@ -1347,13 +1347,13 @@ function createSuggestionDropdown(searchInput) {
         {
             icon: 'fas fa-info-circle',
             text: 'About us',
-            subtitle: 'Learn more about remarriagematrimony',
+            subtitle: 'Learn more about vevahamarumanam',
             action: () => window.location.href = 'about.html'
         },
         {
             icon: 'fas fa-envelope',
             text: 'Contact us',
-            subtitle: 'Get in touch with remarriagematrimony',
+            subtitle: 'Get in touch with vevahamarumanam',
             action: () => window.location.href = 'contact.html'
         }
     ];

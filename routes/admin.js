@@ -9,6 +9,112 @@ const { requireAdmin, requireOwner, generateAdminToken, parseCookies } = require
 const { uploadPhoto, uploadDocument, handleMulterError } = require('../middleware/multer');
 const { scanImageForPhoneNumber } = require('../lib/image-phone-detector');
 const { sendCredentialsSMS } = require('../lib/msg91');
+const siteConfig = require('../config/site');
+const {
+    getUserPrivacyMetadata,
+    syncUserPrivacyMetadata,
+    normalizeSharedSites,
+    getSharedSitesFromMeta,
+    invalidateCrossSiteCache,
+    sanitizeProfilePayloadForSchema,
+    detectSchemaColumns
+} = require('../lib/site-isolation');
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function safeStoragePath(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    if (/^https?:\/\//i.test(raw)) {
+        const m = raw.match(/\/object\/(?:public|sign)\/[^/]+\/([^?]+)/i);
+        return m ? decodeURIComponent(m[1]) : null;
+    }
+    return raw.replace(/^\/+/, '');
+}
+
+async function deleteMemberCompletely(source, rawId, adminUser) {
+    if (adminUser && adminUser.role === 'staff') {
+        const err = new Error('Staff cannot delete members');
+        err.status = 403;
+        throw err;
+    }
+    const id = String(rawId || '').trim();
+    if (!id) {
+        const err = new Error('Member ID is required');
+        err.status = 400;
+        throw err;
+    }
+
+    if (source === 'offline') {
+        const filterExpr = UUID_RE.test(id) ? `id.eq.${id},member_id.eq.${id}` : `member_id.eq.${id}`;
+        const { data: offRow, error: findErr } = await supabaseAdmin.from('offline_members').select('*').or(filterExpr).maybeSingle();
+        if (findErr) throw findErr;
+        if (!offRow) {
+            const err = new Error('Offline member not found');
+            err.status = 404;
+            throw err;
+        }
+        try { await supabaseAdmin.from('offline_interests').delete().or(`offline_member_id.eq.${offRow.id},member_id.eq.${offRow.member_id}`); } catch (_) {}
+        const { error: delOffErr } = await supabaseAdmin.from('offline_members').delete().eq('id', offRow.id);
+        if (delOffErr) throw new Error('Failed to delete offline member from Supabase: ' + delOffErr.message);
+        return { member_id: offRow.member_id || id, id: offRow.id };
+    }
+
+    const filterExpr = UUID_RE.test(id) ? `id.eq.${id},member_id.eq.${id}` : `member_id.eq.${id}`;
+    const { data: prof, error: findErr } = await supabaseAdmin.from('profiles').select('*').or(filterExpr).maybeSingle();
+    if (findErr) throw findErr;
+
+    const uid = prof ? prof.id : (UUID_RE.test(id) ? id : null);
+    if (!uid) {
+        const err = new Error('Member not found');
+        err.status = 404;
+        throw err;
+    }
+
+    const cleanupTables = [
+        () => supabaseAdmin.from('match_requests').delete().or(`sender_id.eq.${uid},receiver_id.eq.${uid}`),
+        () => supabaseAdmin.from('messages').delete().or(`sender_id.eq.${uid},receiver_id.eq.${uid}`),
+        () => supabaseAdmin.from('profile_views').delete().or(`viewer_id.eq.${uid},viewed_id.eq.${uid}`),
+        () => supabaseAdmin.from('plan_usage').delete().eq('user_id', uid),
+        () => supabaseAdmin.from('payments').delete().eq('user_id', uid),
+        () => supabaseAdmin.from('offline_interests').delete().eq('user_id', uid)
+    ];
+    for (const run of cleanupTables) {
+        try { await run(); } catch (_) {}
+    }
+
+    if (prof) {
+        const bucketMap = {
+            'profile-pictures': [safeStoragePath(prof.profile_picture_url), safeStoragePath(prof.profile_photo_path)],
+            'horoscopes': [safeStoragePath(prof.horoscope_file_path), safeStoragePath(prof.horoscope_path)],
+            'documents': [
+                safeStoragePath(prof.aadhaar_path), safeStoragePath(prof.voter_id_path),
+                safeStoragePath(prof.driving_license_path), safeStoragePath(prof.pan_card_path),
+                safeStoragePath(prof.divorce_decree_path), safeStoragePath(prof.court_order_path),
+                safeStoragePath(prof.death_certificate_path)
+            ]
+        };
+        for (const [bucket, paths] of Object.entries(bucketMap)) {
+            const list = paths.filter(Boolean);
+            if (list.length) {
+                try { await supabaseAdmin.storage.from(bucket).remove(list); } catch (_) {}
+            }
+        }
+        const { error: delProfErr } = await supabaseAdmin.from('profiles').delete().eq('id', uid);
+        if (delProfErr) throw new Error('Failed to delete profile from Supabase: ' + delProfErr.message);
+    }
+
+    try {
+        const { error: authDelErr } = await supabaseAdmin.auth.admin.deleteUser(uid);
+        if (authDelErr && !/user not found|not_found/i.test(authDelErr.message || '')) {
+            throw new Error('Profile deleted, but Supabase Auth deletion failed: ' + authDelErr.message);
+        }
+    } catch (e) {
+        if (!/user not found|not_found/i.test(e.message || '')) throw e;
+    }
+
+    invalidateCrossSiteCache();
+    return { member_id: prof?.member_id || id, id: uid };
+}
 
 // ══════════════════════════════════════════════════════════════
 // DATA PERSISTENCE HELPERS (Packages, Series, Settings, Manual Payments)
@@ -158,12 +264,12 @@ router.post('/login', async (req, res) => {
         let userObj = null;
 
         // 1. Primary Owner Account Check
-        const isOwnerUsername = usernameInput === 'vevaha' || usernameInput === 'owner' || usernameInput === 'admin' || usernameInput === 'owner@remarriagematrimony.com';
+        const isOwnerUsername = usernameInput === 'vevaha' || usernameInput === 'owner' || usernameInput === 'admin' || usernameInput === 'owner@remarriagematrimony.com' || usernameInput === 'owner@vevahamarumanam.com';
         const isOwnerPassword = passwordInput === 'Vevaha@2026' || (process.env.ADMIN_PASSWORD && passwordInput === process.env.ADMIN_PASSWORD);
         if (isOwnerUsername && isOwnerPassword) {
             userObj = {
                 id: 'owner-root',
-                email: 'owner@remarriagematrimony.com',
+                email: 'owner@vevahamarumanam.com',
                 username: 'vevaha',
                 name: 'Owner',
                 role: 'owner'
@@ -553,7 +659,15 @@ router.get('/members/:source/:id', requireAdmin, async (req, res) => {
         } else {
             const { data } = await supabaseAdmin.from('profiles').select('*').or(`id.eq.${id},member_id.eq.${id}`).maybeSingle();
             if (!data) return res.status(404).json({ error: 'Live member not found' });
-            profile = data;
+            profile = { ...data };
+            try {
+                const meta = await getUserPrivacyMetadata(supabaseAdmin, data.id);
+                const shared = getSharedSitesFromMeta(meta, profile);
+                profile.shared_sites = shared;
+                profile.show_on_vevaha = shared.includes('vevaha');
+                profile.show_on_vishvakarma = shared.includes('vishvakarma');
+                profile.show_on_remarriage = shared.includes('remarriage');
+            } catch (_) {}
 
             // Fetch payments
             const { data: pData } = await supabaseAdmin.from('payments').select('*').eq('user_id', data.id).order('created_at', { ascending: false });
@@ -703,8 +817,15 @@ router.post('/members/:source', requireAdmin, async (req, res) => {
 
             const { error: insErr } = await supabaseAdmin.from('profiles').insert(profilePayload);
             if (insErr) {
+                try { await supabaseAdmin.auth.admin.deleteUser(authUserId); } catch (_) {}
                 return res.status(500).json({ error: 'Failed to create live profile: ' + insErr.message });
             }
+
+            const sharedSites = normalizeSharedSites(req.body, siteConfig.siteKey || 'remarriage', {
+                caste: profilePayload.caste,
+                marital_status: profilePayload.marital_status
+            });
+            await syncUserPrivacyMetadata(supabaseAdmin, authUserId, { shared_sites: sharedSites });
 
             // Optional SMS Dispatch on new live member creation
             sendCredentialsSMS({
@@ -814,7 +935,29 @@ router.put('/members/:source/:id', requireAdmin, async (req, res) => {
         if (source === 'offline') {
             await supabaseAdmin.from('offline_members').update(updates).eq('id', id);
         } else {
-            await supabaseAdmin.from('profiles').update(updates).eq('id', id);
+            const { data: existing } = await supabaseAdmin.from('profiles').select('id, site_key, caste, marital_status').eq('id', id).maybeSingle();
+            const hasSharingPatch = updates.shared_sites !== undefined || updates.show_on_vevaha !== undefined || updates.show_on_vishvakarma !== undefined || updates.show_on_remarriage !== undefined;
+            if (hasSharingPatch && existing) {
+                const curMeta = await getUserPrivacyMetadata(supabaseAdmin, id);
+                const home = existing.site_key || siteConfig.siteKey || 'remarriage';
+                const mergedInput = {
+                    shared_sites: updates.shared_sites,
+                    show_on_vevaha: updates.show_on_vevaha !== undefined ? updates.show_on_vevaha : getSharedSitesFromMeta(curMeta, existing).includes('vevaha'),
+                    show_on_vishvakarma: updates.show_on_vishvakarma !== undefined ? updates.show_on_vishvakarma : getSharedSitesFromMeta(curMeta, existing).includes('vishvakarma'),
+                    show_on_remarriage: updates.show_on_remarriage !== undefined ? updates.show_on_remarriage : getSharedSitesFromMeta(curMeta, existing).includes('remarriage')
+                };
+                const nextShared = normalizeSharedSites(mergedInput, home, {
+                    caste: updates.caste !== undefined ? updates.caste : existing.caste,
+                    marital_status: updates.marital_status !== undefined ? updates.marital_status : existing.marital_status
+                });
+                await syncUserPrivacyMetadata(supabaseAdmin, id, { shared_sites: nextShared });
+            }
+            const schema = await detectSchemaColumns(supabaseAdmin);
+            const cleanUpdates = sanitizeProfilePayloadForSchema(updates, schema);
+            if (Object.keys(cleanUpdates).length) {
+                const { error: updErr } = await supabaseAdmin.from('profiles').update(cleanUpdates).eq('id', id);
+                if (updErr) return res.status(500).json({ error: 'Failed to update profile: ' + updErr.message });
+            }
         }
 
         res.json({ success: true, message: 'Member updated successfully' });
@@ -833,14 +976,18 @@ router.post('/members/:source/:id/action', requireAdmin, async (req, res) => {
 
         if (source === 'offline') {
             if (action === 'delete') {
-                await supabaseAdmin.from('offline_members').delete().eq('id', id);
+                await deleteMemberCompletely('offline', id, req.adminUser);
+                return res.json({ success: true, action, deleted: true, message: 'Offline member deleted from Supabase' });
             } else if (action === 'hide' || action === 'block') {
                 await supabaseAdmin.from('offline_members').update({ status: 'hidden' }).eq('id', id);
             } else if (action === 'unhide' || action === 'unblock') {
                 await supabaseAdmin.from('offline_members').update({ status: 'active' }).eq('id', id);
             }
         } else {
-            if (action === 'block') {
+            if (action === 'delete') {
+                await deleteMemberCompletely('live', id, req.adminUser);
+                return res.json({ success: true, action, deleted: true, message: 'Member permanently deleted from Supabase' });
+            } else if (action === 'block') {
                 await supabaseAdmin.from('profiles').update({ is_blocked: true }).eq('id', id);
             } else if (action === 'unblock') {
                 await supabaseAdmin.from('profiles').update({ is_blocked: false }).eq('id', id);
@@ -852,14 +999,30 @@ router.post('/members/:source/:id/action', requireAdmin, async (req, res) => {
                     hide_horoscope: !isV,
                     profile_status: status || 'pending_verification'
                 }).eq('id', id);
-            } else if (action === 'delete') {
-                await supabaseAdmin.from('profiles').delete().eq('id', id);
             }
         }
 
         res.json({ success: true, action, message: 'Action executed successfully' });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(err.status || 500).json({ error: err.message });
+    }
+});
+
+router.delete('/members/:source/:id', requireAdmin, async (req, res) => {
+    try {
+        await deleteMemberCompletely(req.params.source, req.params.id, req.adminUser);
+        res.json({ success: true, deleted: true, message: 'Member permanently deleted from Supabase' });
+    } catch (err) {
+        res.status(err.status || 500).json({ error: err.message });
+    }
+});
+
+router.delete('/members/:id', requireAdmin, async (req, res) => {
+    try {
+        await deleteMemberCompletely('live', req.params.id, req.adminUser);
+        res.json({ success: true, deleted: true, message: 'Member permanently deleted from Supabase' });
+    } catch (err) {
+        res.status(err.status || 500).json({ error: err.message });
     }
 });
 
@@ -1511,7 +1674,7 @@ router.post('/ledger/razorpay/:id/record', requireAdmin, (req, res) => res.json(
 let MANUAL_PAY_SETTINGS = loadJson('manual_pay_settings.json', {
     mode: 'gateway',
     upi_id: 'vevaha@okaxis',
-    account_name: 'Remarriage Matrimony',
+    account_name: 'Vevaha Marumanam',
     qr_url: '/images/vevaha-logo.png',
     instructions: 'Scan QR or pay via UPI, then upload receipt.',
     telegram_recipients: []

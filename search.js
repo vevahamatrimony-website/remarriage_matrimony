@@ -1,4 +1,4 @@
-// Search functionality for RemarriageMatrimony
+// Search functionality for VevahaMarumanam
 class SearchManager {
     constructor() {
         this.recentSearches = this.loadRecentSearches();

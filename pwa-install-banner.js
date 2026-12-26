@@ -1,5 +1,5 @@
 // ============================================================
-// RemarriageMatrimony – PWA Install Banner
+// VevahaMarumanam – PWA Install Banner
 // Shows a one-time "Install App" top banner on mobile devices.
 // Uses localStorage key 'vm_install_banner_shown' to ensure
 // it is displayed ONLY ONCE across all page navigations.
@@ -65,7 +65,7 @@
         var textDiv = document.createElement('div');
         textDiv.style.cssText = 'min-width:0;overflow:hidden';
         textDiv.innerHTML =
-            '<div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Install RemarriageMatrimony</div>' +
+            '<div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Install VevahaMarumanam</div>' +
             '<div style="font-size:11px;opacity:0.88;margin-top:1px">' +
             (isIOS && isSafari
                 ? 'Tap \u{1F4E4} Share → Add to Home Screen'

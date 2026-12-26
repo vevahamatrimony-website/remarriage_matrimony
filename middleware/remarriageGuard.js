@@ -33,7 +33,7 @@ function validateRemarriagePayload(body, isUpdate = false) {
     if (canonical === 'FORBIDDEN_FIRST_MARRIAGE' || !canonical) {
         return {
             valid: false,
-            error: 'Remarriage Matrimony is exclusively for remarriage profiles (Divorced, Divorce Case Ongoing, Widowed, or Widower). First-time marriages are not allowed.'
+            error: 'Vevaha Marumanam is exclusively for remarriage profiles (Divorced, Divorce Case Ongoing, Widowed, or Widower). First-time marriages are not allowed.'
         };
     }
 

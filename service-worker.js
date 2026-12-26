@@ -1,7 +1,7 @@
 // ============================================================
-// RemarriageMatrimony Service Worker — PWA install & offline shell
+// VevahaMarumanam Service Worker — PWA install & offline shell
 // ============================================================
-const CACHE_NAME = 'remarriagematrimony-v1';
+const CACHE_NAME = 'vevahamarumanam-v1';
 const ASSETS = [
   '/',
   '/index.html',
