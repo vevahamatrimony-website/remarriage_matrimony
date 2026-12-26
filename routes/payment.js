@@ -34,12 +34,15 @@ const PLAN_PRICES = {
     vip:     4999900   // ₹49,999
 };
 
+function readJsonSafe(filePath) {
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').trim();
+    return raw ? JSON.parse(raw) : null;
+}
+
 function getDynamicPackages() {
     try {
-        const pkgFile = path.join(__dirname, '..', 'data', 'packages.json');
-        if (fs.existsSync(pkgFile)) {
-            return JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
-        }
+        return readJsonSafe(path.join(__dirname, '..', 'data', 'packages.json'));
     } catch (_) {}
     return null;
 }
@@ -72,10 +75,7 @@ const razorpay = new Razorpay({
 router.get('/settings', (req, res) => {
     try {
         const sFile = path.join(__dirname, '..', 'data', 'manual_pay_settings.json');
-        let settings = { mode: 'gateway' };
-        if (fs.existsSync(sFile)) {
-            settings = JSON.parse(fs.readFileSync(sFile, 'utf8'));
-        }
+        const settings = readJsonSafe(sFile) || { mode: 'gateway' };
         res.json({
             mode: settings.mode || 'gateway',
             qr_url: settings.qr_url || '',
@@ -348,12 +348,16 @@ router.post('/create-order', requireAuth, async (req, res) => {
             });
 
         } else {
+            if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_ID === 'rzp_test_placeholder') {
+                return res.status(500).json({ error: 'Razorpay API keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured on this server.' });
+            }
+            const cleanReceiptMember = String(profile?.member_id || req.userId || 'usr').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 18);
             // Standard One-Time Order Logic
             const order = await withTimeout(
                 razorpay.orders.create({
                     amount,
                     currency,
-                    receipt: `receipt_${profile?.member_id}_${Date.now()}`,
+                    receipt: `rcpt_${cleanReceiptMember}_${Date.now()}`,
                     notes: {
                         user_id: req.userId,
                         member_id: profile?.member_id,
@@ -396,8 +400,9 @@ router.post('/create-order', requireAuth, async (req, res) => {
         }
 
     } catch (err) {
-        console.error('Create order error:', err.message);
-        res.status(500).json({ error: 'Failed to create payment order' });
+        const errMsg = err?.error?.description || err?.message || 'Failed to create payment order';
+        console.error('Create order error:', errMsg, err?.error || '');
+        res.status(500).json({ error: errMsg });
     }
 });
 
