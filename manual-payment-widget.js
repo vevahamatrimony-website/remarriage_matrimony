@@ -9,13 +9,13 @@
     let cachedSettings = null;
 
     async function getPaymentSettings() {
-        if (cachedSettings) return cachedSettings;
         try {
-            const res = await fetch('/api/payment/settings');
+            const res = await fetch('/api/payment/settings?t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             cachedSettings = await res.json();
         } catch (e) {
             console.warn('[ManualPay] Failed to load settings:', e);
-            cachedSettings = { mode: 'gateway' };
+            if (!cachedSettings) cachedSettings = { mode: 'gateway' };
         }
         return cachedSettings;
     }

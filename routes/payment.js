@@ -76,6 +76,7 @@ router.get('/settings', (req, res) => {
     try {
         const sFile = path.join(__dirname, '..', 'data', 'manual_pay_settings.json');
         const settings = readJsonSafe(sFile) || { mode: 'gateway' };
+        res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
         res.json({
             mode: settings.mode || 'gateway',
             qr_url: settings.qr_url || '',

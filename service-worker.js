@@ -1,7 +1,7 @@
 // ============================================================
 // VevahaMarumanam Service Worker — PWA install & offline shell
 // ============================================================
-const CACHE_NAME = 'vevahamarumanam-v1';
+const CACHE_NAME = 'vevahamarumanam-v2';
 const ASSETS = [
   '/',
   '/index.html',
@@ -36,8 +36,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Only handle same-origin requests
+  // Only handle same-origin GET requests; never intercept API calls
   if (url.origin !== location.origin) return;
+  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
 
   // HTML pages: network-first, fall back to cache
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
