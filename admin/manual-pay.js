@@ -80,7 +80,7 @@
                 <button class="btn btn-primary btn-sm" type="submit"><i class="fas fa-plus"></i> Add</button>
               </form>
               <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">Alerts go to <b>every chat that is On</b>. Each person must open the bot in Telegram and press <b>Start</b> once, otherwise Telegram will not deliver to them.
-                They can find their chat ID by sending a message to <b>@userinfobot</b>. Anyone who is On can also tap Approve / Decline.</div>
+                They can find their chat ID by sending a message to <b>@userinfobot</b>. Click the link in the Telegram alert to approve or decline payments in this Admin Panel.</div>
             </div>
           </div>
 

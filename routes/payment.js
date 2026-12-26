@@ -8,6 +8,17 @@ const { supabaseAdmin } = require('../lib/supabase');
 const { requireAuth } = require('../middleware/auth');
 const { uploadPhoto, handleMulterError } = require('../middleware/multer');
 const siteConfig = require('../config/site');
+const { notifyManualPaymentSubmitted } = require('../lib/telegram');
+
+function readJsonSafe(filePath, fallback) {
+    try {
+        if (!fs.existsSync(filePath)) return fallback;
+        const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+        return fallback;
+    }
+}
 const { detectSchemaColumns } = require('../lib/site-isolation');
 
 // Timeout constants
@@ -194,10 +205,9 @@ router.post('/manual-submit', (req, res, next) => {
 
         // Load & append to manual_payments.json
         const mpFile = path.join(__dirname, '..', 'data', 'manual_payments.json');
-        let mpList = { items: [] };
-        if (fs.existsSync(mpFile)) {
-            try { mpList = JSON.parse(fs.readFileSync(mpFile, 'utf8')); } catch (_) {}
-        }
+        const mpList = readJsonSafe(mpFile, { items: [] });
+        const planKey = String(plan || 'silver').toLowerCase();
+        const fallbackAmount = Math.round((PLAN_PRICES[planKey] || PLAN_PRICES.silver) / 100);
 
         const submissionId = `mp_${Date.now()}_${Math.random().toString(36).slice(-4)}`;
         const newItem = {
@@ -209,7 +219,7 @@ router.post('/manual-submit', (req, res, next) => {
             mobile_number: mobile || '',
             email: email || '',
             plan_name: plan || 'silver',
-            amount: parseFloat(amount) || 1179,
+            amount: parseFloat(amount) || fallbackAmount,
             status: 'submitted',
             utr: utr || req.body.utr_number || '',
             screenshot_path: screenshotPath,
@@ -223,36 +233,15 @@ router.post('/manual-submit', (req, res, next) => {
         mpList.items.unshift(newItem);
         fs.writeFileSync(mpFile, JSON.stringify(mpList, null, 2), 'utf8');
 
-        // Optional Telegram Alert in background
-        setImmediate(() => {
+        // Send Telegram alert in background if enabled & configured
+        setImmediate(async () => {
             try {
-                const token = process.env.TELEGRAM_BOT_TOKEN;
                 const sFile = path.join(__dirname, '..', 'data', 'manual_pay_settings.json');
-                if (token && fs.existsSync(sFile)) {
-                    const settings = JSON.parse(fs.readFileSync(sFile, 'utf8'));
-                    const recipients = (settings.telegram_recipients || []).filter(r => r.enabled && r.chat_id);
-                    const text = `🔔 *New Manual Payment Received!*\n\n` +
-                        `👤 *Member:* ${newItem.full_name} (${newItem.member_id})\n` +
-                        `📱 *Mobile:* ${newItem.mobile_number || 'N/A'}\n` +
-                        `💎 *Plan:* ${(newItem.plan_name).toUpperCase()}\n` +
-                        `💰 *Amount:* ₹${newItem.amount}\n` +
-                        `🏷️ *UTR / Ref:* \`${newItem.utr || 'Not provided'}\`\n\n` +
-                        `👉 Review & Approve in Admin Panel:\nhttps://vevahamatrimony.com/admin/#manual-pay`;
-
-                    recipients.forEach(r => {
-                        const postData = JSON.stringify({ chat_id: r.chat_id, text, parse_mode: 'Markdown' });
-                        const tReq = https.request({
-                            hostname: 'api.telegram.org',
-                            path: `/bot${token}/sendMessage`,
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(postData) }
-                        });
-                        tReq.on('error', () => {});
-                        tReq.write(postData);
-                        tReq.end();
-                    });
-                }
-            } catch (_) {}
+                const settings = readJsonSafe(sFile, { telegram_recipients: [] });
+                await notifyManualPaymentSubmitted(settings, newItem, siteConfig.siteName || 'Vevaha Marumanam');
+            } catch (err) {
+                console.warn('[Telegram Alert Background Error]:', err.message);
+            }
         });
 
         res.json({

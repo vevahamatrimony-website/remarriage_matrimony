@@ -9,6 +9,7 @@ const { requireAdmin, requireOwner, generateAdminToken, parseCookies } = require
 const { uploadPhoto, uploadDocument, handleMulterError } = require('../middleware/multer');
 const { scanImageForPhoneNumber } = require('../lib/image-phone-detector');
 const { sendCredentialsSMS } = require('../lib/msg91');
+const { getTelegramStatus, sendTelegramMessage, escapeHtml } = require('../lib/telegram');
 const siteConfig = require('../config/site');
 const {
     getUserPrivacyMetadata,
@@ -126,7 +127,7 @@ function loadJson(file, fallback) {
     try {
         const p = path.join(DATA_DIR, file);
         if (fs.existsSync(p)) {
-            return JSON.parse(fs.readFileSync(p, 'utf8'));
+            return JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
         }
     } catch (e) {
         console.error(`[Admin Data Load Error] ${file}:`, e.message);
@@ -1683,13 +1684,19 @@ let MANUAL_PAY_SETTINGS = loadJson('manual_pay_settings.json', {
 let MANUAL_PAYMENTS_LIST = loadJson('manual_payments.json', { items: [] });
 
 router.get('/manual-payments/settings', requireAdmin, (req, res) => {
-    res.json(MANUAL_PAY_SETTINGS);
+    MANUAL_PAY_SETTINGS = loadJson('manual_pay_settings.json', MANUAL_PAY_SETTINGS);
+    res.json({ ...MANUAL_PAY_SETTINGS, status: getTelegramStatus() });
 });
 
 router.put('/manual-payments/settings', requireAdmin, (req, res) => {
-    MANUAL_PAY_SETTINGS = { ...MANUAL_PAY_SETTINGS, ...req.body };
+    MANUAL_PAY_SETTINGS = {
+        ...MANUAL_PAY_SETTINGS,
+        ...req.body,
+        updated_at: new Date().toISOString(),
+        updated_by: req.adminUser?.name || req.adminUser?.email || 'Admin'
+    };
     saveJson('manual_pay_settings.json', MANUAL_PAY_SETTINGS);
-    res.json(MANUAL_PAY_SETTINGS);
+    res.json({ ...MANUAL_PAY_SETTINGS, status: getTelegramStatus() });
 });
 
 router.post('/manual-payments/qr', requireAdmin, handleMulterError(uploadPhoto), async (req, res) => {
@@ -1699,15 +1706,23 @@ router.post('/manual-payments/qr', requireAdmin, handleMulterError(uploadPhoto),
         await supabaseAdmin.storage.from('documents').upload(filePath, req.file.buffer, { contentType: req.file.mimetype, upsert: true });
         const { data } = supabaseAdmin.storage.from('documents').getPublicUrl(filePath);
         MANUAL_PAY_SETTINGS.qr_url = data.publicUrl;
+        MANUAL_PAY_SETTINGS.updated_at = new Date().toISOString();
         saveJson('manual_pay_settings.json', MANUAL_PAY_SETTINGS);
-        res.json(MANUAL_PAY_SETTINGS);
+        res.json({ ...MANUAL_PAY_SETTINGS, status: getTelegramStatus() });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-router.post('/manual-payments/test-telegram', requireAdmin, (req, res) => {
-    res.json({ success: true, message: 'Telegram configured test simulated successfully' });
+router.post('/manual-payments/test-telegram', requireAdmin, async (req, res) => {
+    try {
+        const chatId = req.body.chat_id;
+        const text = `✅ <b>Vevaha Marumanam Admin — Telegram Test</b>\nManual payment notifications are connected and working.\nChat ID: <code>${escapeHtml(chatId)}</code>`;
+        await sendTelegramMessage(chatId, text);
+        res.json({ success: true, message: 'Test message sent to Telegram' });
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
 });
 
 router.get('/manual-payments', requireAdmin, (req, res) => {
