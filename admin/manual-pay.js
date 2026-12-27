@@ -6,7 +6,7 @@
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
     const when = (d) => d ? new Date(d).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
-    const PLAN = { silver: 'Silver', gold: 'Gold', diamond: 'Diamond', vip: 'VIP' };
+    const PLAN = { none: 'Not selected', silver: 'Silver', gold: 'Gold', diamond: 'Diamond', vip: 'VIP' };
     const STATUS = {
         opened: ['b-gray', 'Opened, not paid'], submitted: ['b-amber', 'Paid — verify'],
         approved: ['b-green', 'Approved'], rejected: ['b-red', 'Rejected']

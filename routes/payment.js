@@ -8,7 +8,7 @@ const { supabaseAdmin } = require('../lib/supabase');
 const { requireAuth } = require('../middleware/auth');
 const { uploadPhoto, handleMulterError } = require('../middleware/multer');
 const siteConfig = require('../config/site');
-const { notifyManualPaymentSubmitted } = require('../lib/telegram');
+const { notifyManualPaymentSubmitted, notifyPaymentAbandoned } = require('../lib/telegram');
 
 function readJsonSafe(filePath, fallback) {
     try {
@@ -254,6 +254,166 @@ router.post('/manual-submit', (req, res, next) => {
     } catch (err) {
         console.error('[Manual Submit Error]:', err);
         res.status(500).json({ error: 'Failed to submit payment proof: ' + err.message });
+    }
+});
+
+// ══════════════════════════════════════════════════════════════
+// PAYMENT DROP-OFF / ABANDONMENT — POST /api/payment/abandoned
+// Fires when a user lands on billing or selects a plan and exits without paying
+// ══════════════════════════════════════════════════════════════
+router.post('/abandoned', async (req, res) => {
+    try {
+        let body = req.body;
+        if (typeof body === 'string') {
+            try { body = JSON.parse(body); } catch (_) { body = {}; }
+        }
+        body = body || {};
+
+        let userId = body.user_id || null;
+        let memberId = String(body.member_id || '').trim();
+        let fullName = String(body.full_name || '').trim();
+        let mobile = String(body.mobile_number || '').trim();
+        let email = String(body.email || '').trim();
+
+        const authHeader = req.headers.authorization;
+        const rawToken = (authHeader && authHeader.startsWith('Bearer '))
+            ? authHeader.split(' ')[1]
+            : (body.token || '');
+
+        if (rawToken) {
+            try {
+                const { data: { user } } = await supabaseAdmin.auth.getUser(rawToken);
+                if (user) {
+                    userId = user.id;
+                    const { data: profile } = await supabaseAdmin
+                        .from('profiles')
+                        .select('member_id, full_name, mobile_number, email_address, plan_name, membership_status')
+                        .eq('id', user.id)
+                        .maybeSingle();
+                    if (profile) {
+                        memberId = profile.member_id || memberId;
+                        fullName = profile.full_name || fullName;
+                        mobile = profile.mobile_number || mobile;
+                        email = profile.email_address || email;
+                    }
+                }
+            } catch (_) {}
+        }
+
+        if (!userId && !memberId && !mobile && !email) {
+            return res.json({ success: true, skipped: true });
+        }
+
+        const rawPlan = String(body.plan || body.plan_name || '').trim().toLowerCase();
+        const planName = rawPlan && rawPlan !== 'none' ? rawPlan : 'none';
+        const activePrices = getPlanPrices();
+        const parsedAmount = Number(body.amount);
+        const amount = planName !== 'none'
+            ? (parsedAmount > 0 ? parsedAmount : Math.round((activePrices[planName] || 0) / 100))
+            : 0;
+        const attemptSessionId = String(body.attempt_session_id || '').trim();
+        const stage = String(body.stage || (planName !== 'none'
+            ? `Selected ${planName.toUpperCase()} plan, exited without paying`
+            : 'Visited payment page, left without selecting plan')).slice(0, 180);
+        const isNewRegistration = !!body.is_new_registration;
+
+        const mpFile = path.join(__dirname, '..', 'data', 'manual_payments.json');
+        const mpList = readJsonSafe(mpFile, { items: [] });
+        mpList.items = mpList.items || [];
+
+        const fiveMinAgo = Date.now() - 5 * 60 * 1000;
+        const recentlySubmitted = mpList.items.some(x =>
+            x &&
+            (x.status === 'submitted' || x.status === 'approved') &&
+            ((userId && x.user_id === userId) || (memberId && x.member_id === memberId)) &&
+            new Date(x.submitted_at || x.created_at || 0).getTime() >= fiveMinAgo
+        );
+        if (recentlySubmitted) {
+            return res.json({ success: true, skipped: 'already_submitted' });
+        }
+
+        let existingIdx = attemptSessionId
+            ? mpList.items.findIndex(x => x && x.attempt_session_id === attemptSessionId && x.status === 'opened')
+            : -1;
+
+        if (existingIdx === -1 && userId) {
+            const twoMinAgo = Date.now() - 2 * 60 * 1000;
+            existingIdx = mpList.items.findIndex(x =>
+                x &&
+                x.status === 'opened' &&
+                x.user_id === userId &&
+                new Date(x.updated_at || x.created_at || 0).getTime() >= twoMinAgo
+            );
+        }
+
+        const nowIso = new Date().toISOString();
+        let entry;
+        let shouldAlertTelegram = true;
+
+        if (existingIdx !== -1) {
+            const prev = mpList.items[existingIdx];
+            if (prev.telegram_notified && prev.plan_name === planName && prev.stage === stage) {
+                shouldAlertTelegram = false;
+            }
+            entry = {
+                ...prev,
+                site_key: prev.site_key || siteConfig.siteKey,
+                user_id: userId || prev.user_id,
+                member_id: memberId || prev.member_id || 'PENDING',
+                full_name: fullName || prev.full_name || 'Candidate',
+                mobile_number: mobile || prev.mobile_number || '',
+                email: email || prev.email || '',
+                plan_name: planName,
+                amount,
+                stage,
+                is_new_registration: isNewRegistration || !!prev.is_new_registration,
+                updated_at: nowIso,
+                telegram_notified: prev.telegram_notified || shouldAlertTelegram
+            };
+            mpList.items[existingIdx] = entry;
+        } else {
+            entry = {
+                id: `op_${Date.now()}_${Math.random().toString(36).slice(-4)}`,
+                site_key: siteConfig.siteKey,
+                attempt_session_id: attemptSessionId || null,
+                user_id: userId,
+                member_id: memberId || 'PENDING',
+                full_name: fullName || 'Candidate',
+                mobile_number: mobile || '',
+                email: email || '',
+                plan_name: planName,
+                amount,
+                status: 'opened',
+                stage,
+                is_new_registration: isNewRegistration,
+                utr: '',
+                screenshot_path: '',
+                screenshot_url: '',
+                created_at: nowIso,
+                updated_at: nowIso,
+                telegram_notified: true
+            };
+            mpList.items.unshift(entry);
+        }
+
+        fs.writeFileSync(mpFile, JSON.stringify(mpList, null, 2), 'utf8');
+
+        if (shouldAlertTelegram) {
+            setImmediate(async () => {
+                try {
+                    const sFile = path.join(__dirname, '..', 'data', 'manual_pay_settings.json');
+                    const settings = readJsonSafe(sFile, { telegram_recipients: [] });
+                    await notifyPaymentAbandoned(settings, entry, siteConfig.siteName || 'Vevaha Marumanam');
+                } catch (err) {
+                    console.warn('[Telegram Abandon Background Error]:', err.message);
+                }
+            });
+        }
+
+        res.json({ success: true, id: entry.id, notified: shouldAlertTelegram });
+    } catch (err) {
+        console.warn('[Payment Abandoned Error]:', err.message);
+        res.status(200).json({ success: false });
     }
 });
 

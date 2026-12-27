@@ -238,8 +238,50 @@
         }
     };
 
-    window.closeManualPaymentModal = function () {
+    function sendWidgetAbandonment(ctx) {
+        try {
+            let u = window.VMAuth?.user ? window.VMAuth.user() : null;
+            if (!u) {
+                try { u = JSON.parse(localStorage.getItem('userData') || 'null'); } catch (_) { u = null; }
+            }
+            const token = window.VMAuth?.token ? window.VMAuth.token() : localStorage.getItem('vm_token');
+            const payload = {
+                attempt_session_id: ctx.sessionId,
+                token: token || '',
+                user_id: u?.id || null,
+                member_id: u?.member_id || localStorage.getItem('reg_member_id') || '',
+                full_name: u?.full_name || localStorage.getItem('reg_full_name') || '',
+                mobile_number: u?.mobile_number || localStorage.getItem('reg_mobile') || '',
+                email: u?.email_address || u?.email || '',
+                plan: ctx.planKey || 'silver',
+                amount: ctx.amount || 0,
+                stage: ctx.stage || `Closed Manual Payment (${String(ctx.planKey || 'silver').toUpperCase()}) without submitting`
+            };
+            if (!payload.token && !payload.user_id && !payload.member_id && !payload.mobile_number && !payload.email) return;
+            const bodyStr = JSON.stringify(payload);
+            if (navigator.sendBeacon) {
+                if (navigator.sendBeacon('/api/payment/abandoned', new Blob([bodyStr], { type: 'application/json' }))) return;
+            }
+            fetch('/api/payment/abandoned', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: bodyStr,
+                keepalive: true
+            }).catch(() => {});
+        } catch (_) {}
+    }
+
+    window.closeManualPaymentModal = function (skipTrack) {
         const m = document.getElementById('vmManualPayModal');
+        const ctx = window.__vmManualPayContext;
+        if (!skipTrack && m && ctx && !ctx.submitted) {
+            const closeStage = `Closed Manual Payment (${String(ctx.planKey).toUpperCase()}) without submitting`;
+            if (typeof window.__vmOnPaymentModalClosed === 'function') {
+                window.__vmOnPaymentModalClosed(ctx.planKey, ctx.amount, closeStage);
+            } else {
+                sendWidgetAbandonment({ ...ctx, stage: closeStage });
+            }
+        }
         if (m) m.remove();
     };
 
@@ -250,7 +292,24 @@
         const gstEnabled = !!pkgRes?.gst_enabled;
         const planData = pkgs ? pkgs[planKey] : null;
 
-        window.closeManualPaymentModal();
+        const fallbackBase = planKey === 'vip' ? 49999 : planKey === 'diamond' ? 3999 : planKey === 'gold' ? 1999 : 999;
+        const basePrice = Number(planData?.base_price || fallbackBase);
+        const computedTotal = gstEnabled
+            ? Number(planData?.total_price || Math.round(basePrice * 1.18))
+            : basePrice;
+
+        window.__vmManualPayContext = {
+            sessionId: 'mpw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+            planKey,
+            amount: computedTotal,
+            submitted: false,
+            stage: `Opened Manual Payment (UPI/QR) for ${String(planKey).toUpperCase()} plan`
+        };
+        if (typeof window.__vmOnPlanSelected === 'function') {
+            window.__vmOnPlanSelected(planKey, computedTotal, window.__vmManualPayContext.stage);
+        }
+
+        window.closeManualPaymentModal(true);
         const modalDiv = document.createElement('div');
         modalDiv.innerHTML = createModalHtml(settings, planKey, planData, gstEnabled);
         document.body.appendChild(modalDiv.firstElementChild);
@@ -281,12 +340,15 @@
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(json.error || 'Failed to submit payment proof');
 
+                if (window.__vmManualPayContext) window.__vmManualPayContext.submitted = true;
+                if (typeof window.__vmOnPaymentCompleted === 'function') window.__vmOnPaymentCompleted();
+
                 msgEl.className = 'p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-semibold flex items-start gap-2';
                 msgEl.innerHTML = `<i class="fas fa-circle-check text-lg text-green-600 flex-shrink-0 mt-0.5"></i><div><h4 class="font-bold text-sm">Payment Proof Submitted!</h4><p class="mt-1">${json.message || 'Your payment has been received and sent for admin verification. Your plan will be activated within 2 hours.'}</p></div>`;
                 btn.classList.add('hidden');
 
                 setTimeout(() => {
-                    window.closeManualPaymentModal();
+                    window.closeManualPaymentModal(true);
                     if (window.location.pathname.includes('billing.html') || window.location.pathname.includes('register.html')) {
                         window.location.href = 'home.html?manual_payment=submitted';
                     } else if (window.location.reload) {
