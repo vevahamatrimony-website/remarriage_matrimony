@@ -689,20 +689,22 @@ function allocateMemberId(seriesId) {
     if (!s && seriesId === 'unassigned') s = SERIES_DATA.unassigned;
     if (!s) s = (SERIES_DATA.series || [])[0] || SERIES_DATA.online;
 
+    const idPrefix = siteConfig.memberIdPrefix || 'RM';
     if (s && s.next_id) {
-        const nextId = s.next_id;
-        const numPart = parseInt(nextId.replace(/\D/g, ''), 10);
-        const prefix = nextId.replace(/\d+$/, '');
-        s.last_id = nextId;
-        s.next_id = `${prefix}${String(numPart + 1).padStart(nextId.length - prefix.length, '0')}`;
+        const rawNext = String(s.next_id);
+        const numStr = rawNext.replace(/\D/g, '') || '100001';
+        const numPart = parseInt(numStr, 10);
+        const allocated = `${idPrefix}${numStr}`;
+        s.last_id = allocated;
+        s.next_id = `${idPrefix}${String(numPart + 1).padStart(numStr.length, '0')}`;
         s.members = (s.members || 0) + 1;
         saveJson('series.json', SERIES_DATA);
-        return nextId;
+        return allocated;
     }
 
     const p = s && s.prefix ? s.prefix.replace(/\D/g, '').slice(0, 2) : '10';
     const randPart = Math.floor(100000 + Math.random() * 900000);
-    const generatedId = `VM${p}${randPart}`;
+    const generatedId = `${idPrefix}${p}${randPart}`;
     if (s) {
         s.last_id = generatedId;
         s.members = (s.members || 0) + 1;
@@ -2391,24 +2393,31 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                             job.created.push({ row: item.row, id: authUserId, name: payload.full_name, mobile: phone, member_id: memberId });
                         } else {
                             const d = item.data || {};
+                            const rowTargetSite = d.resolved_home_site || targetSite;
+                            const rowDomainHost = rowTargetSite === 'vevaha' ? 'vevahamatrimony.phone' : `${rowTargetSite}matrimony.phone`;
+                            const rowPrefixMap = { vevaha: 'VM', vishvakarma: 'VK', remarriage: 'RM' };
+
                             const phone = cleanPhone(d.mobile_number || item.mobile);
                             const rawEmail = (d.email_address || '').trim().toLowerCase();
-                            const accountEmail = (rawEmail && rawEmail.includes('@')) ? rawEmail : `${phone}@${domainHost}`;
+                            const accountEmail = (rawEmail && rawEmail.includes('@')) ? rawEmail : `${phone}@${rowDomainHost}`;
 
                             let memberId = d.member_id;
                             if (!memberId) {
                                 if (item.series?.key?.startsWith('custom:')) {
                                     const cp = item.series.prefix;
                                     memberId = `${cp}${Math.floor(10000000 + Math.random() * 90000000)}`;
-                                } else {
+                                } else if (rowTargetSite === targetSite) {
                                     memberId = allocateMemberId(item.series?.key || 'unassigned');
+                                } else {
+                                    memberId = `${rowPrefixMap[rowTargetSite] || 'RM'}${Math.floor(10000000 + Math.random() * 90000000)}`;
                                 }
                             }
 
-                            const msRaw = d.marital_status || 'Divorced';
-                            const isOngoing = /ongoing|awaiting/i.test(msRaw);
-                            const sharedSites = normalizeSharedSites(d.show_flags, targetSite, {
-                                caste: d.caste || null,
+                            const msRaw = d.marital_status || (rowTargetSite === 'remarriage' ? 'Divorced' : 'Never Married');
+                            const isOngoing = (rowTargetSite === 'remarriage' || d.show_flags?.show_on_remarriage) && /ongoing|awaiting/i.test(msRaw);
+                            const finalCaste = rowTargetSite === 'vishvakarma' ? 'Vishwakarma' : (d.caste || null);
+                            const sharedSites = normalizeSharedSites(d.show_flags, rowTargetSite, {
+                                caste: finalCaste,
                                 marital_status: msRaw
                             });
                             const weightNum = d.weight !== undefined && d.weight !== null && String(d.weight).trim() !== ''
@@ -2418,19 +2427,19 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                             const authUserId = await createAuthForImport(supabaseAdmin, accountEmail, '123456', {
                                 full_name: d.full_name || item.name,
                                 mobile: phone,
-                                site_key: targetSite,
+                                site_key: rowTargetSite,
                                 must_change: true,
                                 kyc_required: true,
                                 kyc_completed: false,
                                 shared_sites: sharedSites,
                                 imported_source: `excel:${session.file}`,
                                 imported_at: nowIso
-                            }, domainHost, phone);
+                            }, rowDomainHost, phone);
 
                             const profilePayload = sanitizeProfilePayloadForSchema({
                                 id: authUserId,
                                 member_id: memberId,
-                                site_key: targetSite,
+                                site_key: rowTargetSite,
                                 registering_on_behalf_of: d.on_behalf_of || null,
                                 full_name: d.full_name || item.name || 'Member',
                                 gender: (d.gender || item.gender || 'male').toLowerCase().startsWith('f') ? 'female' : 'male',
@@ -2450,7 +2459,7 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 drinking_habits: d.drinking_habits || null,
                                 marital_status: msRaw,
                                 divorce_ongoing_restricted: isOngoing,
-                                remarriage_verified_finalized: !isOngoing && /divorced/i.test(msRaw),
+                                remarriage_verified_finalized: (rowTargetSite === 'remarriage' || sharedSites.includes('remarriage')) && !isOngoing && /divorced/i.test(msRaw),
                                 education: d.education || null,
                                 studied_at: d.studied_at || null,
                                 employment_status: d.employment_status || null,
@@ -2475,8 +2484,8 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 family_values: d.family_values || null,
                                 property: d.property || null,
                                 about_myself: d.about_myself || null,
-                                religion: d.religion || 'Hindu',
-                                caste: d.caste || null,
+                                religion: rowTargetSite === 'vishvakarma' ? 'Hindu' : (d.religion || 'Hindu'),
+                                caste: finalCaste,
                                 subcaste: d.subcaste || null,
                                 mother_tongue: d.mother_tongue || null,
                                 gotra: d.gotra || null,
@@ -2498,6 +2507,7 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 throw insErr;
                             }
                             await syncUserPrivacyMetadata(supabaseAdmin, authUserId, {
+                                site_key: rowTargetSite,
                                 must_change: true,
                                 kyc_required: true,
                                 kyc_completed: false,

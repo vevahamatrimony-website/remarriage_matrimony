@@ -2021,30 +2021,6 @@
     let importToken = null;
     let importBatches = [];
 
-    function updateCustomPrefixPreview() {
-        const el = $('#importFormatPreview');
-        if (!el) return;
-        const raw = ($('#importCustomPrefix')?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-        if ($('#importCustomPrefix') && $('#importCustomPrefix').value !== raw) $('#importCustomPrefix').value = raw;
-        const pref = raw || 'RM';
-        el.innerHTML = `Sample Member ID format: <b>${esc(pref)}12345678</b> (Custom prefix + 8-digit unique number)`;
-    }
-
-    async function loadImportSeriesOptions() {
-        const sel = $('#importSeriesMode');
-        if (!sel) return;
-        const prevVal = sel.value || 'auto';
-        let opts = '<option value="auto">Auto (match District / Unassigned)</option><option value="custom">Custom prefix (e.g. RM, SM, AM)</option>';
-        try {
-            const d = await api('/series');
-            (d.series || []).filter(s => s.active !== false).forEach(s => {
-                opts += `<option value="${esc(s.key || s.id)}">${esc(s.city)} (${esc(s.prefix)})</option>`;
-            });
-        } catch (_) {}
-        sel.innerHTML = opts;
-        if (Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
-    }
-
     async function loadImportHistory() {
         const body = $('#importHistoryBody');
         const undoTop = $('#undoLastImportBtn');
@@ -2094,7 +2070,6 @@
 
     async function loadImport() {
         $('#offlineSummary').textContent = 'Loading…';
-        loadImportSeriesOptions();
         loadImportHistory();
         try {
             const s = await api('/import/offline-summary');
@@ -2115,15 +2090,6 @@
         try {
             const fd = new FormData();
             fd.append('file', file);
-            const mode = $('#importSeriesMode')?.value || 'auto';
-            if (mode === 'custom') {
-                const cp = ($('#importCustomPrefix')?.value || '').trim().toUpperCase();
-                if (!cp) throw new Error('Please enter a Custom Member ID Prefix (e.g. RM) or switch series mode to Auto.');
-                fd.append('custom_prefix', cp);
-                fd.append('custom_description', ($('#importCustomDesc')?.value || '').trim());
-            } else if (mode !== 'auto') {
-                fd.append('series_id', mode);
-            }
 
             const r = await fetch('/api/admin/import/preview', { method: 'POST', body: fd, credentials: 'same-origin' });
             if (r.status === 401) return location.replace('/admin/login.html?expired=1');
@@ -2134,13 +2100,6 @@
             box.innerHTML = `<div class="empty" style="color:var(--red)"><i class="fas fa-triangle-exclamation"></i> ${esc(err.message)}</div>`;
         }
     }
-
-    $('#importSeriesMode')?.addEventListener('change', (e) => {
-        const customBox = $('#importCustomSeriesBox');
-        if (customBox) customBox.hidden = e.target.value !== 'custom';
-        updateCustomPrefixPreview();
-    });
-    $('#importCustomPrefix')?.addEventListener('input', updateCustomPrefixPreview);
 
     const dropZone = $('#importDropZone');
     if (dropZone) {
