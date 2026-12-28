@@ -2019,35 +2019,157 @@
 
     // ═════════════ Import members ═════════════
     let importToken = null;
+    let importBatches = [];
+
+    function updateCustomPrefixPreview() {
+        const el = $('#importFormatPreview');
+        if (!el) return;
+        const raw = ($('#importCustomPrefix')?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+        if ($('#importCustomPrefix') && $('#importCustomPrefix').value !== raw) $('#importCustomPrefix').value = raw;
+        const pref = raw || 'RM';
+        el.innerHTML = `Sample Member ID format: <b>${esc(pref)}12345678</b> (Custom prefix + 8-digit unique number)`;
+    }
+
+    async function loadImportSeriesOptions() {
+        const sel = $('#importSeriesMode');
+        if (!sel) return;
+        const prevVal = sel.value || 'auto';
+        let opts = '<option value="auto">Auto (match District / Unassigned)</option><option value="custom">Custom prefix (e.g. RM, SM, AM)</option>';
+        try {
+            const d = await api('/series');
+            (d.series || []).filter(s => s.active !== false).forEach(s => {
+                opts += `<option value="${esc(s.key || s.id)}">${esc(s.city)} (${esc(s.prefix)})</option>`;
+            });
+        } catch (_) {}
+        sel.innerHTML = opts;
+        if (Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
+    }
+
+    async function loadImportHistory() {
+        const body = $('#importHistoryBody');
+        const undoTop = $('#undoLastImportBtn');
+        if (!body) return;
+        body.innerHTML = '<div class="loading">Loading…</div>';
+        try {
+            const d = await api('/import/history');
+            importBatches = d.batches || [];
+            if (undoTop) undoTop.hidden = !importBatches.length;
+            if (!importBatches.length) {
+                body.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:6px 0">No recent Excel/CSV import batches yet.</div>';
+                return;
+            }
+            body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px">${importBatches.map(b => `
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f9fafb">
+                    <div>
+                        <div style="font-size:13px;font-weight:600"><i class="fas fa-file-excel" style="color:var(--green);margin-right:6px"></i>${esc(b.fileName || 'Import')}</div>
+                        <small style="color:var(--muted)">${b.membersCount || 0} member(s) created · ${fmtDateTime(b.created_at)}${b.created_by ? ' · by ' + esc(b.created_by) : ''}</small>
+                    </div>
+                    <div style="display:flex;gap:6px">
+                        <button class="btn btn-sm" data-goto="members"><i class="fas fa-users"></i> Members</button>
+                        <button class="btn btn-sm btn-danger" data-undo-batch="${esc(b.id)}"><i class="fas fa-rotate-left"></i> Undo / Delete Batch</button>
+                    </div>
+                </div>`).join('')}</div>`;
+        } catch (err) {
+            body.innerHTML = `<div style="color:var(--red);font-size:13px">${esc(err.message)}</div>`;
+        }
+    }
+
+    async function undoImportBatch(batch) {
+        if (!batch) return;
+        const ok = await modal({
+            title: `Undo "${batch.fileName}"?`,
+            message: `This will permanently delete all <b>${batch.membersCount || 0}</b> member(s) created in this import batch from both the website and Supabase Auth.`,
+            confirmText: 'Undo & Delete Members',
+            danger: true
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/import/history/${encodeURIComponent(batch.id)}/undo`, { method: 'POST', body: {} });
+            toast(`Import undone — removed ${res.removedCount || 0} member(s)`);
+            loadImportHistory();
+            loadImport();
+            refreshCredBadge();
+        } catch (err) { toast(err.message, true); }
+    }
 
     async function loadImport() {
         $('#offlineSummary').textContent = 'Loading…';
+        loadImportSeriesOptions();
+        loadImportHistory();
         try {
             const s = await api('/import/offline-summary');
-            $('#offlineSummary').innerHTML = `<b>${s.remaining}</b> offline member(s) without a login · ${s.activated} already activated`;
-            $('#activateAllBtn').disabled = !s.remaining;
+            const rem = Number(s.remaining ?? s.total ?? 0);
+            const act = Number(s.activated ?? 0);
+            $('#offlineSummary').innerHTML = `<b>${rem}</b> offline member(s) without a login · ${act} already activated`;
+            $('#activateAllBtn').disabled = !rem;
         } catch (err) { $('#offlineSummary').textContent = err.message; }
     }
 
-    $('#importFile').addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        e.target.value = '';
+    async function handleImportFile(file) {
         if (!file) return;
-        $('#importFileName').textContent = file.name;
+        $('#importFileName').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
         const box = $('#importPreview');
         box.hidden = false;
         box.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Checking the file…</div>';
         box.scrollIntoView({ behavior: 'smooth' });
         try {
-            const fd = new FormData(); fd.append('file', file);
+            const fd = new FormData();
+            fd.append('file', file);
+            const mode = $('#importSeriesMode')?.value || 'auto';
+            if (mode === 'custom') {
+                const cp = ($('#importCustomPrefix')?.value || '').trim().toUpperCase();
+                if (!cp) throw new Error('Please enter a Custom Member ID Prefix (e.g. RM) or switch series mode to Auto.');
+                fd.append('custom_prefix', cp);
+                fd.append('custom_description', ($('#importCustomDesc')?.value || '').trim());
+            } else if (mode !== 'auto') {
+                fd.append('series_id', mode);
+            }
+
             const r = await fetch('/api/admin/import/preview', { method: 'POST', body: fd, credentials: 'same-origin' });
             if (r.status === 401) return location.replace('/admin/login.html?expired=1');
-            const d = await r.json();
+            const d = await r.json().catch(() => ({}));
             if (!r.ok) throw new Error(d.error || 'Could not read the file');
             renderPreview(d);
         } catch (err) {
             box.innerHTML = `<div class="empty" style="color:var(--red)"><i class="fas fa-triangle-exclamation"></i> ${esc(err.message)}</div>`;
         }
+    }
+
+    $('#importSeriesMode')?.addEventListener('change', (e) => {
+        const customBox = $('#importCustomSeriesBox');
+        if (customBox) customBox.hidden = e.target.value !== 'custom';
+        updateCustomPrefixPreview();
+    });
+    $('#importCustomPrefix')?.addEventListener('input', updateCustomPrefixPreview);
+
+    const dropZone = $('#importDropZone');
+    if (dropZone) {
+        dropZone.addEventListener('click', () => $('#importFile')?.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = 'var(--brand)'; dropZone.style.background = '#fdf2f8'; });
+        dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = '#d1d5db'; dropZone.style.background = '#fafafa'; });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#d1d5db';
+            dropZone.style.background = '#fafafa';
+            const f = e.dataTransfer?.files?.[0];
+            if (f) handleImportFile(f);
+        });
+    }
+
+    $('#importFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (file) handleImportFile(file);
+    });
+
+    $('#undoLastImportBtn')?.addEventListener('click', () => {
+        if (importBatches[0]) undoImportBatch(importBatches[0]);
+    });
+    $('#importHistoryBody')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-undo-batch]');
+        if (!btn) return;
+        const b = importBatches.find(x => String(x.id) === String(btn.dataset.undoBatch));
+        if (b) undoImportBatch(b);
     });
 
     $('#activateAllBtn').onclick = () => offlinePreview(null);

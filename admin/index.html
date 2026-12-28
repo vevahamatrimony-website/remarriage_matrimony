@@ -199,14 +199,38 @@
         <section class="content" id="view-import" hidden>
             <div class="grid-2" style="margin-top:0">
                 <div class="panel">
-                    <div class="panel-head"><h3><i class="fas fa-file-excel" style="color:var(--green)"></i> Import from Excel / CSV</h3></div>
+                    <div class="panel-head"><h3><i class="fas fa-file-excel" style="color:var(--green)"></i> Import from Excel / CSV / JSON</h3></div>
                     <div class="panel-body import-steps">
-                        <div class="step"><span class="step-no">1</span><div><b>Download the template</b><br><small>Fill one member per row. <b>Full Name, Mobile Number, Gender</b> are required; everything else is optional. The District column picks the member ID series.</small><br>
-                            <a class="btn btn-sm" href="/api/admin/import/template" style="margin-top:8px"><i class="fas fa-download"></i> Download template (.xlsx)</a></div></div>
-                        <div class="step"><span class="step-no">2</span><div><b>Upload the filled file</b><br><small>.xlsx, .xls or .csv, up to 5000 rows. You'll see a preview before anything is created.</small><br>
-                            <label class="btn btn-sm btn-primary" style="margin-top:8px"><i class="fas fa-upload"></i> Choose file<input type="file" id="importFile" accept=".xlsx,.xls,.csv" hidden></label>
-                            <span id="importFileName" style="font-size:12px;color:var(--muted);margin-left:6px"></span></div></div>
-                        <div class="step"><span class="step-no">3</span><div><b>Share login details</b><br><small>New members log in with their mobile number and temporary password <b>123456</b>, then set their own password. Send details from <a href="#credentials" data-goto="credentials">Login Credentials</a>.</small></div></div>
+                        <div class="step"><span class="step-no">1</span><div><b>Download the template</b><br><small>Fill one member per row. <b>Full Name, Mobile Number, Gender</b> are required; everything else is optional. Bilingual Tamil &amp; English headers are supported.</small><br>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                                <a class="btn btn-sm" id="downloadTemplateXlsx" href="/api/admin/import/template"><i class="fas fa-download"></i> Download template (.xlsx)</a>
+                                <a class="btn btn-sm" id="downloadTemplateCsv" href="/api/admin/import/template?format=csv"><i class="fas fa-file-csv"></i> CSV template</a>
+                            </div></div></div>
+                        <div class="step"><span class="step-no">2</span><div style="width:100%"><b>Member ID Series Configuration</b><br><small>Auto-match District / City series, pick a configured series, or specify a custom prefix.</small>
+                            <div style="margin-top:8px">
+                                <select id="importSeriesMode">
+                                    <option value="auto">Auto (match District / Unassigned)</option>
+                                    <option value="custom">Custom prefix (e.g. RM, SM, AM)</option>
+                                </select>
+                            </div>
+                            <div id="importCustomSeriesBox" hidden style="margin-top:10px;padding:10px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px">
+                                <div style="display:grid;grid-template-columns:140px 1fr;gap:10px">
+                                    <div class="field" style="margin:0"><label style="font-size:12px">Custom Prefix *</label>
+                                        <input type="text" id="importCustomPrefix" maxlength="4" placeholder="e.g. RM" style="text-transform:uppercase"></div>
+                                    <div class="field" style="margin:0"><label style="font-size:12px">Series Description (optional)</label>
+                                        <input type="text" id="importCustomDesc" placeholder="e.g. Chennai Branch"></div>
+                                </div>
+                                <small id="importFormatPreview" style="display:block;margin-top:6px;color:#1e40af"></small>
+                            </div>
+                        </div></div>
+                        <div class="step"><span class="step-no">3</span><div style="width:100%"><b>Upload the filled file</b><br><small>.xlsx, .xls, .csv or .json (up to 100 MB / 5000 rows). You'll see a live preview before anything is created.</small><br>
+                            <div id="importDropZone" style="margin-top:10px;border:2px dashed #d1d5db;border-radius:10px;padding:18px;text-align:center;cursor:pointer;background:#fafafa;transition:all .2s">
+                                <i class="fas fa-cloud-arrow-up" style="font-size:28px;color:#9ca3af;margin-bottom:6px"></i>
+                                <div style="font-size:13px;font-weight:600;color:#374151">Drop Excel / CSV file here or click to browse</div>
+                                <div id="importFileName" style="font-size:12px;color:var(--muted);margin-top:4px"></div>
+                                <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.json" hidden>
+                            </div></div></div>
+                        <div class="step"><span class="step-no">4</span><div><b>Share login details</b><br><small>New members log in with their mobile number and temporary password <b>123456</b>, then set their own password. Send details from <a href="#credentials" data-goto="credentials">Login Credentials</a>.</small></div></div>
                     </div>
                 </div>
                 <div class="panel">
@@ -220,6 +244,26 @@
                 </div>
             </div>
             <div class="panel" id="importPreview" hidden style="margin-top:16px"></div>
+            <div class="panel" id="importHistoryPanel" style="margin-top:16px">
+                <div class="panel-head">
+                    <h3><i class="fas fa-clock-rotate-left" style="color:var(--brand)"></i> Recent Imports &amp; Undo History</h3>
+                    <button class="btn btn-sm" id="undoLastImportBtn" hidden><i class="fas fa-rotate-left"></i> Undo Last Upload</button>
+                </div>
+                <div class="panel-body" id="importHistoryBody" style="padding:12px 18px"><div class="loading">Loading…</div></div>
+            </div>
+            <details class="panel" style="margin-top:16px">
+                <summary class="panel-head" style="cursor:pointer;list-style:none">
+                    <h3 style="margin:0"><i class="fas fa-table" style="color:var(--green)"></i> Expected Excel / CSV Columns &amp; Rules</h3>
+                    <span class="badge b-gray">Click to expand</span>
+                </summary>
+                <div class="panel-body" style="font-size:13px;line-height:1.7;color:#4b5563">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+                        <div><b>Basic Information</b><ul style="margin:6px 0;padding-left:18px"><li><b>Full Name</b> / Name (பெயர்) *</li><li><b>Mobile Number</b> / Phone *</li><li><b>Gender</b> (Male / Female) *</li><li>Marital Status (Divorced, Widowed, Ongoing...)</li><li>DOB, Birth Time &amp; Birth Place</li><li>Height &amp; Member ID (optional)</li></ul></div>
+                        <div><b>Family &amp; Education</b><ul style="margin:6px 0;padding-left:18px"><li>Education (கல்வித்தகுதி)</li><li>Job / Occupation (வேலை)</li><li>Monthly / Annual Income</li><li>Father Name &amp; Mother Name</li><li>Siblings, Property &amp; Expectations</li></ul></div>
+                        <div><b>Religious &amp; Location</b><ul style="margin:6px 0;padding-left:18px"><li>District / City (picks Member ID series)</li><li>Address / Locality &amp; State</li><li>Caste, Subcaste &amp; Gotra</li><li>Rasi (இராசி) &amp; Star (நட்சத்திரம்)</li></ul></div>
+                    </div>
+                </div>
+            </details>
         </section>
 
         <section class="content" id="view-credentials" hidden>
