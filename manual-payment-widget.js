@@ -43,7 +43,8 @@
             ? Number(planData?.total_price || Math.round(basePrice * 1.18))
             : basePrice;
 
-        const u = window.VMAuth?.user ? window.VMAuth.user() : null;
+        const rawU = window.VMAuth?.user ? window.VMAuth.user() : null;
+        const u = (rawU && (rawU.id || rawU.member_id || rawU.mobile_number)) ? rawU : null;
         const memberId = u?.member_id || localStorage.getItem('reg_member_id') || '';
         const fullName = u?.full_name || localStorage.getItem('reg_full_name') || '';
         const mobile = u?.mobile_number || localStorage.getItem('reg_mobile') || '';
@@ -181,14 +182,17 @@
                                 Upload Payment Screenshot / Receipt (Recommended)
                             </label>
                             <div class="relative border-2 border-dashed border-gray-200 hover:border-pink-300 rounded-xl p-3 text-center transition cursor-pointer" onclick="document.getElementById('vmPayScreenshot').click()">
-                                <input type="file" id="vmPayScreenshot" name="screenshot" accept="image/*" class="hidden" onchange="window.previewManualPayFile(this)">
+                                <input type="file" id="vmPayScreenshot" name="screenshot" accept="image/*,.pdf" class="hidden" onchange="window.previewManualPayFile(this)">
                                 <div id="vmScreenshotPrompt" class="flex items-center justify-center gap-2 text-xs text-gray-500 font-medium">
                                     <i class="fas fa-cloud-arrow-up text-pink-500 text-base"></i>
-                                    <span>Click to upload receipt image (PNG, JPG)</span>
+                                    <span>Click to upload receipt image or PDF (PNG, JPG, PDF · max 10 MB)</span>
                                 </div>
-                                <div id="vmScreenshotPreview" class="hidden text-xs text-green-600 font-bold items-center justify-center gap-2">
-                                    <i class="fas fa-check-circle"></i>
-                                    <span id="vmScreenshotName">Image selected</span>
+                                <div id="vmScreenshotPreview" class="hidden flex-col text-xs text-green-600 font-bold items-center justify-center gap-2">
+                                    <img id="vmScreenshotThumb" src="" alt="Preview" class="hidden max-h-32 rounded-lg border border-green-200 shadow-sm object-contain mx-auto">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span id="vmScreenshotName">Image selected</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -226,15 +230,34 @@
         const prompt = document.getElementById('vmScreenshotPrompt');
         const preview = document.getElementById('vmScreenshotPreview');
         const nameEl = document.getElementById('vmScreenshotName');
+        const thumb = document.getElementById('vmScreenshotThumb');
         if (file) {
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Screenshot file must be smaller than 10 MB.');
+                input.value = '';
+                return;
+            }
             prompt.classList.add('hidden');
             preview.classList.remove('hidden');
             preview.classList.add('flex');
-            nameEl.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+            nameEl.textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+            if (thumb) {
+                if (file.type && file.type.startsWith('image/') && window.URL?.createObjectURL) {
+                    thumb.src = window.URL.createObjectURL(file);
+                    thumb.classList.remove('hidden');
+                } else {
+                    thumb.src = '';
+                    thumb.classList.add('hidden');
+                }
+            }
         } else {
             prompt.classList.remove('hidden');
             preview.classList.add('hidden');
             preview.classList.remove('flex');
+            if (thumb) {
+                thumb.src = '';
+                thumb.classList.add('hidden');
+            }
         }
     };
 
@@ -327,6 +350,23 @@
 
             try {
                 const fd = new FormData(form);
+                const curU = window.VMAuth?.user ? window.VMAuth.user() : null;
+                if (curU?.id && !fd.get('user_id')) fd.append('user_id', curU.id);
+                const mid = curU?.member_id || localStorage.getItem('reg_member_id') || '';
+                const fn = curU?.full_name || localStorage.getItem('reg_full_name') || '';
+                const mob = curU?.mobile_number || localStorage.getItem('reg_mobile') || '';
+                const em = curU?.email_address || curU?.email || '';
+                if (mid && !fd.get('member_id')) fd.append('member_id', mid);
+                if (fn && !fd.get('full_name')) fd.append('full_name', fn);
+                if (mob && !fd.get('mobile_number')) fd.append('mobile_number', mob);
+                if (em && !fd.get('email')) fd.append('email', em);
+
+                const utrClean = String(fd.get('utr') || '').trim();
+                if (!utrClean) {
+                    throw new Error('Please enter your UPI Ref / UTR / Transaction ID.');
+                }
+                fd.set('utr', utrClean);
+
                 const token = window.VMAuth?.token ? window.VMAuth.token() : localStorage.getItem('vm_token');
                 const headers = {};
                 if (token) headers['Authorization'] = 'Bearer ' + token;

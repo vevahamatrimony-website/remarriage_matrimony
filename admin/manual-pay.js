@@ -190,7 +190,7 @@
                   <td style="text-align:right">${inr(r.amount)}</td>
                   <td><span class="badge ${cls}">${esc(label)}</span>${r.reviewed_by ? `<br><small style="color:var(--muted)">${esc(r.reviewed_by)}</small>` : ''}${r.admin_note ? `<br><small style="color:var(--muted)">${esc(r.admin_note)}</small>` : ''}</td>
                   <td style="font-family:monospace">${esc(r.utr || '—')}</td>
-                  <td>${r.screenshot_path ? `<button class="btn btn-sm" data-mp-shot="${r.id}"><i class="fas fa-image"></i> View</button>` : '—'}</td>
+                  <td>${(r.screenshot_path || r.screenshot_url || r.storage_path) ? `<button class="btn btn-sm" data-mp-shot="${r.id}"><i class="fas fa-image"></i> View</button>` : '—'}</td>
                   <td style="white-space:nowrap">${open ? `<button class="btn btn-sm btn-success" data-mp-approve="${r.id}"><i class="fas fa-check"></i> Approve</button>
                       <button class="btn btn-sm" data-mp-reject="${r.id}">Reject</button>` : ''}</td>
                 </tr>`;

@@ -45,11 +45,7 @@ const PLAN_PRICES = {
     vip:     4999900   // ₹49,999
 };
 
-function readJsonSafe(filePath) {
-    if (!fs.existsSync(filePath)) return null;
-    const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').trim();
-    return raw ? JSON.parse(raw) : null;
-}
+// readJsonSafe defined above takes (filePath, fallback)
 
 function getDynamicPackages() {
     try {
@@ -144,6 +140,11 @@ router.post('/manual-submit', (req, res, next) => {
 }, async (req, res) => {
     try {
         const { plan, amount, utr, interest_member_id } = req.body;
+        const cleanUtr = String(utr || req.body.utr_number || '').trim();
+        if (!cleanUtr) {
+            return res.status(400).json({ error: 'Please enter your UPI Ref / UTR / Transaction ID.' });
+        }
+
         let userId = req.body.user_id || null;
         let memberId = req.body.member_id || '';
         let fullName = req.body.full_name || req.body.candidate_name || '';
@@ -172,40 +173,39 @@ router.post('/manual-submit', (req, res, next) => {
         const uploadedFile = req.file || (req.files && (req.files.screenshot?.[0] || req.files.receipt?.[0] || req.files.photo?.[0]));
         let screenshotUrl = '';
         let screenshotPath = '';
+        let storagePath = '';
 
         if (uploadedFile && uploadedFile.buffer) {
-            try {
-                const ext = path.extname(uploadedFile.originalname).toLowerCase() || '.png';
-                const uploadsDir = path.join(__dirname, '..', 'uploads', 'receipts');
-                if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-                const filename = `${memberId || 'guest'}_${Date.now()}${ext}`;
-                const localPath = path.join(uploadsDir, filename);
-                fs.writeFileSync(localPath, uploadedFile.buffer);
-                screenshotPath = `/uploads/receipts/${filename}`;
-                screenshotUrl = `/uploads/receipts/${filename}`;
+            const ext = path.extname(uploadedFile.originalname || '').toLowerCase() || '.png';
+            const uploadsDir = path.join(__dirname, '..', 'uploads', 'receipts');
+            if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+            const safePrefix = String(memberId || 'guest').replace(/[^a-zA-Z0-9_-]/g, '');
+            const filename = `${safePrefix}_${Date.now()}${ext}`;
+            const localPath = path.join(uploadsDir, filename);
+            fs.writeFileSync(localPath, uploadedFile.buffer);
+            screenshotPath = `/uploads/receipts/${filename}`;
+            screenshotUrl = `/uploads/receipts/${filename}`;
 
-                // Background upload to Supabase storage if reachable
-                (async () => {
-                    try {
-                        const sPath = `receipts/${filename}`;
-                        await supabaseAdmin.storage.from('documents').upload(sPath, uploadedFile.buffer, {
-                            contentType: uploadedFile.mimetype,
-                            upsert: true
-                        });
-                        const { data: urlData } = supabaseAdmin.storage.from('documents').getPublicUrl(sPath);
-                        if (urlData?.publicUrl) {
-                            screenshotUrl = urlData.publicUrl;
-                        }
-                    } catch (_) {}
-                })();
-            } catch (fileErr) {
-                console.warn('[Receipt local save error]:', fileErr.message);
-            }
+            // Upload to Supabase storage (documents bucket) within 4s timeout so admin & remote storage stay synced
+            try {
+                const sPath = `receipts/${filename}`;
+                const { error: upErr } = await withTimeout(
+                    supabaseAdmin.storage.from('documents').upload(sPath, uploadedFile.buffer, {
+                        contentType: uploadedFile.mimetype || 'image/png',
+                        upsert: true
+                    }),
+                    4000,
+                    'receiptStorageUpload'
+                );
+                if (!upErr) storagePath = sPath;
+            } catch (_) {}
         }
 
         // Load & append to manual_payments.json
         const mpFile = path.join(__dirname, '..', 'data', 'manual_payments.json');
-        const mpList = readJsonSafe(mpFile, { items: [] });
+        const mpDir = path.dirname(mpFile);
+        if (!fs.existsSync(mpDir)) fs.mkdirSync(mpDir, { recursive: true });
+        const mpList = readJsonSafe(mpFile, { items: [] }) || { items: [] };
         const planKey = String(plan || 'silver').toLowerCase();
         const fallbackAmount = Math.round((PLAN_PRICES[planKey] || PLAN_PRICES.silver) / 100);
 
@@ -221,9 +221,10 @@ router.post('/manual-submit', (req, res, next) => {
             plan_name: plan || 'silver',
             amount: parseFloat(amount) || fallbackAmount,
             status: 'submitted',
-            utr: utr || req.body.utr_number || '',
+            utr: cleanUtr,
             screenshot_path: screenshotPath,
             screenshot_url: screenshotUrl,
+            storage_path: storagePath,
             interest_member_id: interest_member_id || null,
             created_at: new Date().toISOString(),
             submitted_at: new Date().toISOString()

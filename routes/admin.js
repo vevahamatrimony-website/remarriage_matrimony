@@ -1827,7 +1827,38 @@ router.get('/manual-payments', requireAdmin, (req, res) => {
 router.get('/manual-payments/:id/screenshot', requireAdmin, (req, res) => {
     MANUAL_PAYMENTS_LIST = loadJson('manual_payments.json', { items: [] });
     const item = (MANUAL_PAYMENTS_LIST.items || []).find(i => String(i.id) === String(req.params.id));
-    res.json({ url: item?.screenshot_url || '/images/vevaha-logo.png' });
+    if (!item || (!item.screenshot_path && !item.screenshot_url && !item.storage_path)) {
+        return res.json({ url: '/images/vevaha-logo.png' });
+    }
+    if (/^https?:\/\//i.test(item.screenshot_url || '')) {
+        return res.json({ url: item.screenshot_url });
+    }
+    res.json({ url: `/api/admin/manual-payments/${encodeURIComponent(req.params.id)}/screenshot-file` });
+});
+
+router.get('/manual-payments/:id/screenshot-file', requireAdmin, async (req, res) => {
+    try {
+        MANUAL_PAYMENTS_LIST = loadJson('manual_payments.json', { items: [] });
+        const item = (MANUAL_PAYMENTS_LIST.items || []).find(i => String(i.id) === String(req.params.id));
+        if (!item) return res.status(404).send('Screenshot not found');
+
+        const rawRel = String(item.screenshot_path || item.screenshot_url || '').replace(/^\/+/, '');
+        if (rawRel && rawRel.startsWith('uploads/')) {
+            const root = path.join(__dirname, '..');
+            const uploadsRoot = path.resolve(root, 'uploads');
+            const candidate = path.resolve(root, rawRel);
+            if (candidate.startsWith(uploadsRoot + path.sep) && fs.existsSync(candidate)) {
+                return res.sendFile(candidate);
+            }
+        }
+        if (item.storage_path) {
+            const { data } = await supabaseAdmin.storage.from('documents').createSignedUrl(item.storage_path, 3600);
+            if (data?.signedUrl) return res.redirect(data.signedUrl);
+        }
+        return res.sendFile(path.join(__dirname, '..', 'images', 'vevaha-logo.png'));
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
 
 router.post('/manual-payments/:id/approve', requireAdmin, async (req, res) => {
