@@ -139,7 +139,7 @@ router.post('/document', requireAuth, handleMulterError(uploadDocument), async (
         if (!req.file) return res.status(400).json({ error: 'No document file uploaded' });
 
         const { doc_type, doc_number } = req.body;
-        const ALLOWED_TYPES = ['aadhaar', 'voter_id', 'pan_card', 'driving_license'];
+        const ALLOWED_TYPES = ['aadhaar', 'voter_id', 'pan_card', 'driving_license', 'passport'];
 
         if (!doc_type || !ALLOWED_TYPES.includes(doc_type)) {
             return res.status(400).json({ error: `doc_type must be one of: ${ALLOWED_TYPES.join(', ')}` });
@@ -154,11 +154,17 @@ router.post('/document', requireAuth, handleMulterError(uploadDocument), async (
         await uploadToSupabase('documents', filePath, req.file.buffer, req.file.mimetype);
 
         // Build update object for profile row
-        const pathField = { aadhaar: 'aadhaar_path', voter_id: 'voter_id_path', pan_card: 'pan_card_path', driving_license: 'driving_license_path' }[doc_type];
-        const numberField = { aadhaar: 'aadhaar_number', voter_id: 'voter_id_number', pan_card: 'pan_number', driving_license: 'driving_license_number' }[doc_type];
+        const pathField = { aadhaar: 'aadhaar_path', voter_id: 'voter_id_path', pan_card: 'pan_card_path', driving_license: 'driving_license_path', passport: 'pan_card_path' }[doc_type];
+        const numberField = { aadhaar: 'aadhaar_number', voter_id: 'voter_id_number', pan_card: 'pan_number', driving_license: 'driving_license_number', passport: 'pan_number' }[doc_type];
 
         const update = { [pathField]: filePath };
-        if (doc_number) update[numberField] = doc_number;
+        if (doc_number) update[numberField] = doc_type === 'passport' ? `PASSPORT:${doc_number}` : doc_number;
+
+        await syncUserPrivacyMetadata(supabaseAdmin, req.userId, {
+            kyc_required: false,
+            kyc_completed: true,
+            kyc_submitted_at: new Date().toISOString()
+        });
 
         await withTimeout(
             supabaseAdmin

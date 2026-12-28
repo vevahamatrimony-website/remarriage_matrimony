@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/vevaha-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete KYC Verification - Vevaha Marumanam</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css?v=2" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+    </style>
+    <script src="auth-guard.js"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-white to-pink-50 min-h-screen flex flex-col">
+    <nav class="bg-white shadow-sm border-b border-pink-100">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center text-xl font-bold text-pink-600">
+                <img src="images/vevaha-logo.png" alt="Logo" class="w-9 h-9 mr-2">
+                <span>Vevaha Marumanam</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span id="memberBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700"></span>
+                <button type="button" onclick="logoutMember()" class="text-sm font-medium text-gray-600 hover:text-pink-600 px-3 py-1.5 rounded-lg border border-gray-200 hover:border-pink-300 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-lg border border-pink-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-pink-600 to-rose-500 px-6 py-6 text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-white bg-opacity-20 flex items-center justify-center text-2xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold">First-Login KYC Verification</h1>
+                        <p id="welcomeSubtitle" class="text-pink-100 text-sm mt-0.5">Complete your identity verification to activate full profile access.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="kycOnboardingForm" class="p-6 sm:p-8 space-y-6">
+                <div id="passwordSection" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-5 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-key text-amber-600 mt-1"></i>
+                        <div>
+                            <h2 class="font-semibold text-gray-900 text-sm sm:text-base">Update Temporary Password (Recommended)</h2>
+                            <p class="text-xs text-gray-600 mt-0.5">You signed in with the temporary password <b>123456</b>. Set your personal password below (min 8 characters).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">New Password</label>
+                            <input type="password" id="newPassword" minlength="8" placeholder="At least 8 characters" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" minlength="8" placeholder="Re-enter password" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h2 class="font-semibold text-gray-900 text-base flex items-center gap-2">
+                        <i class="fas fa-id-card text-pink-600"></i>
+                        <span>Government ID Verification (Required)</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">ID Document Type *</label>
+                            <select id="kycDocType" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white">
+                                <option value="">Select ID Document</option>
+                                <option value="aadhaar">Aadhaar Card</option>
+                                <option value="voter_id">Voter ID</option>
+                                <option value="driving_license">Driving License</option>
+                                <option value="passport">Passport</option>
+                                <option value="pan_card">PAN Card</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Document Number *</label>
+                            <input type="text" id="kycDocNumber" required placeholder="Enter ID number" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 uppercase">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">Upload Clear Copy of ID Document (JPG / PNG / PDF, max 5 MB) *</label>
+                        <input type="file" id="kycDocFile" accept=".jpg,.jpeg,.png,.webp,.pdf" required class="w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 border border-gray-300 rounded-lg p-1.5">
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-5 space-y-4">
+                    <h2 class="font-semibold text-gray-900 text-base flex items-center gap-2">
+                        <i class="fas fa-camera text-pink-600"></i>
+                        <span>Profile Photo &amp; Horoscope (Optional — Admin Verified Before Display)</span>
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Profile Photo (JPG / PNG)</label>
+                            <input type="file" id="kycPhotoFile" accept="image/*" class="w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 border border-gray-300 rounded-lg p-1.5">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Jathagam / Horoscope (Image / PDF)</label>
+                            <input type="file" id="kycHoroscopeFile" accept="image/*,.pdf" class="w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 border border-gray-300 rounded-lg p-1.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="kycStatusMsg" class="hidden text-sm rounded-lg px-4 py-3"></div>
+
+                <div class="pt-2">
+                    <button type="submit" id="submitKycBtn" class="w-full py-3 px-6 bg-pink-600 hover:bg-pink-700 text-white font-semibold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Submit KYC &amp; Continue</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="api-client.js"></script>
+    <script>
+        function logoutMember() {
+            if (window.VMAuth) window.VMAuth.clear();
+            window.location.href = 'login.html';
+        }
+
+        function getNextDestination(profile) {
+            const gender = String(profile?.gender || '').toLowerCase();
+            const plan = String(profile?.plan_name || 'free').toLowerCase();
+            if (gender === 'male' && plan === 'free') return 'billing.html?new_registration=1';
+            return 'home.html';
+        }
+
+        function showStatus(msg, type) {
+            const box = document.getElementById('kycStatusMsg');
+            if (!box) return;
+            box.textContent = msg;
+            box.className = 'text-sm rounded-lg px-4 py-3 ' + (
+                type === 'error'
+                    ? 'bg-red-50 text-red-700 border border-red-200'
+                    : 'bg-green-50 text-green-700 border border-green-200'
+            );
+            box.classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!window.VMAuth || !window.VMAuth.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            let profile = window.VMAuth.user();
+            try {
+                const res = await window.VM.profile.me();
+                if (res && res.profile) {
+                    profile = res.profile;
+                    localStorage.setItem('userData', JSON.stringify({ ...window.VMAuth.user(), ...profile }));
+                }
+            } catch (_) {}
+
+            if (!profile.kyc_required) {
+                window.location.href = getNextDestination(profile);
+                return;
+            }
+
+            const badge = document.getElementById('memberBadge');
+            if (badge && profile.member_id) {
+                badge.textContent = profile.member_id;
+                badge.classList.remove('hidden');
+            }
+            const sub = document.getElementById('welcomeSubtitle');
+            if (sub && profile.full_name) {
+                sub.textContent = `Welcome ${profile.full_name}! Upload your ID document to complete first-login KYC verification.`;
+            }
+            if (profile.must_change) {
+                document.getElementById('passwordSection')?.classList.remove('hidden');
+            }
+
+            const form = document.getElementById('kycOnboardingForm');
+            const submitBtn = document.getElementById('submitKycBtn');
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const docType = document.getElementById('kycDocType')?.value;
+                const docNumber = (document.getElementById('kycDocNumber')?.value || '').trim();
+                const docFile = document.getElementById('kycDocFile')?.files?.[0];
+                const newPass = document.getElementById('newPassword')?.value || '';
+                const confirmPass = document.getElementById('confirmNewPassword')?.value || '';
+                const photoFile = document.getElementById('kycPhotoFile')?.files?.[0];
+                const horoscopeFile = document.getElementById('kycHoroscopeFile')?.files?.[0];
+
+                if (!docType || !docNumber || !docFile) {
+                    showStatus('Please select your ID type, enter ID number, and upload the ID document.', 'error');
+                    return;
+                }
+                if (newPass) {
+                    if (newPass.length < 8) {
+                        showStatus('New password must be at least 8 characters.', 'error');
+                        return;
+                    }
+                    if (newPass !== confirmPass) {
+                        showStatus('New password and Confirm password do not match.', 'error');
+                        return;
+                    }
+                }
+
+                window.VM.setLoading(submitBtn, true, 'Submitting...');
+                try {
+                    if (newPass) {
+                        await window.VM.auth.resetPassword(newPass);
+                    }
+                    await window.VM.upload.document(docFile, docType, docNumber);
+                    if (photoFile) {
+                        await window.VM.upload.photo(photoFile);
+                    }
+                    if (horoscopeFile) {
+                        await window.VM.upload.horoscope(horoscopeFile);
+                    }
+
+                    let latest = { ...profile, kyc_required: false, must_change: newPass ? false : profile.must_change };
+                    try {
+                        const refreshed = await window.VM.profile.me();
+                        if (refreshed?.profile) latest = refreshed.profile;
+                    } catch (_) {}
+                    latest.kyc_required = false;
+                    localStorage.setItem('userData', JSON.stringify({ ...window.VMAuth.user(), ...latest }));
+
+                    showStatus('KYC verification documents submitted! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = getNextDestination(latest);
+                    }, 900);
+                } catch (err) {
+                    showStatus(err.message || 'Failed to submit KYC. Please try again.', 'error');
+                    window.VM.setLoading(submitBtn, false, 'Submit KYC & Continue');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

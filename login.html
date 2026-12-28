@@ -227,9 +227,13 @@
                 }, 1000);
             }
 
-            // If already logged in, go to dashboard
+            function redirectAfterLogin(u) {
+                return (u && u.kyc_required) ? 'complete-kyc.html' : 'home.html';
+            }
+
+            // If already logged in, go to KYC or dashboard
             if (window.VMAuth && window.VMAuth.isLoggedIn()) {
-                window.location.href = 'home.html';
+                window.location.href = redirectAfterLogin(window.VMAuth.user());
                 return;
             }
 
@@ -273,7 +277,7 @@
                         var data = await VM.auth.login(email, password);
                         VMAuth.save(data);
                         VM.toast('Welcome back, ' + (data.user?.full_name || 'Member') + '!', 'success');
-                        setTimeout(() => window.location.href = 'home.html', 800);
+                        setTimeout(() => window.location.href = redirectAfterLogin(data.user), 800);
                     } catch (err) {
                         VM.toast(err.message || 'Login failed. Check your credentials.', 'error');
                         VM.setLoading(loginBtn, false, 'Login');
@@ -343,14 +347,14 @@
                 var data = await VM.auth.login('+91' + mobile, password);
                 VMAuth.save(data);
                 VM.toast('Welcome back, ' + (data.user?.full_name || 'Member') + '!', 'success');
-                setTimeout(() => window.location.href = 'home.html', 800);
+                setTimeout(() => window.location.href = (data.user?.kyc_required ? 'complete-kyc.html' : 'home.html'), 800);
             } catch(err) {
                 // Fallback: try with just the number if +91 version fails
                 try {
                     var data2 = await VM.auth.login(mobile, password);
                     VMAuth.save(data2);
                     VM.toast('Welcome back!', 'success');
-                    setTimeout(() => window.location.href = 'home.html', 800);
+                    setTimeout(() => window.location.href = (data2.user?.kyc_required ? 'complete-kyc.html' : 'home.html'), 800);
                 } catch(err2) {
                     VM.toast(err2.message || 'Login failed. Check your mobile/password.', 'error');
                     VM.setLoading(btn, false, 'Login');
@@ -428,7 +432,7 @@
 
                 VM.toast('Welcome back, ' + (d.user?.full_name || 'Member') + '!', 'success');
                 if (_loginOtpTimer) clearInterval(_loginOtpTimer);
-                setTimeout(() => window.location.href = 'home.html', 800);
+                setTimeout(() => window.location.href = (d.user?.kyc_required ? 'complete-kyc.html' : 'home.html'), 800);
             } catch(err) {
                 statusEl.innerHTML = '<span class="text-red-600"><i class="fas fa-times-circle mr-1"></i>' + (err.message || 'Invalid OTP') + '</span>';
                 VM.setLoading(btn, false, 'Verify & Login');

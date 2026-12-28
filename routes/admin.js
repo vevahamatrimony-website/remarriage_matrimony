@@ -2333,6 +2333,8 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 mobile: phone,
                                 site_key: targetSite,
                                 must_change: true,
+                                kyc_required: true,
+                                kyc_completed: false,
                                 imported_source: 'offline-activation',
                                 imported_at: nowIso
                             }, domainHost, phone);
@@ -2365,10 +2367,10 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 profile_picture_url: off.profile_picture_url || null,
                                 horoscope_file_path: off.jathagam_url || null,
                                 plan_name: 'free',
-                                is_verified: true,
+                                is_verified: false,
                                 is_blocked: false,
                                 hide_photo: false,
-                                profile_status: 'verified',
+                                profile_status: 'pending_verification',
                                 created_at: nowIso
                             }, schema);
 
@@ -2377,6 +2379,13 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 try { await supabaseAdmin.auth.admin.deleteUser(authUserId); } catch (_) {}
                                 throw upErr;
                             }
+                            await syncUserPrivacyMetadata(supabaseAdmin, authUserId, {
+                                must_change: true,
+                                kyc_required: true,
+                                kyc_completed: false,
+                                imported_source: 'offline-activation',
+                                imported_at: nowIso
+                            });
                             await supabaseAdmin.from('offline_members').delete().eq('id', off.id);
                             sendCredentialsSMS({ mobile: phone, memberId, password: '123456', candidateName: off.full_name }).catch(() => {});
                             job.created.push({ row: item.row, id: authUserId, name: payload.full_name, mobile: phone, member_id: memberId });
@@ -2396,21 +2405,33 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 }
                             }
 
+                            const msRaw = d.marital_status || 'Divorced';
+                            const isOngoing = /ongoing|awaiting/i.test(msRaw);
+                            const sharedSites = normalizeSharedSites(d.show_flags, targetSite, {
+                                caste: d.caste || null,
+                                marital_status: msRaw
+                            });
+                            const weightNum = d.weight !== undefined && d.weight !== null && String(d.weight).trim() !== ''
+                                ? Number(String(d.weight).replace(/[^0-9.]/g, ''))
+                                : null;
+
                             const authUserId = await createAuthForImport(supabaseAdmin, accountEmail, '123456', {
                                 full_name: d.full_name || item.name,
                                 mobile: phone,
                                 site_key: targetSite,
                                 must_change: true,
+                                kyc_required: true,
+                                kyc_completed: false,
+                                shared_sites: sharedSites,
                                 imported_source: `excel:${session.file}`,
                                 imported_at: nowIso
                             }, domainHost, phone);
 
-                            const msRaw = d.marital_status || 'Divorced';
-                            const isOngoing = /ongoing|awaiting/i.test(msRaw);
                             const profilePayload = sanitizeProfilePayloadForSchema({
                                 id: authUserId,
                                 member_id: memberId,
                                 site_key: targetSite,
+                                registering_on_behalf_of: d.on_behalf_of || null,
                                 full_name: d.full_name || item.name || 'Member',
                                 gender: (d.gender || item.gender || 'male').toLowerCase().startsWith('f') ? 'female' : 'male',
                                 mobile_number: phone,
@@ -2419,33 +2440,55 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 time_of_birth: d.time_of_birth || null,
                                 place_of_birth: d.birth_place || null,
                                 height: d.height || null,
+                                weight: (weightNum !== null && !isNaN(weightNum)) ? weightNum : null,
+                                body_type: d.body_type || null,
+                                skin_colour: d.skin_colour || null,
+                                disability: d.disability || null,
+                                spoken_language: d.spoken_language || null,
+                                eating_habits: d.eating_habits || null,
+                                smoking_habits: d.smoking_habits || null,
+                                drinking_habits: d.drinking_habits || null,
                                 marital_status: msRaw,
                                 divorce_ongoing_restricted: isOngoing,
                                 remarriage_verified_finalized: !isOngoing && /divorced/i.test(msRaw),
                                 education: d.education || null,
+                                studied_at: d.studied_at || null,
+                                employment_status: d.employment_status || null,
                                 job_roles: d.job || null,
-                                annual_income: d.monthly_income || null,
+                                works_at: d.works_at || null,
+                                annual_income: d.annual_income || d.monthly_income || null,
+                                house_building: d.house_street || null,
+                                locality: d.address || null,
+                                city: d.city || d.district || null,
+                                state: d.state || null,
+                                pin_code: d.pin_code || null,
                                 father_name: d.father || null,
+                                father_status: d.father_status || null,
+                                father_occupation: d.father_occupation || null,
                                 mother_name: d.mother || null,
+                                mother_status: d.mother_status || null,
+                                mother_occupation: d.mother_occupation || null,
                                 siblings: d.siblings || null,
+                                family_type: d.family_type || null,
+                                family_status: d.family_status || null,
+                                family_lifestyle: d.family_lifestyle || null,
+                                family_values: d.family_values || null,
                                 property: d.property || null,
+                                about_myself: d.about_myself || null,
                                 religion: d.religion || 'Hindu',
                                 caste: d.caste || null,
                                 subcaste: d.subcaste || null,
+                                mother_tongue: d.mother_tongue || null,
                                 gotra: d.gotra || null,
                                 rasi: d.rasi || null,
                                 star: d.star || null,
-                                city: d.city || d.district || null,
-                                state: d.state || null,
-                                locality: d.address || null,
-                                expectations: d.expectations || null,
                                 profile_picture_url: d.profile_picture_url || null,
                                 horoscope_file_path: d.jathagam_url || null,
                                 plan_name: d.plan_name || 'free',
-                                is_verified: true,
+                                is_verified: false,
                                 is_blocked: false,
                                 hide_photo: false,
-                                profile_status: 'verified',
+                                profile_status: 'pending_verification',
                                 created_at: nowIso
                             }, schema);
 
@@ -2454,6 +2497,15 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 try { await supabaseAdmin.auth.admin.deleteUser(authUserId); } catch (_) {}
                                 throw insErr;
                             }
+                            await syncUserPrivacyMetadata(supabaseAdmin, authUserId, {
+                                must_change: true,
+                                kyc_required: true,
+                                kyc_completed: false,
+                                shared_sites: sharedSites,
+                                imported_source: `excel:${session.file}`,
+                                imported_at: nowIso
+                            });
+                            sendCredentialsSMS({ mobile: phone, memberId, password: '123456', candidateName: profilePayload.full_name }).catch(() => {});
                             job.created.push({ row: item.row, id: authUserId, name: profilePayload.full_name, mobile: phone, member_id: memberId });
                         }
                     } catch (rowErr) {
@@ -2526,14 +2578,16 @@ router.post('/import/history/:id/undo', requireOwner, async (req, res) => {
 
 router.get('/import/template', requireOwner, async (req, res) => {
     try {
+        const siteKey = siteConfig.siteKey || 'remarriage';
+        const siteName = siteConfig.siteName || 'Vevaha Marumanam';
         if (String(req.query.format || '').toLowerCase() === 'csv') {
-            res.setHeader('Content-Type', 'text/csv');
-            res.setHeader('Content-Disposition', 'attachment; filename=matrimony_offline_import_template.csv');
-            return res.send('Full Name,Mobile Number,Gender,DOB,Birth Time,Birth Place,Height,District,Address,Marital Status,Caste,Subcaste,Gotra,Rasi,Star,Education,Job,Monthly Income,Father Name,Mother Name,Email,Member ID\n');
+            res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+            res.setHeader('Content-Disposition', `attachment; filename=${siteKey}_import_template.csv`);
+            return res.send('\uFEFF' + adminImport.getCsvTemplateHeader(siteKey));
         }
-        const buf = await adminImport.buildTemplateWorkbook(siteConfig.siteName || 'Vevaha Marumanam');
+        const buf = await adminImport.buildTemplateWorkbook(siteName, siteKey);
         res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        res.setHeader('Content-Disposition', 'attachment; filename=matrimony_offline_import_template.xlsx');
+        res.setHeader('Content-Disposition', `attachment; filename=${siteKey}_import_template.xlsx`);
         res.send(Buffer.from(buf));
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2621,7 +2675,7 @@ router.post('/offline/provision-login', requireAdmin, async (req, res) => {
             email: accountEmail,
             password: passwordToSet,
             email_confirm: true,
-            user_metadata: { full_name: offlineRecord.full_name, mobile: phone }
+            user_metadata: { full_name: offlineRecord.full_name, mobile: phone, site_key: siteConfig.siteKey || 'remarriage', must_change: true, kyc_required: true, kyc_completed: false, imported_source: 'offline-activation' }
         });
 
         if (authErr) {
@@ -2662,14 +2716,20 @@ router.post('/offline/provision-login', requireAdmin, async (req, res) => {
             profile_picture_url: offlineRecord.profile_picture_url || null,
             horoscope_file_path: offlineRecord.jathagam_url || null,
             plan_name: plan,
-            is_verified: true,
+            is_verified: false,
             is_blocked: false,
             hide_photo: false,
-            profile_status: 'verified',
+            profile_status: 'pending_verification',
             created_at: new Date().toISOString()
         };
 
         await supabaseAdmin.from('profiles').upsert(profilePayload, { onConflict: 'id' });
+        await syncUserPrivacyMetadata(supabaseAdmin, authUserId, {
+            must_change: true,
+            kyc_required: true,
+            kyc_completed: false,
+            imported_source: 'offline-activation'
+        });
         // Move to online profiles and remove from offline members
         await supabaseAdmin.from('offline_members').delete().eq('id', offlineRecord.id);
 
@@ -2736,7 +2796,7 @@ router.post('/offline/provision-all', requireAdmin, async (req, res) => {
                     email: accountEmail,
                     password: passwordToSet,
                     email_confirm: true,
-                    user_metadata: { full_name: offlineRecord.full_name, mobile: phone }
+                    user_metadata: { full_name: offlineRecord.full_name, mobile: phone, site_key: siteConfig.siteKey || 'remarriage', must_change: true, kyc_required: true, kyc_completed: false, imported_source: 'offline-activation' }
                 });
 
                 if (authErr) {
@@ -2778,14 +2838,20 @@ router.post('/offline/provision-all', requireAdmin, async (req, res) => {
                     profile_picture_url: offlineRecord.profile_picture_url || null,
                     horoscope_file_path: offlineRecord.jathagam_url || null,
                     plan_name: 'free',
-                    is_verified: true,
+                    is_verified: false,
                     is_blocked: false,
                     hide_photo: false,
-                    profile_status: 'verified',
+                    profile_status: 'pending_verification',
                     created_at: new Date().toISOString()
                 };
 
                 await supabaseAdmin.from('profiles').upsert(profilePayload, { onConflict: 'id' });
+                await syncUserPrivacyMetadata(supabaseAdmin, authUserId, {
+                    must_change: true,
+                    kyc_required: true,
+                    kyc_completed: false,
+                    imported_source: 'offline-activation'
+                });
                 await supabaseAdmin.from('offline_members').delete().eq('id', offlineRecord.id);
 
                 // Send MSG91 credentials SMS

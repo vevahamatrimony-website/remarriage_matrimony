@@ -24,8 +24,8 @@
         'profile.html', 'search-results.html', 'account-settings.html',
         'chatbot.html', 'vevaha-ai.html', 'advanced-search.html', 
         'video-call.html', 'voice-call.html', 'incoming-call.html',
-        'edit-profile.html', 'verify-documents.html', 'horoscopic-chatbot.html',
-        'active-members.html'
+        'edit-profile.html', 'verify-documents.html', 'complete-kyc.html',
+        'horoscopic-chatbot.html', 'active-members.html'
     ];
 
     if (!token) {
@@ -38,6 +38,13 @@
         }
     }
 
+    // ── 1B. FIRST-LOGIN KYC GATE ───────────────────────────────
+    if (user && user.kyc_required === true && DASHBOARD_PAGES.includes(path) && path !== 'complete-kyc.html') {
+        console.warn('[Guard] First-login KYC verification required. Redirecting to complete-kyc.html');
+        window.location.href = 'complete-kyc.html';
+        return;
+    }
+
     // ── 2. PLAN GUARD: Free Tier Restriction ───────────────────
     if (token) {
         const gender = (user.gender || '').toLowerCase();
@@ -45,8 +52,8 @@
 
         if (plan === 'free') {
             if (gender === 'male') {
-                // For male users on free plan, block EVERYTHING except billing
-                const MALE_ALLOWED_PAGES = ['billing.html', 'login.html'];
+                // For male users on free plan, block EVERYTHING except billing and first-login KYC
+                const MALE_ALLOWED_PAGES = ['billing.html', 'login.html', 'complete-kyc.html'];
                 if (DASHBOARD_PAGES.includes(path) && !MALE_ALLOWED_PAGES.includes(path)) {
                     console.warn('[Guard] Male free account blocked. Redirecting to billing.');
                     if (document.readyState === 'loading') {

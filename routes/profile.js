@@ -4,7 +4,7 @@ const { requireAuth } = require('../middleware/auth');
 const { requireDivorceFinalized, validateRemarriagePayload } = require('../middleware/remarriageGuard');
 const limits = require('../middleware/limits');
 const siteConfig = require('../config/site');
-const { detectSchemaColumns, applySiteFilter, getCrossSiteSharingContext, profileBelongsToSite, isOngoingDivorceRestricted, sanitizeProfilePayloadForSchema, getUserPrivacyMetadata, syncUserPrivacyMetadata, normalizeSharedSites, getSharedSitesFromMeta, applyMediaPrivacyForViewer } = require('../lib/site-isolation');
+const { detectSchemaColumns, applySiteFilter, getCrossSiteSharingContext, profileBelongsToSite, isOngoingDivorceRestricted, sanitizeProfilePayloadForSchema, getUserPrivacyMetadata, syncUserPrivacyMetadata, normalizeSharedSites, getSharedSitesFromMeta, applyMediaPrivacyForViewer, attachOnboardingFlags } = require('../lib/site-isolation');
 
 // Timeout constants
 const TIMEOUT_MS = {
@@ -344,6 +344,7 @@ router.get('/me', requireAuth, async (req, res) => {
         data.divorce_ongoing_restricted = isOngoingDivorceRestricted(data);
         const myMeta = await getUserPrivacyMetadata(supabaseAdmin, req.userId);
         data.shared_sites = getSharedSitesFromMeta(myMeta, data);
+        Object.assign(data, attachOnboardingFlags(data, myMeta));
 
         res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
         res.set('Pragma', 'no-cache');

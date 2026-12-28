@@ -230,13 +230,13 @@
                                 <div id="importFileName" style="font-size:12px;color:var(--muted);margin-top:4px"></div>
                                 <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.json" hidden>
                             </div></div></div>
-                        <div class="step"><span class="step-no">4</span><div><b>Share login details</b><br><small>New members log in with their mobile number and temporary password <b>123456</b>, then set their own password. Send details from <a href="#credentials" data-goto="credentials">Login Credentials</a>.</small></div></div>
+                        <div class="step"><span class="step-no">4</span><div><b>SMS login details &amp; first-login KYC</b><br><small>SMS credentials (mobile + temporary password <b>123456</b>) are sent automatically. On first login, members are asked to complete <b>KYC verification</b> and set their own password. Re-send details anytime from <a href="#credentials" data-goto="credentials">Login Credentials</a>.</small></div></div>
                     </div>
                 </div>
                 <div class="panel">
                     <div class="panel-head"><h3><i class="fas fa-user-check" style="color:var(--brand)"></i> Activate offline members</h3></div>
                     <div class="panel-body">
-                        <p style="margin-top:0;color:#4b5563;font-size:13px">Create website logins for members added offline. They <b>keep their existing member ID</b>, log in with their mobile number and password <b>123456</b>, and are then removed from the offline list.</p>
+                        <p style="margin-top:0;color:#4b5563;font-size:13px">Create website logins for members added offline. They <b>keep their existing member ID</b>, receive SMS login details (password <b>123456</b>), move to Live Members, and complete <b>KYC verification</b> on first login.</p>
                         <div id="offlineSummary" style="font-size:13px;margin-bottom:12px">Loading…</div>
                         <button class="btn btn-primary" id="activateAllBtn"><i class="fas fa-bolt"></i> Review &amp; activate all</button>
                         <small style="display:block;margin-top:8px;color:var(--muted)">To activate just one member, use <b>Create login account</b> in that member's ⋮ menu.</small>
@@ -258,9 +258,12 @@
                 </summary>
                 <div class="panel-body" style="font-size:13px;line-height:1.7;color:#4b5563">
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-                        <div><b>Basic Information</b><ul style="margin:6px 0;padding-left:18px"><li><b>Full Name</b> / Name (பெயர்) *</li><li><b>Mobile Number</b> / Phone *</li><li><b>Gender</b> (Male / Female) *</li><li>Marital Status (Divorced, Widowed, Ongoing...)</li><li>DOB, Birth Time &amp; Birth Place</li><li>Height &amp; Member ID (optional)</li></ul></div>
-                        <div><b>Family &amp; Education</b><ul style="margin:6px 0;padding-left:18px"><li>Education (கல்வித்தகுதி)</li><li>Job / Occupation (வேலை)</li><li>Monthly / Annual Income</li><li>Father Name &amp; Mother Name</li><li>Siblings, Property &amp; Expectations</li></ul></div>
-                        <div><b>Religious &amp; Location</b><ul style="margin:6px 0;padding-left:18px"><li>District / City (picks Member ID series)</li><li>Address / Locality &amp; State</li><li>Caste, Subcaste &amp; Gotra</li><li>Rasi (இராசி) &amp; Star (நட்சத்திரம்)</li></ul></div>
+                        <div><b>Basic Information (with Excel Dropdowns)</b><ul style="margin:6px 0;padding-left:18px"><li><b>Full Name</b> * · <b>Mobile Number</b> * · <b>Gender</b> *</li><li>Registering On Behalf Of, Marital Status (Divorced, Divorce Case Ongoing, Widowed, Widower)</li><li>Date of Birth, Time of Birth, Place of Birth</li><li>Height, Weight (kg), Body Type, Skin Colour, Disability</li><li>Spoken Language, Eating / Smoking / Drinking Habits</li></ul></div>
+                        <div><b>Education, Career &amp; Family</b><ul style="margin:6px 0;padding-left:18px"><li>Education, Studied At, Employment Status</li><li>Job Roles, Works At, Annual Income</li><li>Father's Name, Father Status, Father's Occupation</li><li>Mother's Name, Mother Status, Mother's Occupation</li><li>Number of Siblings, Family Type / Status / Lifestyle / Values</li><li>About Myself, Property, Email Address</li></ul></div>
+                        <div><b>Location, Community &amp; Visibility</b><ul style="margin:6px 0;padding-left:18px"><li>City / District (picks Member ID series automatically)</li><li>House/Building &amp; Street, Locality, State, PIN Code</li><li>Religion, Caste, Subcaste, Mother Tongue</li><li>Gotra, Rasi, Star (Nakshatra)</li><li><b>Show Profile On Website</b> (Current Only / Vevaha + Vevaha Marumanam / All Eligible)</li></ul></div>
+                    </div>
+                    <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#fefce8;border:1px solid #fef08a;color:#854d0e;font-size:12px">
+                        <b>Notes:</b> Member ID is generated automatically (no manual Member ID or Expectations column needed) · Template <code>.xlsx</code> includes Register-page dropdowns · SMS credentials are dispatched on import and members must complete KYC on first login.
                     </div>
                 </div>
             </details>
