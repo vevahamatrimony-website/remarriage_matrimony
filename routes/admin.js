@@ -19,7 +19,8 @@ const {
     getSharedSitesFromMeta,
     invalidateCrossSiteCache,
     sanitizeProfilePayloadForSchema,
-    detectSchemaColumns
+    detectSchemaColumns,
+    safeWriteProfile
 } = require('../lib/site-isolation');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -2407,7 +2408,7 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 created_at: nowIso
                             }, schema);
 
-                            const { error: upErr } = await supabaseAdmin.from('profiles').upsert(payload, { onConflict: 'id' });
+                            const { error: upErr } = await safeWriteProfile(supabaseAdmin, payload, { mode: 'upsert', onConflict: 'id' });
                             if (upErr) {
                                 try { await supabaseAdmin.auth.admin.deleteUser(authUserId); } catch (_) {}
                                 throw upErr;
@@ -2508,6 +2509,7 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 mother_name: d.mother || null,
                                 mother_status: d.mother_status || null,
                                 mother_occupation: d.mother_occupation || null,
+                                number_of_brothers: (d.siblings !== undefined && d.siblings !== null && /^\d+$/.test(String(d.siblings).trim())) ? parseInt(String(d.siblings).trim(), 10) : null,
                                 siblings: d.siblings || null,
                                 family_type: d.family_type || null,
                                 family_status: d.family_status || null,
@@ -2532,7 +2534,7 @@ router.post('/import/commit', requireOwner, async (req, res) => {
                                 created_at: nowIso
                             }, schema);
 
-                            const { error: insErr } = await supabaseAdmin.from('profiles').insert(profilePayload);
+                            const { error: insErr } = await safeWriteProfile(supabaseAdmin, profilePayload, { mode: 'insert' });
                             if (insErr) {
                                 try { await supabaseAdmin.auth.admin.deleteUser(authUserId); } catch (_) {}
                                 throw insErr;
