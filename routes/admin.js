@@ -20,6 +20,10 @@ const {
     invalidateCrossSiteCache,
     sanitizeProfilePayloadForSchema,
     detectSchemaColumns,
+    applySiteFilter,
+    getCrossSiteSharingContext,
+    loadCrossSiteMap,
+    profileBelongsToSite,
     safeWriteProfile
 } = require('../lib/site-isolation');
 
@@ -365,46 +369,66 @@ router.get('/me', requireAdmin, (req, res) => {
  */
 router.get('/stats', requireAdmin, async (req, res) => {
     try {
-        // Query live members count
-        const { count: totalLive } = await supabaseAdmin.from('profiles').select('id', { count: 'exact', head: true });
-        
-        // Query offline members stats
-        const { count: totalOffline } = await supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true });
-        const { count: offlineActivated } = await supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true }).eq('status', 'activated');
-        const { count: offlineHidden } = await supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true }).eq('status', 'hidden');
+        const schema = await detectSchemaColumns(supabaseAdmin);
+        const siteKey = siteConfig.siteKey || 'remarriage';
+        const [sharingCtx, metaMap] = await Promise.all([
+            getCrossSiteSharingContext(supabaseAdmin, siteKey),
+            loadCrossSiteMap(supabaseAdmin)
+        ]);
+
+        const { data: rawProfiles } = await applySiteFilter(
+            supabaseAdmin.from('profiles').select('id, member_id, site_key, caste, plan_name, membership_status, is_verified, is_blocked, hide_photo, profile_status, marital_status, created_at'),
+            schema.hasSiteKey, siteKey, 'profiles', sharingCtx
+        );
+        const profList = (rawProfiles || []).filter(p => profileBelongsToSite(p, siteKey, metaMap.get(p.id)));
+        const totalLive = profList.length;
+
+        const { count: totalOffline } = await applySiteFilter(
+            supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true }),
+            schema.hasSiteKey, siteKey, 'offline_members', sharingCtx
+        );
+        const { count: offlineActivated } = await applySiteFilter(
+            supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true }).eq('status', 'activated'),
+            schema.hasSiteKey, siteKey, 'offline_members', sharingCtx
+        );
+        const { count: offlineHidden } = await applySiteFilter(
+            supabaseAdmin.from('offline_members').select('id', { count: 'exact', head: true }).eq('status', 'hidden'),
+            schema.hasSiteKey, siteKey, 'offline_members', sharingCtx
+        );
         const offlineActive = (totalOffline || 0) - (offlineHidden || 0) - (offlineActivated || 0);
 
         // Paid subscribers & revenue
-        const { data: payments } = await supabaseAdmin.from('payments').select('amount, status, created_at');
-        const paidRows = (payments || []).filter(p => p.status === 'paid' || p.status === 'captured');
+        const { data: rawPayments } = await applySiteFilter(
+            supabaseAdmin.from('payments').select('amount, status, created_at, user_id'),
+            schema.hasSiteKey, siteKey, 'payments'
+        );
+        const siteUserIds = new Set(profList.map(p => p.id));
+        const scopedPayments = schema.hasSiteKey
+            ? (rawPayments || [])
+            : (rawPayments || []).filter(p => siteUserIds.has(p.user_id));
+        const paidRows = scopedPayments.filter(p => p.status === 'paid' || p.status === 'captured');
         const totalRevenue = paidRows.reduce((sum, p) => sum + Number(p.amount || 0), 0);
-        
+
         const now = new Date();
         const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
         const monthRevenue = paidRows
             .filter(p => p.created_at >= startOfMonth)
             .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
-        // Pending KYC
-        const { count: pendingKyc } = await supabaseAdmin.from('profiles').select('id', { count: 'exact', head: true })
-            .or('hide_photo.eq.true,is_verified.eq.false,profile_status.eq.pending_verification');
-
-        // Today's registrations
+        const pendingKyc = profList.filter(p => (p.is_verified === false || p.is_verified === null || p.profile_status === 'pending_verification') && !String(p.profile_status || '').toLowerCase().includes('rejected')).length;
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
-        const { count: todayReg } = await supabaseAdmin.from('profiles').select('id', { count: 'exact', head: true }).gte('created_at', startOfToday);
+        const todayReg = profList.filter(p => p.created_at >= startOfToday).length;
+        const blockedCount = profList.filter(p => p.is_blocked === true).length;
+        const paidSubs = profList.filter(p => (p.plan_name && p.plan_name !== 'free') || p.membership_status === 'active').length;
 
-        // Blocked members
-        const { count: blockedCount } = await supabaseAdmin.from('profiles').select('id', { count: 'exact', head: true }).eq('is_blocked', true);
-
-        // New enquiries
         let newEnquiries = 0;
         try {
-            const { count } = await supabaseAdmin.from('enquiries').select('id', { count: 'exact', head: true }).in('status', ['new', 'pending']);
+            const { count } = await applySiteFilter(
+                supabaseAdmin.from('enquiries').select('id', { count: 'exact', head: true }).in('status', ['new', 'pending']),
+                schema.hasSiteKey, siteKey, 'enquiries'
+            );
             newEnquiries = count || 0;
         } catch (_) {}
-
-        // Paid subscribers count
-        const { count: paidSubs } = await supabaseAdmin.from('profiles').select('id', { count: 'exact', head: true }).or('membership_status.eq.active,plan_name.neq.free');
 
         res.json({
             total_live_members: totalLive || 0,
@@ -412,7 +436,7 @@ router.get('/stats', requireAdmin, async (req, res) => {
             offline_active: Math.max(0, offlineActive),
             offline_hidden: offlineHidden || 0,
             offline_activated: offlineActivated || 0,
-            activated_members: totalLive || 0,
+            activated_members: profList.filter(p => p.is_verified && !p.is_blocked).length,
             paid_subscribers: paidSubs || 0,
             total_revenue: Math.round(totalRevenue),
             revenue_this_month: Math.round(monthRevenue),
@@ -514,8 +538,15 @@ router.get('/members', requireAdmin, async (req, res) => {
 
         const { filter, gender, plan, series, search } = req.query;
 
+        const schema = await detectSchemaColumns(supabaseAdmin);
+        const siteKey = siteConfig.siteKey || 'remarriage';
+        const sharingCtx = await getCrossSiteSharingContext(supabaseAdmin, siteKey);
+
         if (type === 'offline') {
-            let q = supabaseAdmin.from('offline_members').select('*', { count: 'exact' });
+            let q = applySiteFilter(
+                supabaseAdmin.from('offline_members').select('*', { count: 'exact' }),
+                schema.hasSiteKey, siteKey, 'offline_members', sharingCtx
+            );
 
             if (search && search.trim()) {
                 const s = search.trim();
@@ -559,7 +590,10 @@ router.get('/members', requireAdmin, async (req, res) => {
         }
 
         // Live Members from profiles
-        let q = supabaseAdmin.from('profiles').select('*', { count: 'exact' });
+        let q = applySiteFilter(
+            supabaseAdmin.from('profiles').select('*', { count: 'exact' }),
+            schema.hasSiteKey, siteKey, 'profiles', sharingCtx
+        );
 
         if (search && search.trim()) {
             const s = search.trim();

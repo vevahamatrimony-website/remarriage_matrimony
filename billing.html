@@ -855,14 +855,19 @@
                 stage: _initIsNewReg
                     ? 'Registered & came to payment page, left without selecting plan'
                     : 'Visited payment page, left without selecting plan',
-                sent: false
+                lastSentKey: ''
             };
 
-            function sendAbandonmentBeacon() {
-                if (abandonState.sent || abandonState.paymentCompleted) return;
+            function sendAbandonmentBeacon(useFetchImmediate = false) {
+                if (abandonState.paymentCompleted) return;
                 if (!abandonState.isNewReg && abandonState.currentPlanStatus !== 'free' && !abandonState.selectedPlan) return;
                 const u = getUser();
                 const token = (window.VMAuth && window.VMAuth.token) ? window.VMAuth.token() : localStorage.getItem('vm_token');
+                const planVal = abandonState.selectedPlan || 'none';
+                const stageVal = abandonState.stage || '';
+                const dedupKey = planVal + '|' + stageVal;
+                if (abandonState.lastSentKey === dedupKey) return;
+
                 const payload = {
                     attempt_session_id: abandonState.attemptSessionId,
                     token: token || '',
@@ -871,16 +876,16 @@
                     full_name: u.full_name || u.fullName || localStorage.getItem('reg_full_name') || '',
                     mobile_number: u.mobile_number || localStorage.getItem('reg_mobile') || '',
                     email: u.email_address || u.email || '',
-                    plan: abandonState.selectedPlan || 'none',
+                    plan: planVal,
                     amount: abandonState.selectedAmount || 0,
-                    stage: abandonState.stage,
+                    stage: stageVal,
                     is_new_registration: abandonState.isNewReg
                 };
                 if (!payload.token && !payload.user_id && !payload.member_id && !payload.mobile_number && !payload.email) return;
-                abandonState.sent = true;
+                abandonState.lastSentKey = dedupKey;
                 try {
                     const bodyStr = JSON.stringify(payload);
-                    if (navigator.sendBeacon) {
+                    if (!useFetchImmediate && navigator.sendBeacon) {
                         const ok = navigator.sendBeacon('/api/payment/abandoned', new Blob([bodyStr], { type: 'application/json' }));
                         if (ok) return;
                     }
@@ -895,7 +900,7 @@
 
             window.__vmOnPlanSelected = function(planKey, amt, stageText) {
                 if (planKey) abandonState.selectedPlan = planKey;
-                if (amt) abandonState.selectedAmount = Number(amt) || 0;
+                if (amt !== undefined && amt !== null) abandonState.selectedAmount = Number(amt) || 0;
                 if (stageText) abandonState.stage = stageText;
             };
             window.__vmOnPaymentCompleted = function() {
@@ -903,12 +908,13 @@
             };
             window.__vmOnPaymentModalClosed = function(planKey, amt, stageText) {
                 if (planKey) abandonState.selectedPlan = planKey;
-                if (amt) abandonState.selectedAmount = Number(amt) || 0;
+                if (amt !== undefined && amt !== null) abandonState.selectedAmount = Number(amt) || 0;
                 if (stageText) abandonState.stage = stageText;
+                sendAbandonmentBeacon(true);
             };
 
-            window.addEventListener('pagehide', sendAbandonmentBeacon);
-            window.addEventListener('beforeunload', sendAbandonmentBeacon);
+            window.addEventListener('pagehide', () => sendAbandonmentBeacon(false));
+            window.addEventListener('beforeunload', () => sendAbandonmentBeacon(false));
 
             function getUser() { try { return JSON.parse(localStorage.getItem('userData') || '{}'); } catch (e) { return {}; } }
             
@@ -1008,7 +1014,9 @@
 
             window.closePlanModal = function() {
                 if (currentSelectedPlan) {
+                    abandonState.selectedPlan = currentSelectedPlan;
                     abandonState.stage = `Selected ${String(currentSelectedPlan).toUpperCase()} plan, closed confirmation without paying`;
+                    sendAbandonmentBeacon(true);
                 }
                 document.getElementById('planModal').classList.add('hidden');
             };
@@ -1074,7 +1082,9 @@
                         },
                         modal: {
                             ondismiss: function() {
+                                abandonState.selectedPlan = currentSelectedPlan;
                                 abandonState.stage = `Closed Razorpay popup (${String(currentSelectedPlan).toUpperCase()}) without paying`;
+                                sendAbandonmentBeacon(true);
                                 btn.disabled = false;
                                 btn.innerHTML = originalText;
                             }
